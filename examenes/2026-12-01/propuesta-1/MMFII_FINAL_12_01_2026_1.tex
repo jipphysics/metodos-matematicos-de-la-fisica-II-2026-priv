@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{enumitem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{Examen Final -- Métodos Matemáticos de la Física II}
+\end{center}
+
+\vspace{0.5cm}
+
+\noindent Escriba su nombre en cada página y numere todas las páginas. Resuelva cada problema en hojas separadas. Se permite el uso de tablas de transformadas y de funciones especiales.
+
+\vspace{0.5cm}
+
+\noindent\textbf{Problema 1:} La métrica sobre una superficie toroidal de radio grande $R$ y radio pequeño $a$ ($a<R$), está dada en coordenadas $\{\theta,\alpha\}$ por
+\[
+\dd s^2 = (R + a\cos\theta)^2\,\dd\theta^2 + (R + a\sin\theta)^2\,\dd\alpha^2,
+\]
+donde $\theta$ es el ángulo que mide la rotación alrededor del eje de simetría axial del toroide y $\alpha$ mide la rotación sobre la circunferencia de radio $a$ en un plano $\theta=\text{const}$. Calcule la métrica inversa $g^{ij}$, los símbolos de Christoffel y el operador Laplaciano actuando sobre una función $u(\theta,\alpha)$, es decir $\Delta u(\theta,\alpha)=g^{ij}\nabla_i\nabla_j u$.
+
+\vspace{0.5cm}
+
+\noindent\textbf{Problema 2:} 
+\begin{enumerate}[label=\alph*)]
+    \item Mostrar que las curvas características de la ecuación $u_t + vu_x = 0$ son de la forma $t\mapsto \xi + vt$, con $\xi\in\R$.
+    \item Definir $U(t,\xi)=u(t,\xi+vt)$, donde $u$ es $C^1$, y probar que $U$ satisface $U_t + aU = 0$ si y sólo si $u$ satisface
+    \[
+    u_t + vu_x + au = 0.
+    \]
+    \item Hallar la solución general de $u_t + vu_x + au = 0$.
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\noindent\textbf{Problema 3:} Cierta cuerda de largo $L$ cuya densidad es variable está tensada por sus extremos que están fijos y sus desplazamientos $u$ (respecto de la posición de equilibrio) están bien modelados por la ecuación (de onda)
+\[
+u_{tt} = c^2(1+\epsilon x)^2\,u_{xx}, \qquad 0<x<L,
+\]
+donde $\epsilon>0$. Determine los modos de esta cuerda.
+
+\emph{Sugerencia:} Use la transformación de variables $y:=1+\epsilon x$ para reescribir la ecuación.
+
+\vspace{0.5cm}
+
+\noindent\textbf{Problema 4:} Considere un fluido que se encuentra entre dos cilindros infinitos, de radios $a$ y $2a$, cuya temperatura está dada por $u=\alpha r$ con $\alpha$ constante y $r$ es la coordenada radial cilíndrica. En $t=0$ se fija la temperatura de los cilindros de manera que $u(r=a)=T_o$ y $u(r=2a)=2T_o$.
+\begin{enumerate}[label=\alph*)]
+    \item Calcule la distribución estacionaria de temperatura.
+    \item Encuentre la distribución de temperatura para $t>0$.
+\end{enumerate}
+
+\end{document}
