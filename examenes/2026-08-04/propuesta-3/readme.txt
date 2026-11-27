@@ -32,3 +32,9 @@ PD: Ah, otra cosa. El martes yo no puedo ir muy temprano, estaré llegando como 
 
 Dr. Omar E. Ortiz
 FAMAF, Universidad Nacional de Córdoba.
+
+********************************************************************************
+
+https://chatgpt.com/share/6a707c72-9e68-83e9-936c-568bb4f1c4d4
+
+********************************************************************************

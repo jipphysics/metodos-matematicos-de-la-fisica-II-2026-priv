@@ -1,0 +1,189 @@
+\documentclass[11pt,spanish]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{upgreek}
+\usepackage{fancyhdr}
+\oddsidemargin=0.0cm
+\textwidth=17cm
+\topmargin=-1.5cm
+\textheight=51\baselineskip
+\parindent 0pt
+
+\DeclareMathOperator{\real}{Re}
+\DeclareMathOperator{\imag}{Im}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rng}{rng}
+\DeclareMathOperator{\trace}{Tr}
+\DeclareMathOperator{\Arg}{arg}
+
+\newcommand{\abs}[1]{\lvert{#1}\rvert}
+\newcommand{\norm}[1]{\lVert{#1}\,\rVert}
+\newcommand{\txt}[1]{\textnormal{#1}}
+\newcommand{\cc}[1]{\bar{#1}}
+\newcommand{\der}[2]{\frac{d {#1}}{d {#2}}}
+
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\sca}[1]{\mathbb{#1}}
+\newcommand{\op}[1]{{\cal{#1}}}
+\newcommand{\mat}[1]{\mathsf{#1}}
+\newcommand{\gmat}[1]{\boldsymbol{#1}}
+\newcommand{\cev}[1]{\reflectbox{$\vec{\reflectbox{$#1$}}$}}
+\newcommand{\pvec}[1]{\vec{#1}{\,}'}
+\newcommand{\svec}[1]{\vec{#1}{\,}\mbox{}}
+
+\newcommand{\aplic}[3]{#1 : #2 \to #3}
+
+\newcommand{\ud}[2]{^{#1}_{\phantom{#1}#2}}
+
+\newcommand{\ul}[1]{{\underline{#1}}}
+
+\newcommand{\inpr}[2]{\left\langle{#1},{#2}\right\rangle}
+\newcommand{\matel}[3]{\left\langle{#1}\left\vert{#2}\right\vert{#3}\right\rangle}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Counters definitions (old)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcounter{problema}
+
+\newcommand{\prob}{\stepcounter{problema} \vspace{.5cm} \noindent{\bf Problema \arabic{problema}: }}
+\renewcommand{\labelenumi}{\alph{enumi})}
+\renewcommand{\labelenumii}{\arabic{enumii})}
+\newcommand\al{\alpha}
+\newcommand\noi{\noindent}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Begin custom header
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty} % no LaTeX-generated header for 1st page
+
+\mbox{}\\
+\begin{minipage}[c][0cm]{\textwidth}
+%%%
+\begin{tabular}{lcr}
+%%
+\includegraphics[scale=0.3,trim=0 0 40 0]{logo_unc.jpg}
+%%
+&
+%%
+\begin{minipage}[b][0cm]{0.5\textwidth}
+%
+\centering
+{\large Métodos Matemáticos de la Física II} \\
+\centering
+{\large Examen Final -- 4/8/2026}  \\[-0.4\baselineskip]
+\mbox{}
+%
+\end{minipage}
+%%
+&
+%%
+\includegraphics[scale=0.4,trim=80 65 0 0]{logo-FAMAF-2016.jpg}
+%%
+\end{tabular}
+%%%
+\\[5pt]
+\hrule
+\mbox{}\\[5\baselineskip]
+%%%
+\end{minipage}
+
+\vspace{-0.7\baselineskip}
+\begin{center}
+\bf
+Escriba su nombre en cada página y numere todas las páginas\\
+Resuelva cada problema en hojas separadas\\
+Se permite el uso de tablas de transformadas y de funciones especiales
+\end{center}
+%\vspace{-1.0\baselineskip}
+%
+\hrule
+\setlength{\marginparsep}{-1em}
+\reversemarginpar
+
+\vspace{5mm}
+
+\prob Considere el espacio tridimensional provisto de la métrica Euclídea usual
+en coordenadas cilíndricas $(r, \theta, z)$. Sea $S$ la superficie dada por $z^2
+- r^2 = 1$ (una hoja de un hiperboloide de dos hojas en el semiespacio
+superior).
+\begin{enumerate}
+\item Calcule el elemento de línea $ds^2$ del espacio en nuevas coordenadas $\{r,
+\theta, u\}$, con $u^2 = z^2 - r^2$, válidas en la región $u>0$.
+\item Calcule la métrica inducida sobre $S$. Para esto calcule el elemento de línea sobre la superficie usando las coordenadas
+$\{r, \theta\}$ como coordenadas sobre $S$. Note que la superficie $S$ esta dada
+por $u=1=\text{const}.$
+\item Calcule los símbolos de Christoffel de la metrica inducida sobre $S$.
+\item Calcule el operador de Laplace actuando sobre una función $f(r,\theta)$
+definida sobre la superficie $S$.
+\end{enumerate}
+
+\prob \begin{enumerate}
+ \item Mostrar que las curvas características de la ecuación $u_t + vu_x = 0$
+son de la forma $t\mapsto \xi + vt$, con $\xi\in\mathbb{R}$.
+\item Definir $U(t,\xi)=u(t,\xi+vt)$, donde $u$ es $C^1$, y probar que $U$ satisface $U_t + aU = 0$ si y sólo si $u$ satisface
+\[
+u_t + vu_x + au = 0.
+\]
+\item Hallar la solución general de $u_t + vu_x + au = 0$.
+\end{enumerate}
+
+\vspace{0.5cm}
+
+\prob Una cuerda de largo $L$, con sus extremos fijos, tiene tensión y densidad
+lineal que varían a lo largo de ella como $T(x)=T_0\,e^{2\gamma x}$ y
+$\rho(x)=\rho_0\,e^{2\gamma x}$, con $\gamma>0$. Sus desplazamientos
+transversales $u(x,t)$ satisfacen
+\[
+u_{tt}=c^2\big(u_{xx}+2\gamma\,u_x\big),\qquad 0<x<L,\qquad c^2=T_0/\rho_0 .
+\]
+\begin{enumerate}
+    \item Muestre que esta ecuación es $\rho\,u_{tt}=(T\,u_x)_x$. Escriba el problema espacial que resulta de separar variables como un problema de Sturm--Liouville e identifique el peso.
+    \item Muestre que con $u(x,t)=e^{-\gamma x}\,w(x,t)$ la función $w$ satisface $w_{tt}=c^2\big(w_{xx}-\gamma^2w\big)$. Determine los modos normales y las frecuencias propias de la cuerda. ¿Cuál es la frecuencia más baja posible?
+    \item Halle $u(x,t)$ si la cuerda parte de la posición de equilibrio con velocidad uniforme: $u(x,0)=0$, $u_t(x,0)=V$.
+\end{enumerate}
+
+ 
+
+
+\prob Considere un fluido que se encuentra entre dos cilindros infinitos, de
+radios $a$ y $2a$, cuya temperatura está dada por $u=\alpha r$ con $\alpha$
+constante y $r$ es la coordenada radial cilíndrica. En $t=0$ se fija la
+temperatura de los cilindros de manera que $u(r=a)=T_o$ y $u(r=2a)=2T_o$.
+\begin{enumerate}
+\item Calcule la distribución estacionaria de temperatura.
+\item Encuentre la distribución de temperatura para $t>0$.
+\end{enumerate}
+
+
+ 
+\end{document}
+
+
+% Sobras
+\prob{} Calcule $\exp(A)$, donde $A$ es la matriz
+\[
+A = \left(\begin{array}{rrr}
+-2 & 0 & 1 \\
+-1 & -3 & 3 \\
+-1 & -1 & 1
+\end{array}\right)
+\]
+{\em Ayuda:} Transforme $A$ a forma de Jordan, exponencie y antitransforme.
+
+
+
+

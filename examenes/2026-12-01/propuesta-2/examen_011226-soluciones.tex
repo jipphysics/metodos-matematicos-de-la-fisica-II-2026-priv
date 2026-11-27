@@ -1,0 +1,653 @@
+\documentclass[11pt,spanish]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{upgreek}
+\usepackage{fancyhdr}
+\oddsidemargin=0.0cm
+\textwidth=17cm
+\topmargin=-1.5cm
+\textheight=51\baselineskip
+\parindent 0pt
+
+\DeclareMathOperator{\real}{Re}
+\DeclareMathOperator{\imag}{Im}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rng}{rng}
+\DeclareMathOperator{\trace}{Tr}
+\DeclareMathOperator{\Arg}{arg}
+
+\newcommand{\abs}[1]{\lvert{#1}\rvert}
+\newcommand{\norm}[1]{\lVert{#1}\,\rVert}
+\newcommand{\txt}[1]{\textnormal{#1}}
+\newcommand{\cc}[1]{\bar{#1}}
+\newcommand{\der}[2]{\frac{d {#1}}{d {#2}}}
+
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\sca}[1]{\mathbb{#1}}
+\newcommand{\op}[1]{{\cal{#1}}}
+\newcommand{\mat}[1]{\mathsf{#1}}
+\newcommand{\gmat}[1]{\boldsymbol{#1}}
+\newcommand{\cev}[1]{\reflectbox{$\vec{\reflectbox{$#1$}}$}}
+\newcommand{\pvec}[1]{\vec{#1}{\,}'}
+\newcommand{\svec}[1]{\vec{#1}{\,}\mbox{}}
+
+\newcommand{\aplic}[3]{#1 : #2 \to #3}
+
+\newcommand{\ud}[2]{^{#1}_{\phantom{#1}#2}}
+
+\newcommand{\ul}[1]{{\underline{#1}}}
+
+\newcommand{\inpr}[2]{\left\langle{#1},{#2}\right\rangle}
+\newcommand{\matel}[3]{\left\langle{#1}\left\vert{#2}\right\vert{#3}\right\rangle}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Counters definitions (old)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcounter{problema}
+
+\newcommand{\prob}{\stepcounter{problema} \vspace{.5cm} \noindent{\bf Problema \arabic{problema}: }}
+\renewcommand{\labelenumi}{\alph{enumi})}
+\renewcommand{\labelenumii}{\arabic{enumii})}
+\newcommand\al{\alpha}
+\newcommand\noi{\noindent}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Begin custom header
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty} % no LaTeX-generated header for 1st page
+
+\mbox{}\\
+\begin{minipage}[c][0cm]{\textwidth}
+%%%
+\begin{tabular}{lcr}
+%%
+\includegraphics[scale=0.3,trim=0 0 40 0]{logo_unc.jpg}
+%%
+&
+%%
+\begin{minipage}[b][0cm]{0.5\textwidth}
+%
+\centering
+{\large Métodos Matemáticos de la Física II} \\
+\centering
+{\large Examen Final -- 1/12/2026}  \\[-0.4\baselineskip]
+\mbox{}
+%
+\end{minipage}
+%%
+&
+%%
+\includegraphics[scale=0.4,trim=80 65 0 0]{logo-FAMAF-2016.jpg}
+%%
+\end{tabular}
+%%%
+\\[5pt]
+\hrule
+\mbox{}\\[5\baselineskip]
+%%%
+\end{minipage}
+
+\vspace{-0.7\baselineskip}
+\begin{center}
+\bf
+Escriba su nombre en cada página y numere todas las páginas\\
+Resuelva cada problema en hojas separadas\\
+Se permite el uso de tablas de transformadas y de funciones especiales
+\end{center}
+%\vspace{-1.0\baselineskip}
+%
+\hrule
+\setlength{\marginparsep}{-1em}
+\reversemarginpar
+
+\vspace{5mm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PROBLEMA 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\prob Considere el espacio tridimensional provisto de la métrica Euclídea usual
+en coordenadas cilíndricas $(r, \theta, z)$. Sea $S$ la superficie dada por $z^2
+- r^2 = 1$ (una hoja de un hiperboloide de dos hojas en el semiespacio
+superior).
+\begin{enumerate}
+\item Calcule el elemento de línea $ds^2$ del espacio en nuevas coordenadas $\{r,
+\theta, u\}$, con $u^2 = z^2 - r^2$, válidas en la región $u>0$.
+\item Calcule la métrica inducida sobre $S$. Para esto calcule el elemento de línea sobre la superficie usando las coordenadas
+$\{r, \theta\}$ como coordenadas sobre $S$. Note que la superficie $S$ esta dada
+por $u=1=\text{const}.$
+\item Calcule los símbolos de Christoffel de la metrica inducida sobre $S$.
+\item Calcule el operador de Laplace actuando sobre una función $f(r,\theta)$
+definida sobre la superficie $S$.
+\end{enumerate}
+
+\vspace{0.5cm}
+{\bf Soluci\'on }{\em 1)}
+\vspace{0.5cm}
+
+{\bf (a) Elemento de línea en coordenadas $(r,\theta,u)$}
+
+En coordenadas cilíndricas
+$$
+ds^2 = dr^2 + r^2\,d\theta^2 + dz^2 .
+$$
+En la región $z>r\ge 0$ (semiespacio superior, dentro del cono $z=r$) podemos
+tomar $u=\sqrt{z^2-r^2}>0$, o equivalentemente
+$$
+z=\sqrt{u^2+r^2}.
+$$
+Diferenciando,
+$$
+dz=\frac{u\,du+r\,dr}{\sqrt{u^2+r^2}},
+\qquad
+dz^2=\frac{u^2\,du^2+2ur\,du\,dr+r^2\,dr^2}{u^2+r^2}.
+$$
+Reemplazando,
+$$
+\boxed{
+ds^2=\frac{u^2+2r^2}{u^2+r^2}\,dr^2
++\frac{2ur}{u^2+r^2}\,dr\,du
++\frac{u^2}{u^2+r^2}\,du^2
++r^2\,d\theta^2 .
+}
+$$
+Es decir, en el orden $(r,\theta,u)$,
+$$
+(g_{ij})=
+\begin{pmatrix}
+\dfrac{u^2+2r^2}{u^2+r^2} & 0 & \dfrac{ur}{u^2+r^2}\\[3mm]
+0 & r^2 & 0\\[1mm]
+\dfrac{ur}{u^2+r^2} & 0 & \dfrac{u^2}{u^2+r^2}
+\end{pmatrix},
+\qquad
+\det(g_{ij})=\frac{r^2u^2}{u^2+r^2}>0 \quad (r>0,\ u>0),
+$$
+lo que confirma que $(r,\theta,u)$ son buenas coordenadas en $u>0$ (salvo el eje $r=0$,
+como ya ocurre con las cilíndricas).
+
+{\bf (b) Métrica inducida sobre $S$}
+
+Sobre $S$ se tiene $u=1$, de modo que $du=0$. Usando $(r,\theta)$ como coordenadas
+sobre $S$:
+$$
+\boxed{
+ds^2_S=\frac{1+2r^2}{1+r^2}\,dr^2+r^2\,d\theta^2 ,
+}
+\qquad
+(g_{ij})=
+\begin{pmatrix}
+h(r) & 0\\
+0 & r^2
+\end{pmatrix},
+\qquad
+h(r):=\frac{1+2r^2}{1+r^2}.
+$$
+{\em Verificación:} parametrizando $S$ como $z=\sqrt{1+r^2}$, se tiene
+$dz=r\,dr/\sqrt{1+r^2}$ y $ds^2=(1+\tfrac{r^2}{1+r^2})dr^2+r^2d\theta^2$, que
+coincide con lo anterior.
+
+La métrica inversa es
+$$
+g^{rr}=\frac{1}{h}=\frac{1+r^2}{1+2r^2},
+\qquad
+g^{\theta\theta}=\frac1{r^2},
+\qquad
+g^{r\theta}=0,
+$$
+y $\sqrt{g}=r\sqrt{h}=r\sqrt{\dfrac{1+2r^2}{1+r^2}}$.
+
+{\bf (c) Símbolos de Christoffel}
+
+Usamos
+$$
+\Gamma^k_{ij}=\frac12\,g^{k\ell}\left(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}\right).
+$$
+Las únicas derivadas no nulas de la métrica son
+$$
+\partial_r g_{rr}=h'(r)=\frac{4r(1+r^2)-2r(1+2r^2)}{(1+r^2)^2}=\frac{2r}{(1+r^2)^2},
+\qquad
+\partial_r g_{\theta\theta}=2r.
+$$
+Entonces
+$$
+\Gamma^r_{rr}=\frac{h'}{2h}
+=\frac{r}{(1+r^2)^2}\cdot\frac{1+r^2}{1+2r^2},
+\qquad
+\Gamma^r_{\theta\theta}=-\frac{1}{2h}\,\partial_r g_{\theta\theta}=-\frac{r}{h},
+\qquad
+\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\frac{1}{2r^2}\,2r .
+$$
+Es decir,
+$$
+\boxed{
+\Gamma^r_{rr}=\frac{r}{(1+r^2)(1+2r^2)},
+\qquad
+\Gamma^r_{\theta\theta}=-\frac{r(1+r^2)}{1+2r^2},
+\qquad
+\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\frac1r ,
+}
+$$
+y todos los demás ($\Gamma^r_{r\theta}$, $\Gamma^\theta_{rr}$, $\Gamma^\theta_{\theta\theta}$) son nulos.
+
+{\bf (d) Operador de Laplace sobre $S$}
+
+Usamos
+$$
+\Delta f=\frac{1}{\sqrt g}\,\partial_i\!\left(\sqrt g\,g^{ij}\partial_j f\right)
+=\frac{1}{r\sqrt h}\,\partial_r\!\left(\frac{r}{\sqrt h}\,\partial_r f\right)
++\frac{1}{r^2}\,\partial_\theta^2 f .
+$$
+Desarrollando la derivada,
+$$
+\Delta f=\frac{1}{h}\,f_{rr}+\left(\frac{1}{rh}-\frac{h'}{2h^2}\right)f_r+\frac{1}{r^2}f_{\theta\theta}.
+$$
+Como
+$$
+\frac{1}{rh}=\frac{1+r^2}{r(1+2r^2)},
+\qquad
+\frac{h'}{2h^2}=\frac{r}{(1+r^2)^2}\cdot\frac{(1+r^2)^2}{(1+2r^2)^2}=\frac{r}{(1+2r^2)^2},
+$$
+el coeficiente de $f_r$ es
+$$
+\frac{(1+r^2)(1+2r^2)-r^2}{r(1+2r^2)^2}=\frac{1+2r^2+2r^4}{r(1+2r^2)^2}.
+$$
+Finalmente,
+$$
+\boxed{
+\Delta f=\frac{1+r^2}{1+2r^2}\,\frac{\partial^2 f}{\partial r^2}
++\frac{1+2r^2+2r^4}{r\,(1+2r^2)^2}\,\frac{\partial f}{\partial r}
++\frac{1}{r^2}\,\frac{\partial^2 f}{\partial\theta^2}.
+}
+$$
+{\em Verificación} con $\Delta f=g^{ij}\left(\partial_i\partial_j f-\Gamma^k_{ij}\partial_k f\right)$:
+el coeficiente de $f_r$ es
+$-g^{rr}\Gamma^r_{rr}-g^{\theta\theta}\Gamma^r_{\theta\theta}
+=-\dfrac{r}{(1+2r^2)^2}+\dfrac{1+r^2}{r(1+2r^2)}$, que coincide con el anterior.
+Además, para $r\to0$ se recupera el Laplaciano plano en polares,
+$f_{rr}+f_r/r+f_{\theta\theta}/r^2$, como corresponde ya que $S$ es tangente al plano
+$z=1$ en su vértice.
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PROBLEMA 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\prob \begin{enumerate}
+ \item Mostrar que las curvas características de la ecuación $u_t + vu_x = 0$
+son de la forma $t\mapsto \xi + vt$, con $\xi\in\mathbb{R}$.
+\item Definir $U(t,\xi)=u(t,\xi+vt)$, donde $u$ es $C^1$, y probar que $U$ satisface $U_t + aU = 0$ si y sólo si $u$ satisface
+\[
+u_t + vu_x + au = 0.
+\]
+\item Hallar la solución general de $u_t + vu_x + au = 0$.
+\end{enumerate}
+
+\vspace{0.5cm}
+{\bf Soluci\'on }{\em 2)}
+\vspace{0.5cm}
+
+Suponemos $v,a\in\mathbb R$ constantes.
+
+{\bf (a) Curvas características}
+
+La ecuación $u_t+v\,u_x=0$ dice que la derivada direccional de $u$ en la dirección
+del vector $(1,v)$ del plano $(t,x)$ es nula. Las curvas características son las
+curvas integrales de ese campo de vectores, $t\mapsto(t,x(t))$, con
+$$
+\frac{dx}{dt}=v
+\quad\Longrightarrow\quad
+x(t)=\xi+v\,t,\qquad \xi=x(0)\in\mathbb R .
+$$
+A lo largo de cada una de ellas,
+$$
+\frac{d}{dt}\,u(t,x(t))=u_t+\frac{dx}{dt}\,u_x=u_t+v\,u_x=0,
+$$
+o sea $u$ es constante sobre cada característica. Las características son, por lo
+tanto, las rectas paralelas $t\mapsto\xi+vt$, etiquetadas por su ordenada al origen $\xi$.
+
+{\bf (b) Equivalencia}
+
+Sea $U(t,\xi)=u(t,\xi+vt)$. Por la regla de la cadena (válida pues $u\in C^1$),
+$$
+U_t(t,\xi)=u_t(t,\xi+vt)+v\,u_x(t,\xi+vt).
+$$
+Por lo tanto, para todo $(t,\xi)$,
+$$
+\boxed{
+U_t(t,\xi)+a\,U(t,\xi)=\big(u_t+v\,u_x+a\,u\big)(t,\xi+vt).
+}
+$$
+La aplicación $\Phi(t,\xi)=(t,\xi+vt)$ es una biyección $C^\infty$ de $\mathbb R^2$ en
+$\mathbb R^2$ (con inversa $(t,x)\mapsto(t,x-vt)$). Luego:
+\begin{itemize}
+\item[($\Leftarrow$)] si $u_t+vu_x+au=0$ en todo punto $(t,x)$, en particular se anula en
+$(t,\xi+vt)$ y la identidad da $U_t+aU=0$;
+\item[($\Rightarrow$)] si $U_t+aU=0$ para todo $(t,\xi)$, dado $(t,x)$ cualquiera tomamos
+$\xi=x-vt$ y la identidad da $(u_t+vu_x+au)(t,x)=0$.
+\end{itemize}
+
+{\bf (c) Solución general}
+
+Para cada $\xi$ fijo, $U_t+aU=0$ es una EDO lineal en $t$, cuya solución es
+$$
+U(t,\xi)=F(\xi)\,e^{-at},
+$$
+donde la ``constante'' de integración puede depender de $\xi$; $F\in C^1(\mathbb R)$
+es arbitraria. Volviendo a las variables originales ($\xi=x-vt$):
+$$
+\boxed{
+u(t,x)=F(x-vt)\,e^{-at},\qquad F\in C^1(\mathbb R)\ \text{arbitraria}.
+}
+$$
+{\em Verificación:} $u_t=(-vF'-aF)e^{-at}$, $u_x=F'e^{-at}$, de donde
+$u_t+vu_x+au=0$. La función $F$ queda determinada por el dato inicial:
+$F(x)=u(0,x)$. Físicamente, se trata de una onda que viaja con velocidad $v$ sin
+deformarse mientras su amplitud decae (si $a>0$) exponencialmente.
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PROBLEMA 3
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\prob Una cuerda de largo $L$, con sus extremos fijos, tiene tensión y densidad
+lineal que varían a lo largo de ella como $T(x)=T_0\,e^{2\gamma x}$ y
+$\rho(x)=\rho_0\,e^{2\gamma x}$, con $\gamma>0$. Sus desplazamientos
+transversales $u(x,t)$ satisfacen
+\[
+u_{tt}=c^2\big(u_{xx}+2\gamma\,u_x\big),\qquad 0<x<L,\qquad c^2=T_0/\rho_0 .
+\]
+\begin{enumerate}
+    \item Muestre que esta ecuación es $\rho\,u_{tt}=(T\,u_x)_x$. Escriba el problema espacial que resulta de separar variables como un problema de Sturm--Liouville e identifique el peso.
+    \item Muestre que con $u(x,t)=e^{-\gamma x}\,w(x,t)$ la función $w$ satisface $w_{tt}=c^2\big(w_{xx}-\gamma^2w\big)$. Determine los modos normales y las frecuencias propias de la cuerda. ¿Cuál es la frecuencia más baja posible?
+    \item Halle $u(x,t)$ si la cuerda parte de la posición de equilibrio con velocidad uniforme: $u(x,0)=0$, $u_t(x,0)=V$.
+\end{enumerate}
+
+\vspace{0.5cm}
+{\bf Soluci\'on }{\em 3)}
+\vspace{0.5cm}
+
+{\bf (a) Forma de divergencia y problema de Sturm--Liouville}
+
+Calculamos
+$$
+(T\,u_x)_x=T_0\left(e^{2\gamma x}u_x\right)_x=T_0\,e^{2\gamma x}\big(u_{xx}+2\gamma\,u_x\big).
+$$
+Dividiendo $\rho\,u_{tt}=(T\,u_x)_x$ por $\rho=\rho_0e^{2\gamma x}$ se obtiene
+$$
+u_{tt}=\frac{T_0}{\rho_0}\big(u_{xx}+2\gamma u_x\big)=c^2\big(u_{xx}+2\gamma u_x\big),
+$$
+que es la ecuación dada.
+
+Separando variables, $u(x,t)=X(x)\,\Theta(t)$:
+$$
+\rho\,X\,\Theta''=\Theta\,(T X')'
+\quad\Longrightarrow\quad
+\frac{\Theta''}{\Theta}=\frac{(TX')'}{\rho X}=-\lambda .
+$$
+Con los extremos fijos, $u(0,t)=u(L,t)=0$, el problema espacial es
+$$
+\boxed{
+-\big(e^{2\gamma x}X'\big)'=\mu\,e^{2\gamma x}X,\quad 0<x<L,
+\qquad X(0)=X(L)=0,
+\qquad \mu=\frac{\lambda}{c^2},
+}
+$$
+que es un problema de Sturm--Liouville regular de la forma
+$-(pX')'+qX=\mu\,w\,X$ con
+$$
+p(x)=e^{2\gamma x},\qquad q(x)=0,\qquad
+\boxed{w(x)=e^{2\gamma x}}
+$$
+(equivalentemente, $p=T(x)$, $w=\rho(x)$ y autovalor $\lambda$). La ecuación temporal es
+$\Theta''+\lambda\,\Theta=0$. Como $p,w>0$, $q=0$ y las condiciones son de Dirichlet,
+los autovalores son reales y positivos, $\lambda=\omega^2>0$, y las autofunciones
+son ortogonales con peso $w$.
+
+{\bf (b) Cambio de variable, modos normales y frecuencias}
+
+Con $u=e^{-\gamma x}w$:
+$$
+u_x=e^{-\gamma x}\big(w_x-\gamma w\big),
+\qquad
+u_{xx}=e^{-\gamma x}\big(w_{xx}-2\gamma w_x+\gamma^2 w\big),
+$$
+de donde
+$$
+u_{xx}+2\gamma u_x=e^{-\gamma x}\big(w_{xx}-2\gamma w_x+\gamma^2w+2\gamma w_x-2\gamma^2 w\big)
+=e^{-\gamma x}\big(w_{xx}-\gamma^2 w\big).
+$$
+Como $u_{tt}=e^{-\gamma x}w_{tt}$, cancelando el factor $e^{-\gamma x}\neq0$:
+$$
+\boxed{w_{tt}=c^2\big(w_{xx}-\gamma^2 w\big)}
+$$
+(ecuación de Klein--Gordon). Las condiciones de borde se conservan: $w(0,t)=w(L,t)=0$.
+
+Separando $w=W(x)\Theta(t)$: $W''+k^2W=0$, $W(0)=W(L)=0$, cuyas soluciones no triviales son
+$$
+W_n(x)=\sin(k_nx),\qquad k_n=\frac{n\pi}{L},\qquad n=1,2,\ldots
+$$
+y entonces $\Theta''+c^2\big(k_n^2+\gamma^2\big)\Theta=0$. Los modos normales de la cuerda son
+$$
+\boxed{
+u_n(x,t)=e^{-\gamma x}\sin\!\left(\frac{n\pi x}{L}\right)\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big],
+}
+$$
+con frecuencias propias
+$$
+\boxed{
+\omega_n=c\sqrt{\frac{n^2\pi^2}{L^2}+\gamma^2},\qquad n=1,2,\ldots
+}
+$$
+Las autofunciones del problema de Sturm--Liouville de (a) son
+$X_n(x)=e^{-\gamma x}\sin(n\pi x/L)$, con $\lambda_n=\omega_n^2$, y en efecto
+$$
+\int_0^L e^{2\gamma x}X_nX_m\,dx=\int_0^L\sin(k_nx)\sin(k_mx)\,dx=\frac L2\,\delta_{nm}.
+$$
+
+La frecuencia más baja es la del modo fundamental,
+$$
+\boxed{\omega_1=c\sqrt{\frac{\pi^2}{L^2}+\gamma^2}.}
+$$
+Notar que, a diferencia de la cuerda homogénea, $\omega_n>c\gamma$ para todo $n$ y
+todo $L$: $\omega_c=c\gamma$ es una frecuencia de corte, que es la cota inferior
+(ínfimo, no alcanzado) de las frecuencias posibles, a la que tiende $\omega_1$ para
+$L\to\infty$. Por debajo de $c\gamma$ la cuerda no puede oscilar.
+Para $\gamma\to0$ se recupera $\omega_n=n\pi c/L$.
+
+{\bf (c) Solución con $u(x,0)=0$, $u_t(x,0)=V$}
+
+Escribimos
+$$
+u(x,t)=e^{-\gamma x}\sum_{n=1}^\infty\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big]\sin(k_nx).
+$$
+La condición $u(x,0)=0$ implica $A_n=0$ para todo $n$. La condición sobre la velocidad,
+$$
+u_t(x,0)=e^{-\gamma x}\sum_{n=1}^\infty\omega_nB_n\sin(k_nx)=V
+\quad\Longleftrightarrow\quad
+\sum_{n=1}^\infty\omega_nB_n\sin(k_nx)=V\,e^{\gamma x},
+$$
+de modo que (serie de senos en $[0,L]$, o equivalentemente proyectando sobre $X_n$ con peso $e^{2\gamma x}$)
+$$
+\omega_nB_n=\frac2L\int_0^L V\,e^{\gamma x}\sin(k_nx)\,dx .
+$$
+Usando
+$$
+\int_0^L e^{\gamma x}\sin(k_nx)\,dx
+=\left[\frac{e^{\gamma x}\big(\gamma\sin(k_nx)-k_n\cos(k_nx)\big)}{\gamma^2+k_n^2}\right]_0^L
+=\frac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{\gamma^2+k_n^2},
+$$
+y que $\gamma^2+k_n^2=\omega_n^2/c^2$, resulta
+$$
+B_n=\frac{2Vc^2k_n\big(1-(-1)^ne^{\gamma L}\big)}{L\,\omega_n^3}
+=\frac{2\pi n\,Vc^2\big(1-(-1)^ne^{\gamma L}\big)}{L^2\,\omega_n^3}.
+$$
+Finalmente,
+$$
+\boxed{
+u(x,t)=\frac{2\pi Vc^2}{L^2}\,e^{-\gamma x}\sum_{n=1}^\infty
+\frac{n\big(1-(-1)^ne^{\gamma L}\big)}{\omega_n^3}\,
+\sin\!\left(\frac{n\pi x}{L}\right)\sin(\omega_nt),
+\qquad
+\omega_n=c\sqrt{\frac{n^2\pi^2}{L^2}+\gamma^2}.
+}
+$$
+{\em Verificación:} para $\gamma\to0$, $\omega_n=n\pi c/L$ y
+$B_n=\dfrac{2VL\big(1-(-1)^n\big)}{\pi^2c\,n^2}$, que es el resultado conocido para la
+cuerda homogénea (sólo modos impares).
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PROBLEMA 4
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\prob Considere un fluido que se encuentra entre dos cilindros infinitos, de
+radios $a$ y $2a$, cuya temperatura está dada por $u=\alpha r$ con $\alpha$
+constante y $r$ es la coordenada radial cilíndrica. En $t=0$ se fija la
+temperatura de los cilindros de manera que $u(r=a)=T_o$ y $u(r=2a)=2T_o$.
+\begin{enumerate}
+\item Calcule la distribución estacionaria de temperatura.
+\item Encuentre la distribución de temperatura para $t>0$.
+\end{enumerate}
+
+\vspace{0.5cm}
+{\bf Soluci\'on }{\em 4)}
+\vspace{0.5cm}
+
+La temperatura satisface la ecuación del calor $u_t=\kappa\,\nabla^2u$, con $\kappa>0$ la
+difusividad térmica. Por la simetría del problema (datos independientes de $\theta$ y de $z$)
+$u=u(r,t)$, y
+$$
+u_t=\kappa\left(u_{rr}+\frac1r\,u_r\right),\qquad a<r<2a,\ t>0,
+$$
+$$
+u(a,t)=T_0,\qquad u(2a,t)=2T_0,\qquad u(r,0)=\alpha r .
+$$
+
+{\bf (a) Distribución estacionaria}
+
+La solución estacionaria $u_s(r)$ satisface
+$$
+\frac1r\,\frac{d}{dr}\!\left(r\,\frac{du_s}{dr}\right)=0
+\quad\Longrightarrow\quad
+u_s(r)=A+B\ln r .
+$$
+Imponiendo las condiciones de borde: $B\ln 2=T_0$ y $A+B\ln a=T_0$. Luego
+$$
+\boxed{
+u_s(r)=T_0\left(1+\frac{\ln(r/a)}{\ln2}\right)=T_0\left(1+\log_2\frac ra\right).
+}
+$$
+Notar que no coincide con $\alpha r$ (aun cuando $\alpha a=T_0$, en cuyo caso el dato
+inicial es compatible con las condiciones de borde): el perfil lineal no es armónico en
+coordenadas cilíndricas.
+
+{\bf (b) Distribución para $t>0$}
+
+Escribimos $u(r,t)=u_s(r)+v(r,t)$. Entonces $v$ satisface el problema con condiciones
+de borde homogéneas
+$$
+v_t=\kappa\left(v_{rr}+\frac1r v_r\right),
+\qquad v(a,t)=v(2a,t)=0,
+\qquad v(r,0)=f(r):=\alpha r-u_s(r).
+$$
+
+{\em Separación de variables.} Con $v=R(r)\,\Theta(t)$:
+$\Theta'=-\kappa\lambda^2\Theta$ y
+$$
+-\big(rR'\big)'=\lambda^2\,r\,R,\qquad R(a)=R(2a)=0,
+$$
+que es un problema de Sturm--Liouville regular en $[a,2a]$ con $p=r$, $q=0$, peso $w=r$;
+sus autovalores son positivos. La ecuación $R''+R'/r+\lambda^2R=0$ es la de Bessel de orden
+cero en la variable $\lambda r$, con solución general $c_1J_0(\lambda r)+c_2Y_0(\lambda r)$
+(aquí $r\ge a>0$, así que $Y_0$ no debe descartarse). La combinación que se anula en $r=a$ es
+$$
+Z_0(\lambda r):=J_0(\lambda r)\,Y_0(\lambda a)-Y_0(\lambda r)\,J_0(\lambda a),
+$$
+y la condición en $r=2a$ da la ecuación de autovalores
+$$
+\boxed{
+J_0(2a\lambda_n)\,Y_0(a\lambda_n)-Y_0(2a\lambda_n)\,J_0(a\lambda_n)=0,\qquad n=1,2,\ldots
+}
+$$
+cuyas raíces positivas $0<\lambda_1<\lambda_2<\cdots$ satisfacen asintóticamente
+$\lambda_n\simeq n\pi/a$ (numéricamente, $a\lambda_1\approx3.123$, $a\lambda_2\approx6.273$,
+$a\lambda_3\approx9.418$).
+
+{\em Solución formal.} Por lo tanto
+$$
+\boxed{
+u(r,t)=T_0\left(1+\frac{\ln(r/a)}{\ln2}\right)+\sum_{n=1}^\infty c_n\,Z_0(\lambda_nr)\,e^{-\kappa\lambda_n^2t},
+\qquad
+c_n=\frac{\displaystyle\int_a^{2a}\big(\alpha r-u_s(r)\big)Z_0(\lambda_nr)\,r\,dr}{\displaystyle\int_a^{2a}Z_0(\lambda_nr)^2\,r\,dr}.
+}
+$$
+Para $t\to\infty$, $u\to u_s$.
+
+{\em Cálculo de los coeficientes.} Definimos también
+$Z_1(\lambda r):=J_1(\lambda r)Y_0(\lambda a)-Y_1(\lambda r)J_0(\lambda a)$. Como $Z_0$ y $Z_1$
+son combinaciones lineales, con los mismos coeficientes, de funciones de Bessel de primera y
+segunda especie, satisfacen las mismas identidades que $J_0$, $J_1$; en particular
+$\frac{d}{dr}Z_0(\lambda r)=-\lambda Z_1(\lambda r)$. Usando el Wronskiano
+$J_1(x)Y_0(x)-J_0(x)Y_1(x)=\frac{2}{\pi x}$ y la ecuación de autovalores se obtiene
+$$
+Z_1(\lambda_na)=\frac{2}{\pi\lambda_na},
+\qquad
+Z_1(2\lambda_na)=\frac{\rho_n}{\pi\lambda_na},
+\qquad
+\rho_n:=\frac{J_0(a\lambda_n)}{J_0(2a\lambda_n)} .
+$$
+\begin{itemize}
+\item {\em Norma.} De $\int x\,Z_0(x)^2dx=\frac{x^2}{2}\big[Z_0(x)^2+Z_1(x)^2\big]$ y $Z_0=0$ en
+los extremos,
+$$
+N_n:=\int_a^{2a}Z_0(\lambda_nr)^2\,r\,dr
+=\frac12\Big[(2a)^2Z_1(2a\lambda_n)^2-a^2Z_1(a\lambda_n)^2\Big]
+=\frac{2}{\pi^2\lambda_n^2}\big(\rho_n^2-1\big).
+$$
+\item {\em Proyecciones.} Para una función $g$ suave, como $(rZ_0')'=-\lambda_n^2rZ_0$ y $Z_0$
+se anula en los extremos, integrando por partes dos veces,
+$$
+\int_a^{2a}g\,Z_0\,r\,dr=-\frac{1}{\lambda_n^2}\left(\Big[r\,g\,Z_0'\Big]_a^{2a}+\int_a^{2a}Z_0\,(rg')'\,dr\right),
+\qquad Z_0'(a)=-\frac2{\pi a},\quad Z_0'(2a)=-\frac{\rho_n}{\pi a}.
+$$
+Para $g=u_s$ se tiene $(ru_s')'=0$, y
+$$
+\int_a^{2a}u_s\,Z_0\,r\,dr=\frac{2T_0}{\pi\lambda_n^2}\big(2\rho_n-1\big).
+$$
+Para $g=r$ se tiene $(r\cdot1)'=1$, y
+$$
+\int_a^{2a}r\,Z_0\,r\,dr=\frac{2a}{\pi\lambda_n^2}\big(2\rho_n-1\big)-\frac{1}{\lambda_n^2}K_n,
+\qquad
+K_n:=\int_a^{2a}Z_0(\lambda_nr)\,dr=\frac{\rho_n\,\mathbf H_0(2a\lambda_n)-\mathbf H_0(a\lambda_n)}{\lambda_n},
+$$
+donde la última igualdad usa $\int Z_0(x)\,dx=x\,Z_0(x)+\frac{\pi x}{2}\big[Z_1(x)\mathbf H_0(x)-Z_0(x)\mathbf H_1(x)\big]$,
+con $\mathbf H_\nu$ las funciones de Struve.
+\end{itemize}
+Juntando todo,
+$$
+\boxed{
+c_n=\frac{\pi\big(2\rho_n-1\big)\big(\alpha a-T_0\big)-\dfrac{\pi^2\alpha}{2\lambda_n}\Big[\rho_n\,\mathbf H_0(2a\lambda_n)-\mathbf H_0(a\lambda_n)\Big]}{\rho_n^2-1},
+\qquad
+\rho_n=\frac{J_0(a\lambda_n)}{J_0(2a\lambda_n)} .
+}
+$$
+(Las expresiones para $N_n$, $K_n$ y $c_n$ fueron verificadas numéricamente contra la cuadratura directa.)
+En el caso $\alpha a=T_0$, en que el dato inicial es compatible con las condiciones de borde,
+sobrevive sólo el término de Struve. En un examen es razonable aceptar la solución dejando
+los coeficientes $c_n$ expresados como cociente de integrales, o bien con $K_n$ sin evaluar.
+
+\end{document}
