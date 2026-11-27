@@ -1,0 +1,709 @@
+\documentclass[11pt,spanish]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.5\baselineskip}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicion}[teorema]{Proposición}
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Observación}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\inpr}[2]{\left\langle{#1},{#2}\right\rangle}
+\newcommand{\Struve}{\mathbf{H}}
+
+\title{Métodos Matemáticos de la Física II\\[2mm]
+\large Resumen teórico para el Examen Final del 1/12/2026}
+\author{FAMAF -- UNC}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este apunte reúne, de manera autocontenida, los resultados teóricos necesarios para resolver
+los cuatro problemas del examen final del 1/12/2026: (1) métricas, cambios de coordenadas,
+métrica inducida, símbolos de Christoffel y operador de Laplace--Beltrami; (2) ecuaciones
+escalares de primer orden y método de las características; (3) problemas de Sturm--Liouville y
+separación de variables para la ecuación de ondas en un medio inhomogéneo; (4) ecuación del
+calor en coordenadas cilíndricas, solución estacionaria y funciones de Bessel.
+No reemplaza a los apuntes de la cátedra, a los que se remite en cada sección.
+\end{abstract}
+
+\tableofcontents
+
+\section*{Material de la cátedra relacionado}
+\addcontentsline{toc}{section}{Material de la cátedra relacionado}
+
+En el repositorio del curso (carpeta \texttt{notas-de-clase/}) se encuentran los siguientes
+apuntes, que cubren con más detalle los temas aquí resumidos:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{4.2cm}l@{}}
+\toprule
+Tema & Apunte \\
+\midrule
+Métrica, cambios de coordenadas, Christoffel & \texttt{Campos\_tensoriales-Cambios\_de\_coordenadas.pdf} (O.\ Ortiz)\\
+ & \texttt{my-notes/notas-sobre-campos-tensoriales-y-cambios-de-coordenadas.tex}\\
+ & \texttt{my-notes/differential-geometry-cheat-sheet.tex}\\
+Clasificación, características & \texttt{edp\_segundo\_orden\_y\_elípticas.pdf}, \texttt{edp\_hiperbólicas.pdf}\\
+ & \texttt{my-notes/partial-differential-equations.tex}\\
+Sturm--Liouville & \texttt{Sturm-Liouville.pdf} (O.\ Ortiz)\\
+Calor y ondas, separación de variables & \texttt{edp\_parabólicas.pdf}, \texttt{edp\_hiperbólicas.pdf}\\
+ & \texttt{my-notes/pde-cheat-sheet.tex}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Problema del examen & Secciones de este apunte \\
+\midrule
+1 (hiperboloide) & \ref{sec:geometria} \\
+2 (transporte con decaimiento) & \ref{sec:primer-orden} \\
+3 (cuerda inhomogénea) & \ref{sec:SL}, \ref{sec:separacion}, \ref{sec:ondas} \\
+4 (calor entre cilindros) & \ref{sec:SL}, \ref{sec:separacion}, \ref{sec:calor}, \ref{sec:bessel} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Métrica, métrica inducida, Christoffel y Laplaciano}
+\label{sec:geometria}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Tensor métrico y elemento de línea}
+
+Sea un espacio de dimensión $n$ con coordenadas $\{x^1,\dots,x^n\}$. Una métrica es un campo
+tensorial de tipo $(0,2)$, simétrico y no degenerado, $g=g_{ij}\,\dd x^i\otimes \dd x^j$
+(convención de suma sobre índices repetidos). Se lo suele dar mediante el {\em elemento de línea}
+$$
+ds^2=g_{ij}\,dx^i\,dx^j ,
+$$
+que da el cuadrado de la longitud de un desplazamiento infinitesimal $dx^i$. La longitud de una
+curva $x^i(t)$, $t\in[t_0,t_1]$, es $\int_{t_0}^{t_1}\sqrt{g_{ij}\dot x^i\dot x^j}\,dt$.
+Si la métrica es Riemanniana, $(g_{ij})$ es definida positiva en cada punto.
+
+La métrica inversa $g^{ij}$ se define por $g^{ik}g_{kj}=\delta^i_j$. Para una métrica diagonal,
+$g^{ii}=1/g_{ii}$ (sin suma). Denotamos $g=\det(g_{ij})$; el elemento de volumen es
+$\sqrt{g}\,dx^1\cdots dx^n$.
+
+\begin{ejemplo}[Espacio Euclídeo]
+En cartesianas $ds^2=dx^2+dy^2+dz^2$; en cilíndricas $(r,\theta,z)$,
+$ds^2=dr^2+r^2d\theta^2+dz^2$, con $\sqrt g=r$; en esféricas $(\rho,\varphi,\theta)$,
+$ds^2=d\rho^2+\rho^2d\varphi^2+\rho^2\sin^2\varphi\,d\theta^2$.
+\end{ejemplo}
+
+\subsection{Cambio de coordenadas}
+
+Bajo un cambio de coordenadas $x^i=x^i(x^{1'},\dots,x^{n'})$ las componentes de la métrica
+transforman como las de un tensor $(0,2)$:
+$$
+g_{i'j'}=\frac{\partial x^i}{\partial x^{i'}}\frac{\partial x^j}{\partial x^{j'}}\,g_{ij}.
+$$
+En la práctica es más rápido {\em sustituir diferenciales}: se escribe
+$dx^i=\frac{\partial x^i}{\partial x^{k'}}dx^{k'}$ en $ds^2$ y se agrupan términos. Un término
+cruzado $2B\,dx^{1'}dx^{2'}$ corresponde a $g_{1'2'}=g_{2'1'}=B$.
+
+El cambio es admisible (localmente) donde el jacobiano $\det(\partial x^i/\partial x^{j'})$ no se
+anula; equivalentemente, donde $\det(g_{i'j'})\neq 0$, ya que
+$\det(g_{i'j'})=\big[\det(\partial x/\partial x')\big]^2\det(g_{ij})$.
+
+\begin{ejemplo}[Coordenadas ``hiperbólicas'' adaptadas a una familia de superficies]
+Si en cilíndricas se introduce $u$ mediante $z=\sqrt{u^2+r^2}$ (es decir $u^2=z^2-r^2$, $u>0$),
+manteniendo $r,\theta$, entonces
+$dz=(u\,du+r\,dr)/\sqrt{u^2+r^2}$ y basta reemplazar en $dr^2+r^2d\theta^2+dz^2$. Las
+superficies $u=\text{const}$ son hojas de hiperboloides de dos hojas. Esta técnica es general:
+para estudiar una familia de superficies $F(x)=\text{const}$, se usa $F$ como una de las
+coordenadas.
+\end{ejemplo}
+
+\subsection{Métrica inducida sobre una superficie}
+
+Sea $S$ una superficie (hipersuperficie, en general) contenida en un espacio con métrica $g$. Si
+$\{y^1,\dots,y^{n-1}\}$ son coordenadas sobre $S$ y la inclusión está dada por
+$x^i=x^i(y^1,\dots,y^{n-1})$, la {\em métrica inducida} (o primera forma fundamental) es
+$$
+h_{ab}=\frac{\partial x^i}{\partial y^a}\frac{\partial x^j}{\partial y^b}\,g_{ij},
+\qquad a,b=1,\dots,n-1,
+$$
+es decir, la restricción de $g$ a los vectores tangentes a $S$.
+
+{\bf Receta práctica.} Si se dispone de coordenadas $\{y^1,\dots,y^{n-1},u\}$ del espacio
+ambiente en las que $S$ es la superficie de nivel $u=u_0$, la métrica inducida se obtiene
+poniendo $u=u_0$ y $du=0$ en el elemento de línea:
+$$
+ds^2_S=ds^2\big|_{u=u_0,\ du=0}.
+$$
+Alternativamente, si $S$ es un gráfico $z=f(r,\theta)$ en cilíndricas, se sustituye
+$dz=f_r\,dr+f_\theta\,d\theta$ en $dr^2+r^2d\theta^2+dz^2$.
+
+\begin{ejemplo}[Esfera]
+Con $\rho=R$, $d\rho=0$: $ds^2_S=R^2\big(d\varphi^2+\sin^2\varphi\,d\theta^2\big)$.
+\end{ejemplo}
+
+\begin{ejemplo}[Superficie de revolución]
+Si $S$ es $z=f(r)$, entonces $ds^2_S=\big(1+f'(r)^2\big)dr^2+r^2d\theta^2$. Para el paraboloide
+$z=r^2/2$, $ds_S^2=(1+r^2)dr^2+r^2d\theta^2$; para el hiperboloide $z=\sqrt{1+r^2}$,
+$f'=r/\sqrt{1+r^2}$ y $ds_S^2=\frac{1+2r^2}{1+r^2}\,dr^2+r^2d\theta^2$.
+\end{ejemplo}
+
+\subsection{Derivada covariante y símbolos de Christoffel}
+
+La derivada covariante (de Levi-Civita) es la única derivada que (i) envía tensores en tensores,
+(ii) es lineal y cumple la regla de Leibniz, (iii) coincide con la derivada parcial sobre
+escalares, (iv) no tiene torsión y (v) es compatible con la métrica, $\nabla_k g_{ij}=0$. Sobre
+vectores y covectores,
+$$
+\nabla_iV^j=\partial_iV^j+\Gamma^j_{ik}V^k,\qquad
+\nabla_i\omega_j=\partial_i\omega_j-\Gamma^k_{ij}\omega_k ,
+$$
+donde los {\em símbolos de Christoffel} son simétricos, $\Gamma^k_{ij}=\Gamma^k_{ji}$, y se
+obtienen de la métrica por
+$$
+\boxed{\Gamma^k_{ij}=\frac12\,g^{k\ell}\big(\partial_ig_{j\ell}+\partial_jg_{i\ell}-\partial_\ell g_{ij}\big).}
+$$
+Los $\Gamma^k_{ij}$ {\em no} son las componentes de un tensor; en coordenadas cartesianas del
+espacio Euclídeo se anulan. En dimensión $n$ hay $n^2(n+1)/2$ símbolos independientes ($6$ en
+dimensión $2$).
+
+\begin{proposicion}[Métrica diagonal bidimensional]
+\label{prop:christoffel-diag}
+Si $ds^2=A(r)\,dr^2+B(r)\,d\theta^2$ (coeficientes que sólo dependen de $r$), los únicos
+símbolos no nulos son
+$$
+\Gamma^r_{rr}=\frac{A'}{2A},\qquad
+\Gamma^r_{\theta\theta}=-\frac{B'}{2A},\qquad
+\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\frac{B'}{2B}.
+$$
+\end{proposicion}
+\begin{proof}
+La única derivada no nula de la métrica es $\partial_r$. Con métrica diagonal,
+$\Gamma^k_{ij}=\frac{1}{2g_{kk}}(\partial_ig_{jk}+\partial_jg_{ik}-\partial_kg_{ij})$ (sin suma). Para $(k,i,j)=(r,r,r)$ queda $\frac{1}{2A}A'$; para $(r,\theta,\theta)$ queda
+$-\frac{1}{2A}B'$; para $(\theta,r,\theta)$ queda $\frac{1}{2B}B'$; los restantes
+($\Gamma^r_{r\theta}$, $\Gamma^\theta_{rr}$, $\Gamma^\theta_{\theta\theta}$) contienen sólo
+derivadas respecto de $\theta$ o elementos no diagonales y se anulan.
+\end{proof}
+
+\begin{ejemplo}
+Polares ($A=1$, $B=r^2$): $\Gamma^r_{\theta\theta}=-r$, $\Gamma^\theta_{r\theta}=1/r$.
+Paraboloide ($A=1+r^2$, $B=r^2$): $\Gamma^r_{rr}=\frac{r}{1+r^2}$,
+$\Gamma^r_{\theta\theta}=-\frac{r}{1+r^2}$, $\Gamma^\theta_{r\theta}=\frac1r$.
+\end{ejemplo}
+
+{\bf Atajo: método lagrangiano.} Las geodésicas son extremos de
+$\mathcal L=\frac12g_{ij}\dot x^i\dot x^j$; las ecuaciones de Euler--Lagrange toman la forma
+$\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0$, de donde los $\Gamma$ se leen como coeficientes
+(recordando que los términos cruzados aparecen dos veces, $2\Gamma^k_{ij}\dot x^i\dot x^j$ con
+$i\neq j$). Es una buena verificación.
+
+\subsection{Operador de Laplace (Laplace--Beltrami)}
+
+Sobre una función escalar $f$, el Laplaciano es la traza de las segundas derivadas covariantes:
+$$
+\Delta f=g^{ij}\nabla_i\nabla_jf=g^{ij}\big(\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf\big).
+$$
+Una forma equivalente, que suele ser más rápida y no requiere los Christoffel, es
+$$
+\boxed{\Delta f=\frac{1}{\sqrt g}\,\partial_i\!\left(\sqrt g\,g^{ij}\,\partial_jf\right).}
+$$
+La equivalencia se sigue de la identidad $\Gamma^i_{ik}=\partial_k\ln\sqrt g$ y de
+$\partial_k g^{ij}=-\Gamma^i_{k\ell}g^{\ell j}-\Gamma^j_{k\ell}g^{i\ell}$. Comparar ambos
+resultados es un excelente control de las cuentas.
+
+Para $ds^2=A(r)dr^2+B(r)d\theta^2$, con $\sqrt g=\sqrt{AB}$:
+$$
+\Delta f=\frac{1}{\sqrt{AB}}\,\partial_r\!\left(\sqrt{\frac{B}{A}}\,\partial_rf\right)+\frac{1}{B}\,\partial_\theta^2f
+=\frac{1}{A}f_{rr}+\frac{1}{2A}\left(\frac{B'}{B}-\frac{A'}{A}\right)f_r+\frac1Bf_{\theta\theta}.
+$$
+\begin{ejemplo}
+Polares ($A=1$, $B=r^2$): $\Delta f=f_{rr}+\frac1rf_r+\frac1{r^2}f_{\theta\theta}$.
+Cilíndricas, para $f=f(r)$: $\Delta f=\frac1r\,(rf')'$.
+Esfera de radio $R$: $\Delta f=\frac{1}{R^2}\Big[\frac{1}{\sin\varphi}\partial_\varphi(\sin\varphi\,\partial_\varphi f)+\frac{1}{\sin^2\varphi}\partial^2_\theta f\Big]$.
+\end{ejemplo}
+
+{\bf Controles útiles.} (i) Cerca de un punto donde la superficie es tangente a un plano y las
+coordenadas se reducen a polares, el Laplaciano debe tender al Laplaciano plano. (ii) La
+signatura y la positividad de $g_{ij}$ deben mantenerse. (iii) Las dimensiones de cada término
+deben coincidir.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Ecuaciones escalares de primer orden: método de las características}
+\label{sec:primer-orden}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Ecuación lineal en dos variables}
+
+Consideremos, para $u=u(t,x)$ de clase $C^1$,
+$$
+a(t,x)\,u_t+b(t,x)\,u_x+c(t,x)\,u=f(t,x).
+$$
+La parte principal $a\,u_t+b\,u_x$ es la derivada direccional de $u$ en la dirección del campo
+de vectores $X=a\,\partial_t+b\,\partial_x$. Las {\em curvas características} son las curvas
+integrales de $X$:
+$$
+\frac{dt}{ds}=a(t,x),\qquad \frac{dx}{ds}=b(t,x).
+$$
+A lo largo de una característica $s\mapsto(t(s),x(s))$, la regla de la cadena da
+$$
+\frac{d}{ds}u\big(t(s),x(s)\big)=a\,u_t+b\,u_x ,
+$$
+de modo que la EDP se reduce a la {\em EDO}
+$$
+\frac{du}{ds}+c\,u=f\qquad\text{sobre cada característica.}
+$$
+Si $a\neq0$ se puede usar $t$ como parámetro: $\dfrac{dx}{dt}=\dfrac ba$.
+
+\subsection{Caso de coeficientes constantes: ecuación de transporte}
+
+Para $u_t+v\,u_x=0$ con $v$ constante, las características son las rectas
+$$
+x=\xi+vt,\qquad \xi\in\RR ,
+$$
+y $u$ es constante sobre ellas: $u(t,x)=F(x-vt)$, con $F$ arbitraria. Es una onda que viaja a
+velocidad $v$ sin cambiar de forma. El dato inicial $u(0,x)=u_0(x)$ fija $F=u_0$.
+
+\subsection{Coordenadas características}
+
+Una forma sistemática de resolver es cambiar a coordenadas $(t,\xi)$, donde $\xi$ etiqueta la
+característica y $t$ la recorre. Para el transporte, $\Phi(t,\xi)=(t,\xi+vt)$ es un
+difeomorfismo de $\RR^2$ con inversa $(t,x)\mapsto(t,x-vt)$. Definiendo
+$U(t,\xi)=u(t,\xi+vt)$:
+$$
+U_t(t,\xi)=\big(u_t+v\,u_x\big)(t,\xi+vt).
+$$
+Por lo tanto la EDP $u_t+vu_x+au=g$ es equivalente a la familia de EDOs (una por cada $\xi$)
+$$
+U_t+a\,U=G(t,\xi),\qquad G(t,\xi)=g(t,\xi+vt).
+$$
+La equivalencia ``si y sólo si'' es consecuencia de que $\Phi$ es biyectiva: una función se
+anula en todo $(t,x)$ si y sólo si su composición con $\Phi$ se anula en todo $(t,\xi)$.
+
+\subsection{Resolución de la EDO y solución general}
+
+La EDO lineal $U_t+aU=G$ ($a$ constante) se resuelve con el factor integrante $e^{at}$:
+$$
+U(t,\xi)=e^{-at}\Big(F(\xi)+\int_0^te^{as}G(s,\xi)\,ds\Big),
+$$
+donde la ``constante'' de integración $F$ puede depender del parámetro $\xi$. En el caso
+homogéneo ($G=0$):
+$$
+\boxed{u(t,x)=e^{-at}\,F(x-vt),\qquad F\in C^1(\RR)\ \text{arbitraria},\qquad F(x)=u(0,x).}
+$$
+Interpretación: transporte a velocidad $v$ con amortiguamiento (si $a>0$) o crecimiento
+(si $a<0$) exponencial.
+
+\begin{observacion}
+La solución general de una EDP de primer orden en dos variables contiene una función arbitraria
+de una variable (no una constante), pues hay una ``constante'' por cada característica. Para un
+problema bien planteado (problema de Cauchy) se da $u$ sobre una curva que corte a cada
+característica exactamente una vez y que no sea tangente a ellas (curva no característica).
+\end{observacion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problemas de Sturm--Liouville}
+\label{sec:SL}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Definición}
+
+\begin{definicion}
+Un problema de Sturm--Liouville {\em regular} en $[a,b]$ es el problema de autovalores
+$$
+\mathcal L y:=-\big(p(x)\,y'\big)'+q(x)\,y=\lambda\,w(x)\,y,\qquad a<x<b,
+$$
+$$
+\alpha_1y(a)+\alpha_2y'(a)=0,\qquad \beta_1y(b)+\beta_2y'(b)=0,
+$$
+con $p\in C^1[a,b]$, $q,w\in C[a,b]$, $p>0$ y $w>0$ en $[a,b]$, y
+$(\alpha_1,\alpha_2)\neq(0,0)$, $(\beta_1,\beta_2)\neq(0,0)$. La función $w$ se llama
+{\em peso}.
+\end{definicion}
+
+Si $p$ o $w$ se anulan en un extremo, o el intervalo es infinito, el problema es {\em singular}
+(por ejemplo Bessel en $[0,a]$ o Legendre en $[-1,1]$); en ese caso la condición en el extremo
+singular se reemplaza por acotación de la solución. El problema del anillo $a\le r\le 2a$ de la
+Sección~\ref{sec:bessel} es {\em regular}, ya que $p=w=r>0$ allí.
+
+\subsection{Propiedades fundamentales}
+
+Con el producto interno con peso
+$$
+\inpr{f}{g}_w=\int_a^b f(x)\,g(x)\,w(x)\,dx ,
+$$
+el operador $w^{-1}\mathcal L$ es simétrico (autoadjunto) en el espacio de funciones que cumplen
+las condiciones de borde, gracias a la {\em identidad de Lagrange}
+$$
+\int_a^b\big(f\,\mathcal Lg-g\,\mathcal Lf\big)\,dx=\Big[p\,\big(g\,f'-f\,g'\big)\Big]_a^b=0 .
+$$
+
+\begin{teorema}
+Para un problema de Sturm--Liouville regular:
+\begin{enumerate}[label=(\roman*)]
+\item los autovalores son reales y forman una sucesión $\lambda_1<\lambda_2<\cdots\to\infty$;
+\item cada autovalor es simple (un solo autovector, salvo múltiplos);
+\item autofunciones de autovalores distintos son ortogonales con peso $w$:
+$\int_a^by_ny_m\,w\,dx=0$ si $n\neq m$;
+\item las autofunciones forman una base ortogonal completa de $L^2_w(a,b)$: para toda $f$ de
+cuadrado integrable con peso $w$,
+$$
+f=\sum_{n=1}^\infty c_ny_n,\qquad c_n=\frac{\inpr{y_n}{f}_w}{\inpr{y_n}{y_n}_w}
+=\frac{\int_a^bf\,y_n\,w\,dx}{\int_a^by_n^2\,w\,dx},
+$$
+con convergencia en media cuadrática (y uniforme si $f$ es suave y cumple las condiciones de
+borde);
+\item la autofunción $y_n$ tiene exactamente $n-1$ ceros en $(a,b)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proposicion}[Cociente de Rayleigh y positividad]
+Multiplicando $\mathcal Ly=\lambda wy$ por $y$ e integrando por partes,
+$$
+\lambda=\frac{\int_a^b\big(p\,y'^2+q\,y^2\big)dx-\big[p\,y\,y'\big]_a^b}{\int_a^b w\,y^2\,dx}.
+$$
+En particular, con condiciones de Dirichlet $y(a)=y(b)=0$ y $q\ge0$, todos los autovalores son
+estrictamente positivos (si $\lambda=0$, entonces $y'\equiv0$ y $y\equiv0$).
+\end{proposicion}
+
+\subsection{Llevar una EDO a la forma de Sturm--Liouville}
+
+Toda EDO lineal de segundo orden
+$$
+A(x)\,y''+B(x)\,y'+C(x)\,y+\lambda\,D(x)\,y=0,\qquad A>0,
+$$
+se lleva a la forma de Sturm--Liouville multiplicando por el factor integrante
+$\mu(x)=\frac{1}{A}\exp\!\big(\int\frac BA\,dx\big)$:
+$$
+p=\exp\!\Big(\int\frac BA\,dx\Big),\qquad q=-\frac{C}{A}\,p,\qquad w=\frac{D}{A}\,p .
+$$
+En efecto, $(py')'=p\,y''+p'\,y'=p\big(y''+\tfrac BA\,y'\big)$.
+
+\begin{ejemplo}
+$y''+2\gamma y'+\mu y=0$ ($\gamma$ constante): $p=e^{2\gamma x}$, $q=0$, $w=e^{2\gamma x}$, es
+decir $-(e^{2\gamma x}y')'=\mu\,e^{2\gamma x}y$.
+
+Bessel de orden $\nu$ en la variable $r$, $r^2R''+rR'+(\lambda^2r^2-\nu^2)R=0$: dividiendo por $r$,
+$-(rR')'+\frac{\nu^2}{r}R=\lambda^2\,r\,R$; o sea $p=r$, $q=\nu^2/r$, $w=r$.
+\end{ejemplo}
+
+\subsection{Eliminación del término de derivada primera}
+
+En $y''+b(x)\,y'+c(x)\,y=0$, la sustitución
+$$
+y=\exp\!\Big(-\frac12\int b\,dx\Big)\,z
+$$
+elimina el término en $z'$ y produce
+$$
+z''+\Big(c-\frac{b^2}{4}-\frac{b'}{2}\Big)z=0 .
+$$
+En particular, para $b=2\gamma$ constante, $y=e^{-\gamma x}z$ y $z''+(c-\gamma^2)z=0$. Las
+condiciones de Dirichlet se preservan ($e^{-\gamma x}\neq0$) y la ortogonalidad con peso
+$e^{2\gamma x}$ de las $y_n$ se convierte en la ortogonalidad usual (peso $1$) de las $z_n$:
+$\int y_ny_m\,e^{2\gamma x}dx=\int z_nz_m\,dx$.
+
+\subsection{El ejemplo básico}
+
+$-y''=\lambda y$, $y(0)=y(L)=0$: $\lambda_n=(n\pi/L)^2$, $y_n=\sin(n\pi x/L)$,
+$\int_0^Ly_ny_m\,dx=\frac L2\delta_{nm}$, $n\in\NN$. Es la base de la serie de senos en $[0,L]$:
+$$
+f(x)=\sum_{n\ge1}b_n\sin\frac{n\pi x}{L},\qquad b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}\,dx .
+$$
+Una integral que aparece a menudo es
+$$
+\int e^{\gamma x}\sin(kx)\,dx=\frac{e^{\gamma x}\big(\gamma\sin kx-k\cos kx\big)}{\gamma^2+k^2},
+$$
+$$
+\int_0^Le^{\gamma x}\sin\frac{n\pi x}{L}\,dx=\frac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{\gamma^2+k_n^2},\quad k_n=\frac{n\pi}{L}.
+$$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Separación de variables: esquema general}
+\label{sec:separacion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Consideremos problemas de la forma
+$$
+w(x)\,\partial_t u=-\mathcal Lu\quad\text{(tipo calor)}\qquad\text{o}\qquad
+w(x)\,\partial_t^2u=-\mathcal Lu\quad\text{(tipo ondas)},
+$$
+con $\mathcal L$ un operador de Sturm--Liouville en la variable espacial, condiciones de borde
+{\em homogéneas} y datos iniciales. El método es:
+\begin{enumerate}
+\item {\bf Homogeneizar las condiciones de borde.} Si son inhomogéneas pero independientes del
+tiempo, se escribe $u=u_s+v$, con $u_s$ la solución estacionaria ($\mathcal Lu_s=0$ con las
+condiciones de borde dadas). Entonces $v$ satisface la misma EDP con condiciones homogéneas y
+dato inicial $v(x,0)=u(x,0)-u_s(x)$.
+\item {\bf Separar.} Con $v=X(x)\,T(t)$, se obtiene
+$\frac{\mathcal LX}{wX}=-\frac{T'}{T}$ (o $-\frac{T''}{T}$) $=\lambda$, constante. La parte
+espacial es el problema de Sturm--Liouville $\mathcal LX=\lambda wX$ con las condiciones de borde
+homogéneas.
+\item {\bf Resolver el problema de autovalores}, obteniendo $\{\lambda_n,X_n\}$.
+\item {\bf Resolver la parte temporal}: $T_n=e^{-\lambda_nt}$ (calor) o
+$T_n=A_n\cos\omega_nt+B_n\sin\omega_nt$ con $\omega_n=\sqrt{\lambda_n}$ (ondas).
+\item {\bf Superponer} $v=\sum_nX_nT_n$ e {\bf imponer los datos iniciales} proyectando con el
+peso $w$ (completitud y ortogonalidad del Teorema de Sturm--Liouville).
+\end{enumerate}
+
+\begin{observacion}
+Si la EDP se escribe $\rho\,u_{tt}=(T\,u_x)_x$, el peso del problema espacial es $\rho$ y
+$p=T$. Esto es lo que garantiza la ortogonalidad de los modos y su energía finita.
+Si los coeficientes de la EDP se dan en forma no divergente, primero hay que llevarla a forma de
+Sturm--Liouville (Sección~\ref{sec:SL}) para identificar el peso correcto: proyectar con peso
+$1$ en lugar de $w$ da coeficientes incorrectos.
+\end{observacion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Ecuación de ondas en una cuerda inhomogénea}
+\label{sec:ondas}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Deducción y energía}
+
+Para una cuerda de densidad lineal $\rho(x)$ y tensión $T(x)$, con desplazamientos transversales
+pequeños $u(x,t)$, la segunda ley de Newton aplicada a un elemento $[x,x+dx]$ da
+$$
+\rho(x)\,u_{tt}=\big(T(x)\,u_x\big)_x .
+$$
+Es hiperbólica (pues $\rho,T>0$). Con extremos fijos, la energía
+$$
+E(t)=\frac12\int_0^L\big(\rho\,u_t^2+T\,u_x^2\big)\,dx
+$$
+se conserva: $\dot E=\int(\rho u_tu_{tt}+Tu_xu_{xt})dx=\int u_t\big[(Tu_x)_x\big]dx+\int Tu_xu_{xt}dx=[Tu_xu_t]_0^L=0$.
+De aquí se sigue la unicidad de la solución del problema con datos iniciales y de borde.
+
+Si $T=T_0e^{2\gamma x}$ y $\rho=\rho_0e^{2\gamma x}$, dividiendo por $\rho$:
+$$
+u_{tt}=c^2\big(u_{xx}+2\gamma u_x\big),\qquad c^2=T_0/\rho_0 .
+$$
+
+\subsection{Reducción a Klein--Gordon y relación de dispersión}
+
+Con $u=e^{-\gamma x}w$ (Sección~\ref{sec:SL}), $u_{xx}+2\gamma u_x=e^{-\gamma x}(w_{xx}-\gamma^2w)$,
+y $w$ satisface la ecuación de {\em Klein--Gordon} unidimensional
+$$
+w_{tt}=c^2\big(w_{xx}-\gamma^2w\big).
+$$
+Para ondas planas $w=e^{i(kx-\omega t)}$ se obtiene la {\em relación de dispersión}
+$$
+\omega^2=c^2\big(k^2+\gamma^2\big),
+$$
+que, a diferencia de la ecuación de ondas usual ($\omega=c|k|$), es dispersiva y presenta una
+{\em frecuencia de corte} $\omega_c=c\gamma$: no hay ondas propagantes con $\omega<c\gamma$ (para
+esas frecuencias $k$ es imaginario y las soluciones son evanescentes).
+
+\subsection{Modos normales}
+
+Con extremos fijos, $w(0,t)=w(L,t)=0$ impone $k_n=n\pi/L$, de modo que
+$$
+u_n(x,t)=e^{-\gamma x}\sin(k_nx)\big(A_n\cos\omega_nt+B_n\sin\omega_nt\big),\qquad
+\omega_n=c\sqrt{k_n^2+\gamma^2}.
+$$
+Notar que $\omega_n>c\gamma$ para todo $n$ y todo $L$, y $\omega_1\to c\gamma$ cuando
+$L\to\infty$. Los coeficientes se obtienen de los datos iniciales:
+$$
+u(x,0)=e^{-\gamma x}\sum A_n\sin k_nx,\qquad u_t(x,0)=e^{-\gamma x}\sum\omega_nB_n\sin k_nx,
+$$
+es decir, se desarrollan $e^{\gamma x}u(x,0)$ y $e^{\gamma x}u_t(x,0)$ en serie de senos
+(equivalente a proyectar $u(x,0)$, $u_t(x,0)$ sobre $X_n=e^{-\gamma x}\sin k_nx$ con peso
+$e^{2\gamma x}$).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Ecuación del calor con simetría cilíndrica}
+\label{sec:calor}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Planteo}
+
+La temperatura en un medio de difusividad $\kappa>0$ (sin fuentes) satisface la ecuación
+parabólica
+$$
+u_t=\kappa\,\Delta u .
+$$
+Si el dominio, los datos de borde y el dato inicial no dependen de $\theta$ ni de $z$
+(cilindros coaxiales infinitos), la solución tampoco (por unicidad), y
+$$
+u_t=\kappa\Big(u_{rr}+\frac1r\,u_r\Big)=\frac{\kappa}{r}\big(r\,u_r\big)_r .
+$$
+Multiplicando por $r$: $r\,u_t=\kappa\,(ru_r)_r$, que es de la forma $w\,u_t=-\mathcal Lu$ con
+$p=w=r$.
+
+\subsection{Unicidad y principio del máximo}
+
+Para el problema con datos de Dirichlet en $r=a$, $r=b$ y dato inicial, la solución es única:
+si $u_1,u_2$ son soluciones, $\delta=u_1-u_2$ tiene datos nulos y
+$\frac{d}{dt}\frac12\int_a^b\delta^2\,r\,dr=-\kappa\int_a^b\delta_r^2\,r\,dr\le0$, de donde
+$\delta\equiv0$. Además vale el principio del máximo: el máximo y el mínimo de $u$ en
+$[a,b]\times[0,t_1]$ se alcanzan en $t=0$ o en el borde.
+
+\subsection{Solución estacionaria}
+
+La solución estacionaria radial satisface la ecuación de Laplace
+$\frac1r(ru_s')'=0$, de donde
+$$
+u_s(r)=A+B\ln r .
+$$
+Con $u_s(a)=T_a$ y $u_s(b)=T_b$:
+$$
+u_s(r)=T_a+(T_b-T_a)\,\frac{\ln(r/a)}{\ln(b/a)} .
+$$
+Notar que una función lineal en $r$ {\em no} es armónica en el plano ($\Delta r=1/r\ne0$).
+
+\subsection{Solución transitoria}
+
+Con $u=u_s+v$, $v$ satisface $v_t=\frac\kappa r(rv_r)_r$, $v(a,t)=v(b,t)=0$,
+$v(r,0)=u(r,0)-u_s(r)$. Separando $v=R(r)\,e^{-\kappa\lambda^2t}$:
+$$
+-(rR')'=\lambda^2\,r\,R,\qquad R(a)=R(b)=0,
+$$
+que es la ecuación de Bessel de orden cero en la variable $\lambda r$ (Sección~\ref{sec:bessel}).
+Entonces
+$$
+u(r,t)=u_s(r)+\sum_{n\ge1}c_n\,R_n(r)\,e^{-\kappa\lambda_n^2t},\qquad
+c_n=\frac{\int_a^b\big(u(r,0)-u_s(r)\big)R_n(r)\,r\,dr}{\int_a^bR_n(r)^2\,r\,dr},
+$$
+y $u\to u_s$ exponencialmente, con tiempo característico $1/(\kappa\lambda_1^2)$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Funciones de Bessel}
+\label{sec:bessel}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{La ecuación de Bessel y sus soluciones}
+
+La ecuación de Bessel de orden $\nu\ge0$ es
+$$
+x^2y''+x\,y'+(x^2-\nu^2)\,y=0 .
+$$
+Aparece al separar variables en el Laplaciano en coordenadas polares o cilíndricas: si
+$\Delta u+\lambda^2u=0$ y $u=R(r)\,e^{i\nu\theta}$, entonces $R(r)=y(\lambda r)$.
+Su solución general es
+$$
+y=c_1J_\nu(x)+c_2Y_\nu(x),
+$$
+con $J_\nu$ (primera especie, regular en $x=0$) e $Y_\nu$ (segunda especie, o Neumann,
+singular en $x=0$). Para $\nu=0$:
+$$
+J_0(x)=\sum_{k\ge0}\frac{(-1)^k}{(k!)^2}\Big(\frac x2\Big)^{2k},\qquad
+Y_0(x)\simeq\frac2\pi\ln\frac x2\quad(x\to0^+).
+$$
+En un disco ($0\le r\le a$) la acotación en $r=0$ descarta $Y_\nu$. En un {\em anillo}
+($0<a\le r\le b$) {\em ambas} soluciones son admisibles.
+
+Para $x\to\infty$,
+$$
+J_\nu(x)\simeq\sqrt{\frac{2}{\pi x}}\cos\Big(x-\frac{\nu\pi}2-\frac\pi4\Big),\qquad
+Y_\nu(x)\simeq\sqrt{\frac{2}{\pi x}}\sin\Big(x-\frac{\nu\pi}2-\frac\pi4\Big).
+$$
+
+\subsection{Identidades}
+
+Valen tanto para $J_\nu$ como para $Y_\nu$ y, por linealidad, para cualquier ``función
+cilíndrica'' $Z_\nu=\alpha J_\nu+\beta Y_\nu$ con $\alpha,\beta$ independientes de $\nu$:
+$$
+\big(x^\nu Z_\nu\big)'=x^\nu Z_{\nu-1},\qquad
+\big(x^{-\nu}Z_\nu\big)'=-x^{-\nu}Z_{\nu+1},
+$$
+$$
+Z_{\nu-1}+Z_{\nu+1}=\frac{2\nu}{x}Z_\nu,\qquad Z_{\nu-1}-Z_{\nu+1}=2Z_\nu' .
+$$
+En particular,
+$$
+Z_0'(x)=-Z_1(x),\qquad \int x\,Z_0(x)\,dx=x\,Z_1(x),\qquad \frac{d}{dr}Z_0(\lambda r)=-\lambda Z_1(\lambda r).
+$$
+{\bf Wronskiano:}
+$$
+J_\nu(x)Y_\nu'(x)-J_\nu'(x)Y_\nu(x)=\frac{2}{\pi x},\qquad\text{y para }\nu=0:\quad
+J_1(x)Y_0(x)-J_0(x)Y_1(x)=\frac{2}{\pi x}.
+$$
+
+\subsection{Integrales de Lommel (normas)}
+
+Si $Z_\nu(\lambda r)$ resuelve la ecuación de Bessel en la variable $\lambda r$,
+$$
+\int r\,Z_\nu(\lambda r)^2\,dr=\frac{r^2}{2}\Big[Z_\nu'(\lambda r)^2+\Big(1-\frac{\nu^2}{\lambda^2r^2}\Big)Z_\nu(\lambda r)^2\Big],
+$$
+y para $\nu=0$: $\displaystyle\int r\,Z_0(\lambda r)^2\,dr=\frac{r^2}{2}\big[Z_0(\lambda r)^2+Z_1(\lambda r)^2\big]$.
+
+Para el disco con $J_0(\lambda_na)=0$: $\int_0^aJ_0(\lambda_nr)^2\,r\,dr=\frac{a^2}{2}J_1(\lambda_na)^2$.
+
+\subsection{Integrales con funciones de Struve}
+
+$\int Z_0(x)\,dx$ no es elemental. Con las funciones de Struve $\Struve_\nu$,
+$$
+\int Z_0(x)\,dx=x\,Z_0(x)+\frac{\pi x}{2}\big[Z_1(x)\Struve_0(x)-Z_0(x)\Struve_1(x)\big]+C.
+$$
+Por eso, al desarrollar datos iniciales como $f(r)=r$ con peso $r$, suele dejarse el resultado
+en términos de $\int Z_0\,dr$ o de funciones de Struve. En cambio, datos como $f=\text{const}$ o
+$f=r^2$ dan integrales en términos de $Z_1$ únicamente.
+
+\subsection{Problema de autovalores en un anillo}
+
+Sea $-(rR')'=\lambda^2rR$ en $a<r<b$, $R(a)=R(b)=0$. La combinación que se anula en $r=a$ es
+$$
+Z_0(\lambda r)=J_0(\lambda r)\,Y_0(\lambda a)-Y_0(\lambda r)\,J_0(\lambda a),
+$$
+y la condición en $r=b$ da la {\em ecuación de autovalores} trascendente
+$$
+J_0(\lambda b)\,Y_0(\lambda a)-Y_0(\lambda b)\,J_0(\lambda a)=0 .
+$$
+Por el teorema de Sturm--Liouville sus raíces positivas forman una sucesión
+$0<\lambda_1<\lambda_2<\cdots\to\infty$; asintóticamente (usando las expresiones para
+$x\to\infty$) $\sin\big(\lambda(b-a)\big)\simeq0$, o sea
+$$
+\lambda_n\simeq\frac{n\pi}{b-a}.
+$$
+Las autofunciones $R_n(r)=Z_0(\lambda_nr)$ son ortogonales con peso $r$.
+
+{\bf Fórmulas útiles} (con $Z_1(\lambda r):=J_1(\lambda r)Y_0(\lambda a)-Y_1(\lambda r)J_0(\lambda a)$).
+Del Wronskiano y de la ecuación de autovalores,
+$$
+Z_1(\lambda_na)=\frac{2}{\pi\lambda_na},\qquad
+Z_1(\lambda_nb)=\frac{2}{\pi\lambda_nb}\,\frac{J_0(\lambda_na)}{J_0(\lambda_nb)},
+$$
+y entonces, por Lommel,
+$$
+\int_a^bZ_0(\lambda_nr)^2\,r\,dr=\frac{2}{\pi^2\lambda_n^2}\left[\frac{J_0(\lambda_na)^2}{J_0(\lambda_nb)^2}-1\right].
+$$
+
+{\bf Proyecciones por partes.} Para una función suave $g$, usando
+$(rZ_0')'=-\lambda_n^2rZ_0$ y $Z_0(\lambda_na)=Z_0(\lambda_nb)=0$ (identidad de Green):
+$$
+\int_a^bg\,Z_0(\lambda_nr)\,r\,dr=-\frac{1}{\lambda_n^2}\left(\Big[r\,g\,\tfrac{d}{dr}Z_0(\lambda_nr)\Big]_a^b+\int_a^bZ_0(\lambda_nr)\,(rg')'\,dr\right).
+$$
+Si $g$ es armónica radial ($g=A+B\ln r$, es decir $(rg')'=0$) sólo sobreviven los términos de
+borde; si $g=r$, $(rg')'=1$ y aparece $\int Z_0\,dr$; si $g=r^2$, $(rg')'=4r$ y aparece
+$\int rZ_0\,dr=\frac{r}{\lambda}Z_1(\lambda r)$.
+
+\subsection*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{itemize}[leftmargin=*]
+\item O.\ E.\ Ortiz, apuntes de la cátedra (carpeta \texttt{notas-de-clase/}).
+\item M.\ Blennow, {\em Mathematical Methods for Physics and Engineering}, CRC Press, 2018.
+\item K.\ F.\ Riley, M.\ P.\ Hobson, S.\ J.\ Bence, {\em Mathematical Methods for Physics and
+Engineering}, Cambridge University Press.
+\item G.\ B.\ Arfken, H.\ J.\ Weber, F.\ E.\ Harris, {\em Mathematical Methods for Physicists},
+7th ed., Elsevier.
+\item O.\ A.\ Reula, {\em Métodos Matemáticos de la Física}, Editorial de la UNC.
+\item NIST Digital Library of Mathematical Functions, caps.\ 10 (Bessel) y 11 (Struve),
+\url{https://dlmf.nist.gov}.
+\end{itemize}
+
+\end{document}
