@@ -29,6 +29,12 @@
 \newcommand{\inpr}[2]{\left\langle{#1},{#2}\right\rangle}
 \newcommand{\Struve}{\mathbf{H}}
 
+% Entorno de preguntas y respuestas (Sección de Q&A)
+\newcounter{pregunta}
+\newenvironment{pregunta}{\refstepcounter{pregunta}\par\medskip\noindent
+  {\bfseries Pregunta \thepregunta.}\itshape\ }{\par}
+\newenvironment{respuesta}{\par\smallskip\noindent{\bfseries Respuesta.}\ }{\hfill$\square$\par\medskip}
+
 \title{Métodos Matemáticos de la Física II\\[2mm]
 \large Resumen teórico para el Examen Final del 1/12/2026}
 \author{FAMAF -- UNC}
@@ -39,7 +45,9 @@
 
 \begin{abstract}
 Este apunte reúne, de manera autocontenida, los resultados teóricos necesarios para resolver
-los cuatro problemas del examen final del 1/12/2026: (1) métricas, cambios de coordenadas,
+los cuatro problemas del examen final del 1/12/2026: (0) un repaso de vectores, covectores y
+tensores, que fija el significado de expresiones como $g=g_{ij}\,dx^i\otimes dx^j$ y
+$ds^2=g_{ij}\,dx^i\,dx^j$; (1) métricas, cambios de coordenadas,
 métrica inducida, símbolos de Christoffel y operador de Laplace--Beltrami; (2) ecuaciones
 escalares de primer orden y método de las características; (3) problemas de Sturm--Liouville y
 separación de variables para la ecuación de ondas en un medio inhomogéneo; (4) ecuación del
@@ -77,13 +85,240 @@ Calor y ondas, separación de variables & \texttt{edp\_parabólicas.pdf}, \textt
 \toprule
 Problema del examen & Secciones de este apunte \\
 \midrule
-1 (hiperboloide) & \ref{sec:geometria} \\
+1 (hiperboloide) & \ref{sec:tensores}, \ref{sec:geometria} \\
 2 (transporte con decaimiento) & \ref{sec:primer-orden} \\
 3 (cuerda inhomogénea) & \ref{sec:SL}, \ref{sec:separacion}, \ref{sec:ondas} \\
 4 (calor entre cilindros) & \ref{sec:SL}, \ref{sec:separacion}, \ref{sec:calor}, \ref{sec:bessel} \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Repaso: vectores, covectores y tensores}
+\label{sec:tensores}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Esta sección fija el significado preciso de los objetos que aparecen en la
+Sección~\ref{sec:geometria}. En particular aclara una ambigüedad de notación frecuente: en
+$g=g_{ij}\,dx^i\otimes dx^j$ los $dx^i$ son covectores, mientras que en
+$ds^2=g_{ij}\,dx^i\,dx^j$ parecen ``desplazamientos infinitesimales''. Veremos que se trata
+{\em de los mismos objetos} y que ambas expresiones denotan el mismo tensor
+(Sección~\ref{subsec:ds2}).
+
+\subsection{Álgebra tensorial en un espacio vectorial}
+
+Sea $V$ un espacio vectorial real de dimensión $n$ con base $\{e_i\}$.
+
+\begin{definicion}[Espacio dual]
+El {\em dual} $V^*$ es el espacio de las funcionales lineales $\omega:V\to\RR$ (covectores o
+1-formas). La {\em base dual} $\{\theta^i\}$ de $V^*$ se define por
+$\theta^i(e_j)=\delta^i_j$. Si $v=v^je_j$, entonces $\theta^i(v)=v^i$: {\em el covector
+$\theta^i$ es la funcional que extrae la $i$-ésima componente}. Todo covector se escribe
+$\omega=\omega_i\theta^i$, con $\omega_i=\omega(e_i)$, y $\omega(v)=\omega_iv^i$.
+\end{definicion}
+
+\begin{definicion}[Tensores]
+Un tensor de tipo $(k,l)$ es una función multilineal
+$$
+T:\underbrace{V^*\times\cdots\times V^*}_{k}\times\underbrace{V\times\cdots\times V}_{l}\to\RR .
+$$
+Los vectores son tensores $(1,0)$ (vía $v(\omega):=\omega(v)$) y los covectores, $(0,1)$.
+\end{definicion}
+
+\begin{definicion}[Producto tensorial]
+Dados $\omega,\eta\in V^*$, su producto tensorial es el tensor $(0,2)$
+$$
+(\omega\otimes\eta)(u,v):=\omega(u)\,\eta(v).
+$$
+Análogamente para tensores de cualquier tipo. El producto tensorial {\em no} es conmutativo:
+$\omega\otimes\eta\neq\eta\otimes\omega$ en general.
+\end{definicion}
+
+Los productos $\{\theta^i\otimes\theta^j\}$ forman una base del espacio de tensores $(0,2)$, y
+todo tensor $T$ de ese tipo se escribe
+$$
+T=T_{ij}\,\theta^i\otimes\theta^j,\qquad T_{ij}=T(e_i,e_j),\qquad T(u,v)=T_{ij}\,u^iv^j .
+$$
+Más en general, $T=T^{i_1\cdots i_k}{}_{j_1\cdots j_l}\,e_{i_1}\otimes\cdots\otimes e_{i_k}\otimes\theta^{j_1}\otimes\cdots\otimes\theta^{j_l}$.
+
+\begin{definicion}[Producto simétrico]
+Para $\omega,\eta\in V^*$ se define el producto simétrico
+$$
+\omega\,\eta:=\frac12\big(\omega\otimes\eta+\eta\otimes\omega\big),
+\qquad\text{y en particular}\qquad \omega^2:=\omega\,\omega=\omega\otimes\omega .
+$$
+Es conmutativo, $\omega\eta=\eta\omega$, y bilineal, de modo que se manipula con las reglas del
+álgebra de polinomios: por ejemplo $(\omega+\eta)^2=\omega^2+2\,\omega\eta+\eta^2$.
+\end{definicion}
+
+\begin{proposicion}
+\label{prop:simetrico}
+Si $T_{ij}=T_{ji}$, entonces $T_{ij}\,\theta^i\otimes\theta^j=T_{ij}\,\theta^i\theta^j$.
+Además, un tensor $(0,2)$ simétrico queda unívocamente determinado por su forma cuadrática
+$Q(v)=T(v,v)=T_{ij}v^iv^j$, ya que (polarización)
+$T(u,v)=\frac12\big[Q(u+v)-Q(u)-Q(v)\big]$.
+\end{proposicion}
+\begin{proof}
+$T_{ij}\theta^i\theta^j=\frac12T_{ij}\theta^i\otimes\theta^j+\frac12T_{ij}\theta^j\otimes\theta^i
+=\frac12T_{ij}\theta^i\otimes\theta^j+\frac12T_{ji}\theta^i\otimes\theta^j=T_{ij}\theta^i\otimes\theta^j$,
+renombrando índices mudos y usando la simetría. La polarización es inmediata por bilinealidad y
+simetría.
+\end{proof}
+
+{\bf Cambio de base.} Si $e_{i'}=\Lambda^i{}_{i'}\,e_i$, la base dual cambia con la matriz
+inversa, $\theta^{i'}=(\Lambda^{-1})^{i'}{}_i\,\theta^i$, de modo que $\theta^{i'}(e_{j'})=\delta^{i'}_{j'}$.
+Las componentes de vectores cambian como $v^{i'}=(\Lambda^{-1})^{i'}{}_iv^i$ (contravariantes) y las
+de covectores como $\omega_{i'}=\Lambda^i{}_{i'}\,\omega_i$ (covariantes); para un tensor $(0,2)$,
+$T_{i'j'}=\Lambda^i{}_{i'}\Lambda^j{}_{j'}\,T_{ij}$. El tensor en sí no cambia: sólo cambian sus
+componentes.
+
+\subsection{Vectores tangentes y base coordenada}
+
+Sea ahora un espacio (variedad) $M$ de dimensión $n$ con coordenadas $\{x^i\}$. En cada punto
+$p$ se tiene el {\em espacio tangente} $T_pM$. Siguiendo el apunte de la cátedra, un vector
+tangente se identifica con la derivada direccional que produce: si $x^i(t)$ es una curva por $p$,
+$$
+\frac{d}{dt}f\big(x(t)\big)=\frac{dx^i}{dt}\,\frac{\partial f}{\partial x^i}
+=\Big(\dot x^i\,\frac{\partial}{\partial x^i}\Big)f ,
+$$
+y el vector velocidad es $\dot\gamma=\dot x^i\,\partial_i$. Los operadores
+$\{\partial_i=\partial/\partial x^i\}$ forman la {\em base coordenada} de $T_pM$, y
+$V=V^i\partial_i$ actúa sobre funciones como $V(f)=V^i\partial_if$.
+
+Bajo un cambio de coordenadas $x^i=x^i(x')$, la regla de la cadena da
+$$
+\partial_{i'}=\frac{\partial x^i}{\partial x^{i'}}\,\partial_i ,
+\qquad\text{es decir}\qquad \Lambda^i{}_{i'}=\frac{\partial x^i}{\partial x^{i'}} .
+$$
+
+\subsection{La diferencial de una función: los $dx^i$ son covectores}
+
+\begin{definicion}
+La {\em diferencial} de una función $f$ en $p$ es el covector $df\in T^*_pM$ definido por
+$$
+df(V):=V(f)=V^i\,\partial_if .
+$$
+\end{definicion}
+
+Aplicando esta definición a las funciones coordenadas $f=x^i$:
+$$
+dx^i(\partial_j)=\partial_jx^i=\delta^i_j .
+$$
+Por lo tanto {\em $\{dx^i\}$ es la base dual de $\{\partial_i\}$}: $dx^i$ es un campo de
+covectores (una 1-forma), {\em no} un número pequeño, y $dx^i(V)=V^i$ es la funcional que
+extrae la componente $i$-ésima de $V$. En esa base,
+$$
+df=\frac{\partial f}{\partial x^i}\,dx^i ,
+$$
+que es una {\em igualdad exacta} entre covectores (no una aproximación de primer orden).
+
+{\bf Conexión con el ``infinitesimal'' de los físicos.} Si se desplaza el punto $p$ en
+$\varepsilon V$, entonces $f(p+\varepsilon V)-f(p)=\varepsilon\,df(V)+O(\varepsilon^2)$ y
+$x^i(p+\varepsilon V)-x^i(p)=\varepsilon V^i=dx^i(\varepsilon V)$. Es decir, el número que en
+física se llama ``desplazamiento infinitesimal $dx^i$'' es el resultado de {\em evaluar} el
+covector $dx^i$ sobre el vector desplazamiento. Como la evaluación es lineal, las reglas de
+cálculo con los ``infinitesimales'' coinciden con las reglas del álgebra de covectores.
+
+{\bf Cambio de coordenadas.} Tomando $f=x^i$ como función de las $x^{k'}$,
+$$
+\boxed{dx^i=\frac{\partial x^i}{\partial x^{k'}}\,dx^{k'}}
+$$
+es la ley de transformación de la base dual, $\theta^i=\Lambda^i{}_{k'}\theta^{k'}$. Esto
+justifica la receta de ``sustituir diferenciales'' de la Sección~\ref{sec:geometria}: no es un
+abuso de notación sino un cambio de base en $T^*_pM$.
+
+\subsection{Campos tensoriales y el tensor métrico}
+
+Un campo tensorial de tipo $(0,2)$ asigna a cada punto un tensor de $T^*_pM\otimes T^*_pM$:
+$$
+T=T_{ij}(x)\,dx^i\otimes dx^j,\qquad T_{ij}=T(\partial_i,\partial_j),
+\qquad T_{i'j'}=\frac{\partial x^i}{\partial x^{i'}}\frac{\partial x^j}{\partial x^{j'}}\,T_{ij}.
+$$
+El {\em tensor métrico} es un campo $(0,2)$ simétrico y no degenerado,
+$$
+g=g_{ij}\,dx^i\otimes dx^j,\qquad g(V,W)=g_{ij}V^iW^j ,
+$$
+que da el producto escalar de vectores tangentes en cada punto: la norma de $V$ es
+$\|V\|=\sqrt{g(V,V)}$. Su inversa $g^{ij}$ define un tensor $(2,0)$, $g^{-1}=g^{ij}\partial_i\otimes\partial_j$,
+y ambos permiten subir y bajar índices: $V_i=g_{ij}V^j$, $\omega^i=g^{ij}\omega_j$.
+
+\subsection{¿Qué es $ds^2$?}
+\label{subsec:ds2}
+
+En la expresión
+$$
+ds^2=g_{ij}\,dx^i\,dx^j
+$$
+los $dx^i$ son {\em exactamente los mismos covectores} que en $g=g_{ij}\,dx^i\otimes dx^j$; lo
+que cambia es el producto: la yuxtaposición $dx^i\,dx^j$ denota el {\em producto simétrico}
+$\frac12(dx^i\otimes dx^j+dx^j\otimes dx^i)$. Como $g_{ij}$ es simétrico, por la
+Proposición~\ref{prop:simetrico},
+$$
+\boxed{ds^2=g_{ij}\,dx^i\,dx^j=g_{ij}\,dx^i\otimes dx^j=g .}
+$$
+Es decir, ``$ds^2$'' es simplemente otro nombre (tradicional) para el tensor métrico. El símbolo
+debe leerse como un todo: no existe en general una función $s$ en el espacio cuya diferencial al
+cuadrado sea $g$.
+
+Consecuencias prácticas de esta lectura:
+\begin{itemize}
+\item $dr^2$ significa $dr\otimes dr$, y $r^2d\theta^2$ significa $r^2\,d\theta\otimes d\theta$.
+\item Un término cruzado $2B\,dr\,du=B\,(dr\otimes du+du\otimes dr)$ corresponde a
+$g_{ru}=g_{ur}=B$; de allí el factor $\frac12$ al leer las componentes no diagonales.
+\item Se puede operar con $ds^2$ como con un polinomio (el producto simétrico es conmutativo y
+distributivo). Por ejemplo, si $dz=\frac{u\,du+r\,dr}{z}$, entonces
+$dz^2=\frac{u^2du^2+2ur\,du\,dr+r^2dr^2}{z^2}$ es una identidad entre tensores simétricos.
+\item Por la polarización, conocer la forma cuadrática $V\mapsto ds^2(V,V)=g_{ij}V^iV^j$
+(``el cuadrado de la longitud del desplazamiento $V$'') es lo mismo que conocer $g$.
+\end{itemize}
+
+{\bf La lectura ``infinitesimal'' y la longitud de arco.} Sea una curva $\gamma(t)=x^i(t)$ y
+$s(t)=\int_{t_0}^t\sqrt{g_{ij}\dot x^i\dot x^j}\,dt'$ su longitud de arco. Sobre la curva (un
+espacio de dimensión 1, con coordenada $t$) {\em sí} existe la función $s$, y su diferencial es
+$ds=\frac{ds}{dt}dt$. Restringiendo $g$ a la curva (es decir, tomando su {\em pullback},
+Sección~\ref{subsec:pullback}) se obtiene
+$$
+\gamma^*g=g_{ij}\,\dot x^i\dot x^j\,dt\otimes dt=\Big(\frac{ds}{dt}\Big)^2dt\otimes dt=ds\otimes ds .
+$$
+Así, la notación $ds^2$ es literal cuando se la restringe a una curva, y de allí proviene. Las
+dos lecturas (tensorial e infinitesimal) son, por lo tanto, consistentes.
+
+\begin{observacion}
+La yuxtaposición de diferenciales se usa con otro significado dentro de integrales:
+en $\int f\,dx\,dy$ o en el elemento de volumen $\sqrt g\,dx^1\cdots dx^n$, el producto
+denota la medida (o, con orientación, el producto exterior $dx^1\wedge\cdots\wedge dx^n$, que es
+antisimétrico). Es el contexto el que distingue ambos usos: en un elemento de línea $ds^2$ el
+producto es siempre simétrico.
+\end{observacion}
+
+\subsection{Pullback: métrica inducida y cambio de coordenadas}
+\label{subsec:pullback}
+
+Sea $\phi:N\to M$ una aplicación suave, en coordenadas $y^a\mapsto x^i(y)$ (por ejemplo, la
+inclusión de una superficie en el espacio, o una curva). El {\em pullback} de una función es
+$\phi^*f=f\circ\phi$, y el de covectores y tensores covariantes se define por linealidad y
+$$
+\phi^*(df)=d(f\circ\phi),\qquad\text{en particular}\qquad
+\phi^*dx^i=\frac{\partial x^i}{\partial y^a}\,dy^a ,
+$$
+$$
+\phi^*g=g_{ij}(x(y))\,\frac{\partial x^i}{\partial y^a}\frac{\partial x^j}{\partial y^b}\,dy^a\otimes dy^b .
+$$
+\begin{itemize}
+\item Si $\phi$ es la inclusión de una superficie $S$, $h=\phi^*g$ es la {\em métrica inducida}.
+Si en coordenadas $\{y^a,u\}$ la superficie es $u=u_0$, entonces $\phi^*du=d(u\circ\phi)=d(u_0)=0$:
+{\em eso} es lo que justifica la receta ``poner $u=u_0$ y $du=0$'' en $ds^2$.
+\item Si $\phi$ es la identidad expresada en dos sistemas de coordenadas, el pullback no es otra
+cosa que el cambio de componentes $g_{i'j'}=\frac{\partial x^i}{\partial x^{i'}}\frac{\partial x^j}{\partial x^{j'}}g_{ij}$.
+\end{itemize}
+
+\begin{observacion}
+No todo objeto con índices es un tensor. Los símbolos de Christoffel $\Gamma^k_{ij}$ (Sección
+\ref{sec:geometria}) no lo son: su ley de transformación contiene un término inhomogéneo con
+segundas derivadas $\partial^2x^k/\partial x^{i'}\partial x^{j'}$, por lo que pueden anularse en un
+sistema de coordenadas (cartesianas) y no en otro (polares). En cambio, $\nabla_iV^j$ y
+$\nabla_i\nabla_jf$ sí son tensores.
+\end{observacion}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Métrica, métrica inducida, Christoffel y Laplaciano}
@@ -98,7 +333,9 @@ tensorial de tipo $(0,2)$, simétrico y no degenerado, $g=g_{ij}\,\dd x^i\otimes
 $$
 ds^2=g_{ij}\,dx^i\,dx^j ,
 $$
-que da el cuadrado de la longitud de un desplazamiento infinitesimal $dx^i$. La longitud de una
+que da el cuadrado de la longitud de un desplazamiento infinitesimal $dx^i$. Como se explicó en la
+Sección~\ref{subsec:ds2}, $ds^2$ y $g$ son el mismo tensor: los $dx^i$ son covectores y la
+yuxtaposición $dx^i\,dx^j$ es su producto simétrico. La longitud de una
 curva $x^i(t)$, $t\in[t_0,t_1]$, es $\int_{t_0}^{t_1}\sqrt{g_{ij}\dot x^i\dot x^j}\,dt$.
 Si la métrica es Riemanniana, $(g_{ij})$ es definida positiva en cada punto.
 
@@ -147,7 +384,7 @@ h_{ab}=\frac{\partial x^i}{\partial y^a}\frac{\partial x^j}{\partial y^b}\,g_{ij
 $$
 es decir, la restricción de $g$ a los vectores tangentes a $S$.
 
-{\bf Receta práctica.} Si se dispone de coordenadas $\{y^1,\dots,y^{n-1},u\}$ del espacio
+{\bf Receta práctica} (justificada en la Sección~\ref{subsec:pullback}). Si se dispone de coordenadas $\{y^1,\dots,y^{n-1},u\}$ del espacio
 ambiente en las que $S$ es la superficie de nivel $u=u_0$, la métrica inducida se obtiene
 poniendo $u=u_0$ y $du=0$ en el elemento de línea:
 $$
@@ -273,6 +510,7 @@ $$
 Si $a\neq0$ se puede usar $t$ como parámetro: $\dfrac{dx}{dt}=\dfrac ba$.
 
 \subsection{Caso de coeficientes constantes: ecuación de transporte}
+\label{subsec:transporte}
 
 Para $u_t+v\,u_x=0$ con $v$ constante, las características son las rectas
 $$
@@ -298,6 +536,7 @@ La equivalencia ``si y sólo si'' es consecuencia de que $\Phi$ es biyectiva: un
 anula en todo $(t,x)$ si y sólo si su composición con $\Phi$ se anula en todo $(t,\xi)$.
 
 \subsection{Resolución de la EDO y solución general}
+\label{subsec:sol-general}
 
 La EDO lineal $U_t+aU=G$ ($a$ constante) se resuelve con el factor integrante $e^{at}$:
 $$
@@ -405,6 +644,7 @@ $-(rR')'+\frac{\nu^2}{r}R=\lambda^2\,r\,R$; o sea $p=r$, $q=\nu^2/r$, $w=r$.
 \end{ejemplo}
 
 \subsection{Eliminación del término de derivada primera}
+\label{subsec:sin-derivada-primera}
 
 En $y''+b(x)\,y'+c(x)\,y=0$, la sustitución
 $$
@@ -691,6 +931,297 @@ $$
 Si $g$ es armónica radial ($g=A+B\ln r$, es decir $(rg')'=0$) sólo sobreviven los términos de
 borde; si $g=r$, $(rg')'=1$ y aparece $\int Z_0\,dr$; si $g=r^2$, $(rg')'=4r$ y aparece
 $\int rZ_0\,dr=\frac{r}{\lambda}Z_1(\lambda r)$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Preguntas y respuestas}
+\label{sec:qa}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Esta sección recoge preguntas surgidas al estudiar el material y sus respuestas.
+% Para agregar una entrada:
+% \begin{pregunta} ... \end{pregunta}
+% \begin{respuesta} ... \end{respuesta}
+
+\begin{pregunta}
+Cuando se aplica a tensores, el pullback definido por una aplicación suave $\phi:N\to M$,
+¿envía un tensor del espacio tensorial de $M$ en un tensor del espacio tensorial de $N$?
+\end{pregunta}
+
+\begin{respuesta}
+Sí, pero {\em sólo para tensores covariantes}, es decir de tipo $(0,l)$ (funciones, 1-formas,
+métricas, formas diferenciales). Para vectores y tensores con índices contravariantes la
+respuesta es, en general, no. Veamos por qué.
+
+{\bf La diferencial ``empuja'' vectores de $N$ a $M$.} Sean $\dim N=m$, $\dim M=n$
+(no necesariamente iguales), con coordenadas $y^a$ en $N$ y $x^i$ en $M$, y
+$\phi:y\mapsto x(y)$. La diferencial (o {\em pushforward}) en $p\in N$ es la aplicación lineal
+$$
+d\phi_p\equiv\phi_*:T_pN\to T_{\phi(p)}M,\qquad (\phi_*V)(f)=V(f\circ\phi),
+\qquad (\phi_*V)^i=\frac{\partial x^i}{\partial y^a}\,V^a .
+$$
+Geométricamente: la imagen por $\phi$ de una curva en $N$ con velocidad $V$ es una curva en $M$
+con velocidad $\phi_*V$. Notar que la matriz $\partial x^i/\partial y^a$ es $n\times m$.
+
+{\bf El pullback ``tira'' covectores de $M$ a $N$.} Se define, punto a punto, por composición con
+$\phi_*$:
+$$
+(\phi^*T)_p(V_1,\dots,V_l):=T_{\phi(p)}\big(\phi_*V_1,\dots,\phi_*V_l\big),\qquad V_k\in T_pN,
+$$
+de modo que $\phi^*:T^{(0,l)}_{\phi(p)}M\to T^{(0,l)}_pN$ es lineal, y en componentes
+$$
+(\phi^*T)_{a_1\cdots a_l}=\frac{\partial x^{i_1}}{\partial y^{a_1}}\cdots\frac{\partial x^{i_l}}{\partial y^{a_l}}\;T_{i_1\cdots i_l}\big(x(y)\big).
+$$
+Lo importante es que esto funciona a nivel de {\em campos}: si $T$ es un campo tensorial
+covariante en $M$, entonces $\phi^*T$ es un campo tensorial (suave) bien definido en todo $N$,
+para {\em cualquier} $\phi$ suave. En efecto, a cada $p\in N$ le corresponde un único punto
+$\phi(p)$, donde se evalúa $T$. No se requiere que $\phi$ sea inyectiva, suryectiva, ni que
+$m=n$.
+
+{\bf Por qué falla para vectores.} Para llevar un campo de vectores $V$ de $N$ a $M$ habría que
+definir $(\phi_*V)_q$ para cada $q\in M$:
+\begin{itemize}
+\item si $q\notin\phi(N)$ (por ejemplo, un punto fuera de la superficie $S\subset\RR^3$), no hay
+ningún vector de $N$ que empujar;
+\item si $q=\phi(p_1)=\phi(p_2)$ con $p_1\neq p_2$, los vectores $\phi_*V_{p_1}$ y
+$\phi_*V_{p_2}$ pueden diferir y no hay una elección canónica.
+\end{itemize}
+Y en la dirección contraria (llevar vectores de $M$ a $N$) no hay ninguna construcción natural,
+porque $\phi_*$ en general no es invertible (si $m<n$, como para una superficie, un vector de
+$M$ no tangente a $\phi(N)$ no proviene de ningún vector de $N$). Por la misma razón, no hay
+pullback de tensores mixtos o contravariantes, como $g^{-1}=g^{ij}\partial_i\otimes\partial_j$.
+Por ejemplo, la métrica inversa de la superficie, $h^{ab}$, {\em no} es el pullback de $g^{ij}$:
+debe calcularse invirtiendo $h_{ab}=(\phi^*g)_{ab}$.
+
+{\bf El caso de un difeomorfismo.} Si $\phi$ es un difeomorfismo (en particular $m=n$), $\phi_*$
+es invertible en cada punto y se puede definir el pullback de cualquier tensor $(k,l)$, usando
+$(\phi^{-1})_*$ sobre los índices contravariantes. Este es el caso de un {\em cambio de
+coordenadas}, en que todos los tensores (no sólo los covariantes) se transforman.
+
+{\bf Propiedades.} El pullback es lineal y además
+$$
+\phi^*(f)=f\circ\phi,\qquad \phi^*(df)=d(\phi^*f),\qquad
+\phi^*(S\otimes T)=\phi^*S\otimes\phi^*T,\qquad (\psi\circ\phi)^*=\phi^*\circ\psi^* .
+$$
+La última propiedad (inversión del orden) expresa que $\phi^*$ va ``en sentido contrario'' a
+$\phi$.
+
+{\bf Advertencia sobre la métrica inducida.} El pullback de una métrica, $\phi^*g$, es siempre un
+tensor $(0,2)$ simétrico en $N$, y es semidefinido positivo si $g$ lo es, pero es una
+{\em métrica} (no degenerada) sólo donde $\phi_*$ es inyectiva, es decir, donde $\phi$ es una
+{\em inmersión}: $(\phi^*g)(V,V)=g(\phi_*V,\phi_*V)=0$ si $\phi_*V=0$. Ejemplo: para una curva
+$\gamma:\RR\to M$, $\gamma^*g=g(\dot\gamma,\dot\gamma)\,dt^2$ se anula donde $\dot\gamma=0$.
+Para las superficies del examen, parametrizadas por $(r,\theta)$ con $r>0$, $\phi$ es una
+inmersión y la métrica inducida está bien definida (en $r=0$ falla la carta polar, no la
+superficie).
+\end{respuesta}
+
+\begin{pregunta}
+En la Sección~\ref{subsec:transporte} se afirma que, para $u_t+v\,u_x=0$ con $v$ constante,
+las características son las rectas $x=\xi+vt$ y $u$ es constante sobre ellas. ¿Por qué $u$ es
+constante sobre ellas? ¿Es porque el lado derecho de la EDO es $0$?
+\end{pregunta}
+
+\begin{respuesta}
+Sí, exactamente: es porque la EDO a lo largo de la característica resulta ser $du/dt=0$. Pero
+conviene ver que son {\em dos} cosas las que se anulan: el lado derecho $f$ {\em y} el término
+de orden cero $c\,u$.
+
+{\bf La cuenta.} En la notación de la Sección~\ref{sec:primer-orden}, la ecuación de transporte
+corresponde a $a=1$, $b=v$, $c=0$, $f=0$. Las características son las curvas integrales de
+$X=\partial_t+v\,\partial_x$; usando $t$ como parámetro, $dx/dt=v$, o sea $x(t)=\xi+vt$.
+Restringiendo $u$ a una de ellas y derivando con la regla de la cadena,
+$$
+\frac{d}{dt}\,u(t,\xi+vt)=u_t(t,\xi+vt)+\frac{dx}{dt}\,u_x(t,\xi+vt)
+=\big(u_t+v\,u_x\big)(t,\xi+vt)=0 .
+$$
+Es decir, la EDO $\dfrac{du}{ds}+c\,u=f$ se reduce a $\dfrac{du}{dt}=0$, cuya solución es una
+constante. Esa constante puede ser distinta para cada característica, así que depende de la
+etiqueta $\xi$:
+$$
+u(t,\xi+vt)=u(0,\xi)=:F(\xi).
+$$
+Como por cada punto $(t,x)$ pasa exactamente una característica, la de $\xi=x-vt$, se obtiene
+$u(t,x)=F(x-vt)$. (Verificación directa: $u_t=-vF'$, $u_x=F'$, luego $u_t+vu_x=0$.)
+
+{\bf Lectura geométrica.} La EDP dice que la derivada direccional de $u$ en la dirección
+$(1,v)$ del plano $(t,x)$ es nula: $\nabla u\cdot(1,v)=0$. Por lo tanto $u$ no cambia al moverse
+en esa dirección, y las características son (contenidas en) las curvas de nivel de $u$.
+
+{\bf Qué pasa si no se anulan.} El hecho de que $u$ sea constante es propio de la ecuación
+homogénea {\em sin} término de orden cero. En general, sobre cada característica $u$ evoluciona
+según la EDO:
+\begin{itemize}
+\item si $c\neq0$, $f=0$: $\dfrac{du}{dt}=-c\,u$, y $u$ decae o crece exponencialmente a lo
+largo de la característica; por eso $u=e^{-at}F(x-vt)$ en la
+Sección~\ref{subsec:sol-general} (con $c=a$). Aquí el lado derecho {\em es} cero y sin embargo $u$ no es
+constante;
+\item si $c=0$, $f\neq0$: $\dfrac{du}{dt}=f$, y $u$ acumula la ``fuente'' a lo largo del camino,
+$u(t,\xi+vt)=F(\xi)+\int_0^tf(s,\xi+vs)\,ds$.
+\end{itemize}
+Así que la respuesta precisa es: $u$ es constante sobre las características porque la EDO que
+la gobierna allí es $du/dt=0$, lo que requiere que tanto $f$ como $c$ se anulen.
+
+{\bf Observación.} Que las características sean {\em rectas} es una cuestión distinta, y se debe
+a que $v$ es constante ($dx/dt=v$). Si $v=v(t,x)$, las características son curvas, pero $u$ sigue
+siendo constante sobre ellas mientras la ecuación sea $u_t+v(t,x)\,u_x=0$.
+\end{respuesta}
+
+\begin{pregunta}\label{preg:peso}
+En un problema de autovalores estándar en un espacio vectorial de dimensión finita,
+$Ax=\lambda x$, no aparece ningún peso. ¿Cómo funciona el peso $w$ en el problema de
+Sturm--Liouville $\mathcal Ly=\lambda wy$?
+\end{pregunta}
+
+\begin{respuesta}
+El análogo finito-dimensional de Sturm--Liouville no es $Ax=\lambda x$ sino el {\em problema de
+autovalores generalizado}
+$$
+A\,x=\lambda\,W\,x,\qquad A=A^T,\qquad W=W^T\ \text{definida positiva}.
+$$
+El peso $w(x)>0$ es el análogo de $W$. El problema ``estándar'' es el caso particular $W=I$.
+
+{\bf De dónde sale: discretización.} Tomemos una grilla $x_j=a+jh$ en $[a,b]$, $y_j\approx y(x_j)$,
+con condiciones de Dirichlet $y_0=y_N=0$. Con diferencias centradas,
+$$
+-\big(p\,y'\big)'(x_j)\approx-\frac{p_{j+1/2}\,(y_{j+1}-y_j)-p_{j-1/2}\,(y_j-y_{j-1})}{h^2},
+$$
+de modo que $\mathcal Ly=\lambda wy$ se convierte en $Ay=\lambda Wy$, donde $A$ es tridiagonal
+{\em simétrica} (las entradas $A_{j,j+1}=A_{j+1,j}=-p_{j+1/2}/h^2$ coinciden, y esto es el reflejo
+discreto de que $\mathcal L$ esté en forma de divergencia, o sea de la identidad de Lagrange) y
+$W=\operatorname{diag}(w_1,\dots,w_{N-1})$ es diagonal y positiva. El peso no se puede
+``absorber'' en $A$ dividiendo: $W^{-1}A$ tiene filas reescaladas y deja de ser simétrica.
+
+{\bf De dónde sale: física.} Un sistema de osciladores acoplados con masas distintas obedece
+$M\ddot x=-Kx$, con $K$ (rigidez) simétrica y $M$ (masas) diagonal positiva. Los modos normales
+$x=X\cos\omega t$ cumplen $KX=\omega^2MX$. La cuerda inhomogénea de la
+Sección~\ref{sec:ondas} es el límite continuo: separando $u=X(x)\cos\omega t$ en
+$\rho u_{tt}=(Tu_x)_x$ queda $-(TX')'=\omega^2\rho X$, es decir $p=T$, $q=0$ y $w=\rho$. {\em El
+peso es la densidad de masa.} No hay por qué esperar que sea constante.
+
+{\bf Cómo funciona: el peso define el producto interno.} $W$ define el producto interno
+$$
+\inpr{x}{y}_W=x^TWy ,
+$$
+análogo discreto de $\inpr fg_w=\int fgw\,dx$. El operador cuyos autovectores buscamos es
+$T=W^{-1}A$, porque $Ax=\lambda Wx\iff Tx=\lambda x$. Esta matriz no es simétrica, pero es
+{\em autoadjunta respecto de} $\inpr\cdot\cdot_W$:
+$$
+\inpr{x}{Ty}_W=x^TW\,W^{-1}Ay=x^TAy=(Ax)^Ty=(W\,W^{-1}Ax)^Ty=\inpr{Tx}{y}_W .
+$$
+Esto es exactamente lo que dice el texto: ``$w^{-1}\mathcal L$ es simétrico con el producto
+interno $\inpr\cdot\cdot_w$''. Que un operador sea simétrico no es una propiedad del operador
+solo, sino del operador {\em junto con} un producto interno. El teorema espectral vale para
+cualquier producto interno, así que se obtiene todo lo esperado:
+\begin{itemize}
+\item autovalores reales. Si $Ax=\lambda Wx$ con $x\in\mathbb C^n$, entonces
+$\bar x^TAx=\lambda\,\bar x^TWx$, y ambas formas cuadráticas son reales, con $\bar x^TWx>0$;
+\item autovectores {\em $W$-ortogonales}: $x_n^TWx_m=0$ si $\lambda_n\neq\lambda_m$. Se resta
+$x_m^TAx_n=\lambda_nx_m^TWx_n$ de $x_n^TAx_m=\lambda_mx_n^TWx_m$. Es la misma cuenta que en
+el caso continuo, con la identidad de Lagrange en el papel de la simetría de $A$;
+\item base de autovectores y coeficientes
+$c_n=\dfrac{x_n^TWf}{x_n^TWx_n}$, igual que $c_n=\int fy_nw\,dx\big/\!\int y_n^2w\,dx$;
+\item cociente de Rayleigh $\lambda=\dfrac{x^TAx}{x^TWx}$, análogo al de la
+Proposición de la Sección~\ref{sec:SL}.
+\end{itemize}
+
+{\bf Reducción al problema estándar.} Como $W>0$, tiene raíz cuadrada $W^{1/2}$ simétrica y
+positiva. Con $z=W^{1/2}x$,
+$$
+Ax=\lambda Wx\iff\big(W^{-1/2}AW^{-1/2}\big)z=\lambda z,
+$$
+y $\tilde A=W^{-1/2}AW^{-1/2}$ es simétrica en el sentido usual. Además $x^TWy=z^T\tilde z$, por lo
+que la $W$-ortogonalidad de los $x_n$ es la ortogonalidad usual de los $z_n$. En el caso continuo
+el análogo es $z=\sqrt w\,y$, que lleva $L^2_w$ a $L^2$. Eso es lo que hace la
+Sección~\ref{subsec:sin-derivada-primera}: allí $w=e^{2\gamma x}$, $z=e^{\gamma x}y=\sqrt w\,y$ y
+$\int y_ny_m\,e^{2\gamma x}dx=\int z_nz_m\,dx$. (En general, cuando $p$ no es constante, el cambio
+completo que lleva $\mathcal Ly=\lambda wy$ a la forma $-z''+Q z=\lambda z$ es la
+{\em transformación de Liouville}, que también cambia la variable independiente.)
+
+{\bf Lectura tensorial.} En el lenguaje de la Sección~\ref{sec:tensores}, la ecuación
+$Ax=\lambda x$ sólo tiene sentido si $A$ es un tensor de tipo $(1,1)$, es decir un operador
+lineal $V\to V$. Pero $A$ y $W$, tal como aparecen aquí, son {\em formas bilineales} simétricas,
+de tipo $(0,2)$: $A(x,y)=x^TAy$ y $W(x,y)=x^TWy$. Para una forma bilineal, ``autovalor'' no tiene
+sentido por sí solo. Bajo un cambio de base $x=Px'$ se transforma como $A\mapsto P^TAP$, y sus
+``autovalores'' cambian. Hace falta una segunda forma bilineal, definida positiva, que juegue el
+papel de {\em métrica} para subir un índice: $T=W^{-1}A$ (en componentes,
+$T^i{}_j=W^{ik}A_{kj}$) es un genuino $(1,1)$. El problema $Ax=\lambda Wx$ es invariante: con
+$A\mapsto P^TAP$ y $W\mapsto P^TWP$ los $\lambda$ no cambian. El problema ``estándar'' sin peso
+es el caso en que se usó, sin decirlo, la métrica euclídea $W=I$ de una base ortonormal. En
+Sturm--Liouville la métrica natural del problema es $w\,dx$, que en la cuerda es la energía
+cinética $\tfrac12\int\rho\,u_t^2\,dx$. La forma $A$ corresponde a la energía potencial
+$\tfrac12\int T\,u_x^2\,dx$ (Sección~\ref{sec:ondas}). Los modos normales son las direcciones
+que diagonalizan {\em simultáneamente} ambas energías.
+\end{respuesta}
+
+\begin{pregunta}
+En la respuesta a la Pregunta~\ref{preg:peso} se dice que ``$A$ y $W$, tal como aparecen aquí,
+son formas bilineales''. ¿Por qué? Una matriz es una matriz: ¿qué la hace ser una forma bilineal
+y no un operador lineal?
+\end{pregunta}
+
+\begin{respuesta}
+Una matriz es sólo un arreglo de números: las {\em componentes} de algo en una base. El mismo
+arreglo puede representar un operador lineal $V\to V$ (tensor $(1,1)$, componentes $T^i{}_j$) o
+una forma bilineal $V\times V\to\RR$ (tensor $(0,2)$, componentes $A_{ij}$). Mientras se trabaje
+en una base fija no hay forma de distinguirlos. La diferencia aparece en {\em cómo se usa} la
+matriz y en {\em cómo cambian sus componentes al cambiar de base}. Por eso escribí ``tal como
+aparecen aquí''. Hay cuatro indicios de que en $Ax=\lambda Wx$ ambas son de tipo $(0,2)$.
+
+{\bf 1. Ley de transformación.} Hagamos un cambio de base $x=Px'$ ($P$ invertible). La ecuación
+queda $APx'=\lambda WPx'$. Para que vuelva a tener la misma forma, con matrices simétricas, hay
+que multiplicar a izquierda por $P^T$:
+$$
+(P^TAP)\,x'=\lambda\,(P^TWP)\,x' .
+$$
+Es decir, $A\mapsto P^TAP$ y $W\mapsto P^TWP$, una {\em congruencia}. Esa es la ley de
+transformación de un tensor $(0,2)$, $A'_{ab}=P^i{}_aP^j{}_bA_{ij}$, igual que la métrica en la
+Sección~\ref{sec:geometria}. En cambio, un operador se transforma por {\em semejanza},
+$T\mapsto P^{-1}TP$, que es lo que sufre $T=W^{-1}A$:
+$(P^TWP)^{-1}(P^TAP)=P^{-1}W^{-1}AP$. La semejanza conserva los autovalores y la congruencia no.
+Por ejemplo, con $A=I$ y $P=\operatorname{diag}(2,1)$ se obtiene $P^TAP=\operatorname{diag}(4,1)$.
+Por eso ``los autovalores de $A$'' a secas no son una noción invariante, y los del par $(A,W)$ sí
+lo son.
+
+{\bf 2. Qué tipo de objeto es cada lado de la ecuación.} Si $x$ es un vector (índice arriba,
+$x^j$), entonces $(Wx)_i=W_{ij}x^j$ es un {\em covector}: $W$ ``baja el índice'', como la métrica.
+Para que la ecuación tenga sentido, $(Ax)_i=A_{ij}x^j$ también debe ser un covector, es decir, $A$
+lleva vectores en covectores, $V\to V^*$. Eso es lo mismo que una forma bilineal, pues
+$A(x,y)=(Ax)(y)=A_{ij}x^iy^j$. En $Tx=\lambda x$, en cambio, ambos lados son vectores y $T$ debe
+ser $V\to V$.
+
+{\bf 3. La simetría.} La hipótesis $A=A^T$ sólo es invariante si $A$ es una forma bilineal. La
+congruencia la preserva, porque $(P^TAP)^T=P^TA^TP$. La semejanza no la preserva: si $T=T^T$, en
+general $P^{-1}TP$ no es simétrica, salvo que $P$ sea ortogonal. Para un operador, ``simétrico''
+sólo tiene sentido respecto de un producto interno ($\inpr{x}{Ty}=\inpr{Tx}{y}$). Para una forma
+bilineal, $A(x,y)=A(y,x)$ tiene sentido por sí mismo.
+
+{\bf 4. De dónde provienen.} $A$ y $W$ nacen como formas cuadráticas, es decir {\em números}
+asociados a cada configuración $y$:
+$$
+x^TAx\ \leftrightarrow\ \int_a^b\big(p\,y'^2+q\,y^2\big)dx,\qquad
+x^TWx\ \leftrightarrow\ \int_a^b w\,y^2\,dx ,
+$$
+el numerador y el denominador del cociente de Rayleigh. En la cuerda son (el doble de) la energía
+potencial y la energía cinética. Una forma cuadrática $Q(x)$ determina una forma bilineal
+simétrica por polarización, $A(x,y)=\tfrac14\big[Q(x+y)-Q(x-y)\big]$. Esto se ve con claridad en
+elementos finitos: con $y=\sum_jx^j\varphi_j$ se obtiene
+$$
+A_{jk}=\int\big(p\,\varphi_j'\varphi_k'+q\,\varphi_j\varphi_k\big)dx,\qquad
+W_{jk}=\int w\,\varphi_j\varphi_k\,dx ,
+$$
+la ``matriz de rigidez'' y la ``matriz de masa''. Son, literalmente, formas bilineales evaluadas
+en pares de funciones base. Con diferencias finitas en una grilla uniforme, $W$ resulta diagonal
+y la estructura queda menos a la vista, pero es la misma.
+
+{\bf Por qué en el problema estándar no se nota.} Si se dispone de un producto interno y se usa
+una base ortonormal, la métrica es $\delta_{ij}$. Subir y bajar índices no cambia las componentes,
+y las únicas bases permitidas se relacionan por matrices ortogonales, para las cuales
+$P^T=P^{-1}$, de modo que congruencia y semejanza coinciden. En esa situación una forma bilineal
+simétrica y un operador autoadjunto tienen la misma matriz, y se los identifica sin decirlo. El
+problema ``$Ax=\lambda x$ con $A$ simétrica'' es en realidad $Ax=\lambda Ix$: el problema
+generalizado con la métrica $W=I$ elegida de antemano. En Sturm--Liouville la métrica natural es
+$w\,dx$ y no $dx$, y por eso hay que escribirla explícitamente.
+\end{respuesta}
 
 \subsection*{Referencias}
 \addcontentsline{toc}{section}{Referencias}
