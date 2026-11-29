@@ -679,27 +679,122 @@ $$
 \label{sec:separacion}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Consideremos problemas de la forma
+{\bf Forma general.} Sea $\Omega\subset\RR^d$ un dominio espacial, $\mathbf x\in\Omega$, $t>0$:
 $$
-w(x)\,\partial_t u=-\mathcal Lu\quad\text{(tipo calor)}\qquad\text{o}\qquad
-w(x)\,\partial_t^2u=-\mathcal Lu\quad\text{(tipo ondas)},
+\begin{aligned}
+&w(\mathbf x)\,\mathcal Tu+\mathcal Lu=f(\mathbf x,t) &&\text{en }\Omega,\\
+&\mathcal Bu=g(\mathbf x,t) &&\text{en }\partial\Omega,\\
+&u(\mathbf x,0)=u_0(\mathbf x),\ \dots,\ \partial_t^{k-1}u(\mathbf x,0)=u_{k-1}(\mathbf x),
+\end{aligned}
 $$
-con $\mathcal L$ un operador de Sturm--Liouville en la variable espacial, condiciones de borde
-{\em homogéneas} y datos iniciales. El método es:
+donde:
+\begin{itemize}
+\item $\mathcal T$ es un operador lineal {\em temporal} de orden $k$ con coeficientes constantes:
+$\partial_t$ (calor, $k=1$), $\partial_t^2$ (ondas, $k=2$), $\partial_t^2+\gamma\partial_t$ (ondas
+amortiguadas), etc.;
+\item $\mathcal L$ es un operador lineal {\em espacial} independiente de $t$, de tipo
+Sturm--Liouville: $\mathcal Lu=-\nabla\cdot(p\nabla u)+q\,u$, con $p,w>0$;
+\item $\mathcal B$ es un operador de borde espacial, $\mathcal Bu=\alpha\,u+\beta\,\partial_nu$
+($\partial_n$: derivada normal exterior), con $\alpha,\beta$ independientes de $t$;
+\item $f$ (fuente) y $g$ (dato de borde) pueden depender de $t$.
+\end{itemize}
+Con $\mathcal Bu=0$, la identidad de Green
+$\int_\Omega(\varphi\,\mathcal L\psi-\psi\,\mathcal L\varphi)\,dV
+=\oint_{\partial\Omega}p\,(\psi\,\partial_n\varphi-\varphi\,\partial_n\psi)\,dS=0$
+hace a $w^{-1}\mathcal L$ simétrico en $L^2_w(\Omega)$, $\inpr\varphi\psi_w=\int_\Omega\varphi\psi\,w\,dV$.
+
+{\bf Caso 1D.} $\Omega=(a,b)$, $\mathcal Lu=-(pu_x)_x+qu$, y $\mathcal Bu=g$ son dos condiciones,
+$$
+\mathcal B_au:=\alpha_1u(a,t)+\alpha_2u_x(a,t)=g_a(t),\qquad
+\mathcal B_bu:=\beta_1u(b,t)+\beta_2u_x(b,t)=g_b(t).
+$$
+
+{\bf Método.}
 \begin{enumerate}
-\item {\bf Homogeneizar las condiciones de borde.} Si son inhomogéneas pero independientes del
-tiempo, se escribe $u=u_s+v$, con $u_s$ la solución estacionaria ($\mathcal Lu_s=0$ con las
-condiciones de borde dadas). Entonces $v$ satisface la misma EDP con condiciones homogéneas y
-dato inicial $v(x,0)=u(x,0)-u_s(x)$.
-\item {\bf Separar.} Con $v=X(x)\,T(t)$, se obtiene
-$\frac{\mathcal LX}{wX}=-\frac{T'}{T}$ (o $-\frac{T''}{T}$) $=\lambda$, constante. La parte
-espacial es el problema de Sturm--Liouville $\mathcal LX=\lambda wX$ con las condiciones de borde
-homogéneas.
-\item {\bf Resolver el problema de autovalores}, obteniendo $\{\lambda_n,X_n\}$.
-\item {\bf Resolver la parte temporal}: $T_n=e^{-\lambda_nt}$ (calor) o
-$T_n=A_n\cos\omega_nt+B_n\sin\omega_nt$ con $\omega_n=\sqrt{\lambda_n}$ (ondas).
-\item {\bf Superponer} $v=\sum_nX_nT_n$ e {\bf imponer los datos iniciales} proyectando con el
-peso $w$ (completitud y ortogonalidad del Teorema de Sturm--Liouville).
+\item {\bf Homogeneizar las condiciones de borde.} Se elige {\em cualquier} $\phi(\mathbf x,t)$
+con $\mathcal B\phi=g$ en $\partial\Omega$ y se escribe $u=\phi+v$. Por linealidad,
+$$
+w\,\mathcal Tv+\mathcal Lv=F:=f-w\,\mathcal T\phi-\mathcal L\phi,\qquad \mathcal Bv=0,\qquad
+\partial_t^jv(\mathbf x,0)=u_j-\partial_t^j\phi(\mathbf x,0).
+$$
+Con Dirichlet en 1D, por ejemplo, $\phi=g_a(t)+\frac{x-a}{b-a}\big(g_b(t)-g_a(t)\big)$.
+\begin{itemize}
+\item {\em $f,g$ independientes de $t$.} Conviene tomar $\phi=u_s$, la solución
+{\em estacionaria}: $\mathcal Lu_s=f$ en $\Omega$, $\mathcal Bu_s=g$ en $\partial\Omega$. Si
+$\mathcal T$ no tiene término de orden cero, $\mathcal Tu_s=0$ y resulta $F=0$. En el calor con
+$\lambda_1>0$, $v\to0$ y $u\to u_s$.
+\item {\em Existencia de $u_s$.} Existe y es única si $\lambda=0$ no es autovalor de
+$\mathcal LX=\lambda wX$, $\mathcal BX=0$. Si lo es, hace falta compatibilidad. Por ejemplo, para
+$q=0$ con Neumann ($\mathcal Bu=\partial_nu$), integrar da
+$-\oint_{\partial\Omega}p\,g\,dS=\int_\Omega f\,dV$ (en 1D:
+$p(a)g_a-p(b)g_b=\int_a^bf\,dx$ con $g_a=u_x(a)$, $g_b=u_x(b)$). Es un balance de flujos, y si
+falla no hay estado estacionario.
+\end{itemize}
+\item {\bf Separar} (caso $F=0$). Con $v=X(\mathbf x)\,\Theta(t)$,
+$$
+\frac{\mathcal LX}{wX}=-\frac{\mathcal T\Theta}{\Theta}=\lambda\ \text{(constante)}
+\quad\Longrightarrow\quad
+\begin{cases}
+\mathcal LX=\lambda\,wX\ \text{en }\Omega,\quad \mathcal BX=0\ \text{en }\partial\Omega,\\
+\mathcal T\Theta+\lambda\,\Theta=0 .
+\end{cases}
+$$
+\item {\bf Resolver el problema de autovalores}, obteniendo $\{\lambda_n,X_n\}$, base ortogonal
+de $L^2_w(\Omega)$. Para $d>1$, $n$ suele ser un multi-índice y puede haber degeneración.
+\item {\bf Resolver la parte temporal} $\mathcal T\Theta_n+\lambda_n\Theta_n=0$:
+$\Theta_n=e^{-\lambda_nt}$ (calor) o $\Theta_n=A_n\cos\omega_nt+B_n\sin\omega_nt$ con
+$\omega_n=\sqrt{\lambda_n}$ (ondas).
+Si $F\neq0$, se divide la EDP por $w$, para que aparezca el operador $w^{-1}\mathcal L$, cuyas
+autofunciones son las $X_n$:
+$$
+\mathcal Tv+w^{-1}\mathcal Lv=\frac Fw .
+$$
+Desarrollando $v=\sum_nc_n(t)X_n$ y $F/w=\sum_nF_n(t)X_n$, se obtienen EDOs desacopladas,
+$\mathcal Tc_n+\lambda_nc_n=F_n$. El coeficiente $F_n$ se calcula proyectando $F/w$ con el peso,
+como cualquier función en $L^2_w$, y el peso se cancela:
+$$
+F_n=\frac{\inpr{X_n}{F/w}_w}{\inpr{X_n}{X_n}_w}
+=\frac{\int_\Omega X_n\,(F/w)\,w\,dV}{\int_\Omega w\,X_n^2\,dV}
+=\frac{\int_\Omega F\,X_n\,dV}{\int_\Omega w\,X_n^2\,dV}.
+$$
+Proyectar $F$ con peso, $\int F\,X_n\,w\,dV$, sería un error, porque contaría el peso dos veces.
+En la cuerda, $\rho u_{tt}=(Tu_x)_x+F$: lo que se desarrolla es la aceleración $F/\rho$, el
+numerador $\int F\,X_n\,dx$ es la fuerza generalizada sobre el modo $n$, y el denominador
+$\int\rho\,X_n^2\,dx$ es la masa modal.
+\item {\bf Proyectar los datos iniciales} de $v=\sum_nc_n(t)X_n$ sobre la base, con el peso $w$:
+$$
+\partial_t^jc_n(0)=\frac{\int_\Omega w\,\partial_t^jv(\mathbf x,0)\,X_n\,dV}{\int_\Omega w\,X_n^2\,dV},
+\qquad j=0,\dots,k-1 .
+$$
+\item {\bf Resolver las EDOs de los coeficientes y superponer.} Cada $c_n$ resuelve su propia EDO
+forzada, $\mathcal Tc_n+\lambda_nc_n=F_n(t)$, con los datos del paso anterior. Es una EDO lineal
+de coeficientes constantes, y su resolución se detalla en la Sección~\ref{sec:edo}. En resumen,
+la solución es la parte homogénea (combinación de las $\Theta_n$, fijada por los datos iniciales)
+más una parte particular dada por el {\em principio de Duhamel}:
+$$
+c_n(t)=c_n^{\rm hom}(t)+\int_0^tG_n(t-s)\,F_n(s)\,ds ,
+$$
+donde $G_n$ es la respuesta al impulso (función de Green causal) del modo $n$, es decir, la
+solución homogénea con $G_n(0)=\dots=G_n^{(k-2)}(0)=0$, $G_n^{(k-1)}(0)=1$:
+$$
+\text{calor: } c_n(t)=c_n(0)\,e^{-\lambda_nt}+\int_0^te^{-\lambda_n(t-s)}F_n(s)\,ds ,
+$$
+$$
+\text{ondas: } c_n(t)=c_n(0)\cos\omega_nt+\frac{c_n'(0)}{\omega_n}\sin\omega_nt
++\int_0^t\frac{\sin\omega_n(t-s)}{\omega_n}\,F_n(s)\,ds .
+$$
+Finalmente $u=\phi+\sum_nc_n(t)X_n$.
+
+{\em Las $\Theta_n$ no son una base en $t$.} La única base es la espacial, $\{X_n\}$. Para cada
+$n$, las soluciones de $\mathcal T\Theta+\lambda_n\Theta=0$ forman un espacio de dimensión $k$,
+que sirve sólo para la parte homogénea del modo $n$: $e^{-\lambda_1t}$ nunca aparece en $c_2$. La
+dirección temporal no tiene un problema de Sturm--Liouville (Preguntas~\ref{preg:mismo-lambda}
+y~\ref{preg:cuantizacion}), así que las $\Theta_n$ no tienen ortogonalidad ni completitud, y una
+$F_n(t)$ arbitraria (por ejemplo $\sin t$, en el calor) no se desarrolla en ellas. La integral de
+Duhamel es una convolución, no un desarrollo. Si se quiere una ``base'' temporal, hay que usar el
+espectro continuo de $\partial_t$, $\{e^{st}\}$, es decir, la transformada de Laplace: en el calor,
+$\hat c_n(s)=\big(c_n(0)+\hat F_n(s)\big)/(s+\lambda_n)$. Para fuentes $P$-periódicas, la base es
+la serie de Fourier en $t$.
 \end{enumerate}
 
 \begin{observacion}
@@ -709,6 +804,302 @@ Si los coeficientes de la EDP se dan en forma no divergente, primero hay que lle
 Sturm--Liouville (Sección~\ref{sec:SL}) para identificar el peso correcto: proyectar con peso
 $1$ en lugar de $w$ da coeficientes incorrectos.
 \end{observacion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{EDOs lineales inhomogéneas y funciones de Green}
+\label{sec:edo}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+En el paso 6 de la Sección~\ref{sec:separacion}, cada coeficiente modal resuelve una EDO lineal
+de orden $k$ con coeficientes constantes. Omitiendo el índice $n$, la escribimos
+$$
+P\Big(\frac d{dt}\Big)c=F(t),\qquad
+P(r)=r^k+a_{k-1}r^{k-1}+\dots+a_0 ,
+$$
+con $k$ datos iniciales $c(0),\dots,c^{(k-1)}(0)$. Aquí $P(d/dt)=\mathcal T+\lambda_n$. Por
+ejemplo, $P(r)=r+\lambda$ (calor), $P(r)=r^2+\omega^2$ (ondas), $P(r)=r^2+\gamma r+\lambda$ (ondas
+amortiguadas).
+
+\subsection{Estructura: homogénea más particular}
+
+Por linealidad, toda solución es
+$$
+c=c_h+c_p ,
+$$
+con $c_p$ {\em una} solución particular cualquiera de $P(d/dt)c=F$ y $c_h$ la solución general
+de la homogénea $P(d/dt)c_h=0$. Las soluciones homogéneas forman un espacio de dimensión $k$, y
+los $k$ datos iniciales fijan las $k$ constantes, porque el wronskiano no se anula. Dada una
+base $y_1,\dots,y_k$, el {\em wronskiano} es la función
+$$
+W(t)=\det\begin{pmatrix}
+y_1(t)&\cdots&y_k(t)\\
+y_1'(t)&\cdots&y_k'(t)\\
+\vdots&&\vdots\\
+y_1^{(k-1)}(t)&\cdots&y_k^{(k-1)}(t)
+\end{pmatrix},
+$$
+es decir, el determinante de la matriz que lleva los coeficientes $(a_1,\dots,a_k)$ de
+$\sum_ja_jy_j$ a sus datos $(c,c',\dots,c^{(k-1)})$ en el instante $t$. Por la {\em fórmula de
+Abel}, $W(t)=W(0)\,e^{-a_{k-1}t}$, de modo que $W$ o se anula idénticamente o no se anula nunca, y
+para una base nunca se anula. Por ejemplo, $W=\omega$ para $\cos\omega t,\sin\omega t$, y
+$W=(r_2-r_1)e^{(r_1+r_2)t}$ para $e^{r_1t},e^{r_2t}$. Conviene
+elegir $c_p$ con datos iniciales nulos. Entonces $c_h$ lleva los datos de $c$, y cada parte
+resuelve un problema separado:
+$$
+P\Big(\frac d{dt}\Big)c_h=0,\ \ c_h^{(j)}(0)=c^{(j)}(0);\qquad
+P\Big(\frac d{dt}\Big)c_p=F,\ \ c_p^{(j)}(0)=0 .
+$$
+
+\subsection{La solución homogénea}
+
+Con $c_h=e^{rt}$ se obtiene la {\em ecuación característica} $P(r)=0$. Cada raíz $r_j$ aporta
+$e^{r_jt}$; una raíz de multiplicidad $m$ aporta $e^{r_jt},te^{r_jt},\dots,t^{m-1}e^{r_jt}$; un par
+complejo $\alpha\pm i\beta$ aporta $e^{\alpha t}\cos\beta t$ y $e^{\alpha t}\sin\beta t$. Para las
+ecuaciones de la Sección~\ref{sec:separacion}:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+ecuación & raíces & soluciones homogéneas\\\hline
+$c'+\lambda c=0$ & $r=-\lambda$ & $e^{-\lambda t}$\\
+$c''+\omega^2c=0$ & $r=\pm i\omega$ & $\cos\omega t$, $\sin\omega t$\\
+$c''+\gamma c'+\lambda c=0$ & $r=-\frac\gamma2\pm\sqrt{\frac{\gamma^2}4-\lambda}$ &
+$e^{-\gamma t/2}\cos\omega_dt$, $e^{-\gamma t/2}\sin\omega_dt$ \ (si $\lambda>\gamma^2/4$)
+\end{tabular}
+\end{center}
+con $\omega_d=\sqrt{\lambda-\gamma^2/4}$. Si $\lambda=\gamma^2/4$ (amortiguamiento crítico) son
+$e^{-\gamma t/2}$ y $te^{-\gamma t/2}$; si $\lambda<\gamma^2/4$ (sobreamortiguado), dos
+exponenciales reales decrecientes.
+
+\subsection{Solución particular}
+
+{\bf Coeficientes indeterminados.} Si $F$ es un polinomio por una exponencial (incluyendo senos y
+cosenos), se propone $c_p$ de la misma forma. Si el exponente de $F$ es raíz de $P$ con
+multiplicidad $m$, la propuesta se multiplica por $t^m$: es la {\em resonancia}. Ejemplos:
+\begin{itemize}
+\item calor con fuente constante, $c'+\lambda c=F_0$: $c_p=F_0/\lambda$;
+\item ondas forzadas, $c''+\omega^2c=F_0\cos\Omega t$: si $\Omega\neq\omega$,
+$c_p=\dfrac{F_0\cos\Omega t}{\omega^2-\Omega^2}$; si $\Omega=\omega$,
+$c_p=\dfrac{F_0}{2\omega}\,t\sin\omega t$, que crece linealmente.
+\end{itemize}
+Es el método más rápido cuando se aplica, pero sólo sirve para esa clase de fuentes.
+
+{\bf Variación de parámetros.} Para $F$ arbitraria y $k=2$, con $y_1,y_2$ soluciones homogéneas
+independientes y $W=y_1y_2'-y_1'y_2$, se propone $c_p=u_1y_1+u_2y_2$ con $u_1'y_1+u_2'y_2=0$ y se
+obtiene
+$$
+c_p(t)=\int_0^t\frac{y_1(s)\,y_2(t)-y_1(t)\,y_2(s)}{W(s)}\,F(s)\,ds .
+$$
+El núcleo de esta integral es justamente la función de Green que sigue.
+
+\subsection{Función de Green causal (respuesta al impulso)}
+
+{\bf Idea.} Se escribe la fuente como superposición de impulsos,
+$F(t)=\int_0^\infty F(s)\,\delta(t-s)\,ds$, se resuelve para un impulso unitario y se superpone.
+La {\em función de Green causal} $G(t,s)$ es la respuesta a un impulso en el instante $s$,
+partiendo del reposo:
+$$
+P\Big(\frac d{dt}\Big)G(t,s)=\delta(t-s),\qquad G(t,s)=0\ \ \text{para }t<s .
+$$
+
+{\bf Cómo calcularla.} Integrando la ecuación en un entorno de $t=s$: la derivada de orden
+$k-1$ salta en $1$ y las de orden menor son continuas. Para $t>s$, $G$ es entonces la solución
+{\em homogénea} con
+$$
+G(s,s)=\dots=\partial_t^{k-2}G(s,s)=0,\qquad \partial_t^{k-1}G(s,s)=1 .
+$$
+Con coeficientes constantes la ecuación es invariante por traslaciones temporales, así que
+$G(t,s)=G(t-s)$. Basta calcular $G(t)$ con datos en $t=0$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+ecuación & $G(t)$, $t>0$\\\hline
+$c'+\lambda c$ & $e^{-\lambda t}$\\
+$c''+\omega^2c$ & $\dfrac{\sin\omega t}{\omega}$\\[2mm]
+$c''+\gamma c'+\lambda c$, $\lambda>\gamma^2/4$ & $e^{-\gamma t/2}\,\dfrac{\sin\omega_dt}{\omega_d}$\\[2mm]
+$c''+\gamma c'+\lambda c$, $\lambda=\gamma^2/4$ & $t\,e^{-\gamma t/2}$\\[1mm]
+$c''+\gamma c'+\lambda c$, $\lambda<\gamma^2/4$ & $e^{-\gamma t/2}\,\dfrac{\sinh\kappa t}{\kappa}$,
+\ $\kappa=\sqrt{\gamma^2/4-\lambda}$
+\end{tabular}
+\end{center}
+{\bf Construcción a partir de una base de soluciones homogéneas.} Para cada modo $n$, las
+soluciones de $\mathcal T\Theta+\lambda_n\Theta=0$ forman un espacio de dimensión $k$, con base
+$\Theta_n^{(1)},\dots,\Theta_n^{(k)}$: $e^{-\lambda_nt}$ (calor), $\cos\omega_nt,\sin\omega_nt$
+(ondas), $e^{r_1t},e^{r_2t}$ (raíces distintas). Son autofunciones de $\mathcal T$ con autovalor
+$-\lambda_n$, y forman una base de ese autoespacio, no de las funciones de $t$ en general (paso 6
+de la Sección~\ref{sec:separacion}). $G_n$ es un elemento de ese espacio,
+$G_n=\sum_ja_j\Theta_n^{(j)}$, con los $a_j$ fijados por $G(0)=\dots=G^{(k-2)}(0)=0$,
+$G^{(k-1)}(0)=1$. Es un sistema lineal cuya matriz es la wronskiana en $t=0$, siempre invertible.
+El resultado no depende de la base elegida. En general (incluso con coeficientes variables), con
+una base $y_1,\dots,y_k$ y coeficiente principal $1$,
+$$
+G(t,s)=\frac1{W(s)}\det\begin{pmatrix}
+y_1(s)&\cdots&y_k(s)\\
+\vdots&&\vdots\\
+y_1^{(k-2)}(s)&\cdots&y_k^{(k-2)}(s)\\
+y_1(t)&\cdots&y_k(t)
+\end{pmatrix},\qquad t>s ,
+$$
+es decir, la matriz wronskiana evaluada en $s$, con la última fila reemplazada por $y_j(t)$, y
+$W(s)$ el wronskiano evaluado en el instante $s$ del impulso. Para $k=2$,
+$$
+G(t,s)=\frac{y_1(s)\,y_2(t)-y_1(t)\,y_2(s)}{W(s)} ,
+$$
+que coincide con el núcleo de variación de parámetros. Ejemplos:
+\begin{itemize}
+\item ondas: con $y_1=\cos\omega t$, $y_2=\sin\omega t$ y $W=\omega$ se obtiene
+$\sin\omega(t-s)/\omega$;
+\item raíces distintas $r_1\neq r_2$: $G(t)=\dfrac{e^{r_1t}-e^{r_2t}}{r_1-r_2}$, que tiende a
+$t\,e^{r_1t}$ (caso crítico) cuando $r_2\to r_1$;
+\item calor: $G=e^{-\lambda t}$, la única $\Theta_n$ normalizada con $\Theta_n(0)=1$.
+\end{itemize}
+No se usa completitud ni sumas sobre $n$: basta con las soluciones homogéneas del modo $n$. Es
+un problema de valores iniciales, con todas las condiciones en $t=s$, así que $G$ existe siempre.
+
+{\bf Principio de Duhamel.} La solución particular con datos iniciales nulos es la convolución
+$$
+\boxed{c_p(t)=\int_0^tG(t-s)\,F(s)\,ds .}
+$$
+Verificación para $k=1$: $c_p'=G(0)F(t)+\int_0^tG'(t-s)F(s)\,ds=F(t)-\lambda c_p$. Para $k=2$ se
+usa $G(0)=0$ en la primera derivada y $G'(0)=1$ en la segunda. Los datos iniciales de $c_p$ son
+nulos: $c_p(0)=0$ porque el intervalo de integración se reduce a un punto, y lo mismo vale para
+$c_p',\dots,c_p^{(k-1)}$ en $t=0$, gracias a $G(0)=\dots=G^{(k-2)}(0)=0$.
+
+{\bf La homogénea también sale de $G$.} Para $k=2$, con $P(r)=r^2+a_1r+a_0$,
+$$
+c_h(t)=c(0)\big[G'(t)+a_1G(t)\big]+c'(0)\,G(t),
+$$
+como se verifica evaluando en $t=0$ y usando $G(0)=0$, $G'(0)=1$, $G''(0)=-a_1$. Para $k=1$,
+$c_h=c(0)\,G(t)$. En el caso de ondas ($a_1=0$),
+$$
+c(t)=c(0)\cos\omega t+c'(0)\,\frac{\sin\omega t}{\omega}+\int_0^t\frac{\sin\omega(t-s)}{\omega}\,F(s)\,ds .
+$$
+Una sola función, $G$, resuelve todo el problema de valores iniciales.
+
+{\bf Con la transformada de Laplace.} Con $\hat c(s)=\int_0^\infty e^{-st}c(t)\,dt$ y
+$\widehat{c'}=s\hat c-c(0)$, etc., la EDO pasa a ser algebraica:
+$$
+P(s)\,\hat c(s)=\hat F(s)+(\text{términos con los datos iniciales})
+\quad\Longrightarrow\quad
+\hat c=\frac{\hat F}{P(s)}+\dots,\qquad \hat G(s)=\frac1{P(s)} .
+$$
+El producto $\hat G\hat F$ es la transformada de la convolución $\int_0^tG(t-s)F(s)\,ds$: Duhamel
+es el teorema de convolución. Los polos de $\hat G$ son las raíces de $P$, y la resonancia
+corresponde a que $\hat F$ tenga un polo en el mismo lugar.
+
+\subsection{Vuelta a la EDP: la función de Green espacio-temporal}
+
+Sustituyendo $F_n(s)=\int_\Omega F(\mathbf x',s)X_n(\mathbf x')\,dV'/N_n$, con
+$N_n=\int_\Omega wX_n^2\,dV$, en $v=\sum_nc_nX_n$ (datos iniciales nulos) e intercambiando suma e
+integrales:
+$$
+v(\mathbf x,t)=\int_0^t\!\!\int_\Omega\mathcal G(\mathbf x,\mathbf x';t-s)\,F(\mathbf x',s)\,dV'\,ds,
+\qquad
+\mathcal G(\mathbf x,\mathbf x';t)=\sum_nG_n(t)\,\frac{X_n(\mathbf x)\,X_n(\mathbf x')}{N_n} .
+$$
+Para el calor, el mismo núcleo propaga el dato inicial, que entra {\em con} el peso:
+$$
+v(\mathbf x,t)=\int_\Omega\mathcal G(\mathbf x,\mathbf x';t)\,w(\mathbf x')\,v(\mathbf x',0)\,dV'
+\qquad(\text{fuente nula}),
+$$
+de acuerdo con el paso 4: la fuente se proyecta sin peso y los datos con peso. En $t=0^+$,
+$\mathcal G=\sum_nX_n(\mathbf x)X_n(\mathbf x')/N_n=\delta(\mathbf x-\mathbf x')/w(\mathbf x')$
+por completitud (Pregunta~\ref{preg:einstein}).
+
+{\bf Estado estacionario.} Si $F$ no depende de $t$ y $\lambda_1>0$, en el calor
+$c_n(t)=c_n(0)e^{-\lambda_nt}+\frac{F_n}{\lambda_n}\big(1-e^{-\lambda_nt}\big)\to F_n/\lambda_n$, y
+$$
+v\to\int_\Omega G_s(\mathbf x,\mathbf x')\,F(\mathbf x')\,dV',\qquad
+G_s=\int_0^\infty\mathcal G\,dt=\sum_n\frac{X_n(\mathbf x)X_n(\mathbf x')}{\lambda_n\,N_n},
+$$
+donde $G_s$ es la función de Green del problema estacionario: $\mathcal LG_s=\delta(\mathbf x-\mathbf x')$
+con $\mathcal BG_s=0$. Es la solución $u_s$ del paso 1, obtenida ahora como límite $t\to\infty$.
+
+{\bf Contraste: la función de Green espacial con soluciones homogéneas.} En 1D, $G_s$ también se
+construye con dos soluciones de la homogénea $\mathcal Ly=0$, pero elegidas de otra manera: $y_a$
+cumple la condición en $a$ ($\mathcal B_ay_a=0$) e $y_b$ la condición en $b$
+($\mathcal B_by_b=0$). Pidiendo continuidad en $x=x'$ y el salto $-p\,[\partial_xG_s]_{x'}=1$
+(que sale de integrar $-(pG_s')'+qG_s=\delta(x-x')$),
+$$
+G_s(x,x')=-\frac{y_a(x_<)\,y_b(x_>)}{p\,W[y_a,y_b]},\qquad
+x_<=\min(x,x'),\quad x_>=\max(x,x'),
+$$
+con $W[y_a,y_b]=y_ay_b'-y_a'y_b$. El producto $p\,W$ es constante (identidad de Abel). Por
+ejemplo, para $-y''=\delta(x-x')$ en $(0,L)$ con Dirichlet, $y_a=x$, $y_b=L-x$, $W=-L$, y
+$G_s=x_<(L-x_>)/L$. Esta construcción existe si y sólo si $W[y_a,y_b]\neq0$, es decir, si $y_a$ e
+$y_b$ son independientes, lo que equivale a que $\lambda=0$ no sea autovalor. Es la condición
+$D(0)\neq0$ de la Pregunta~\ref{preg:cuantizacion}, y la misma que garantiza la existencia de
+$u_s$. En resumen:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+ & Green temporal (causal) & Green espacial\\\hline
+soluciones homogéneas & con datos iniciales en $t=s$ & una por cada extremo\\
+tipo de problema & valores iniciales & contorno\\
+existencia & siempre & sólo si $0$ no es autovalor
+\end{tabular}
+\end{center}
+
+\subsection{Funciones de Green por completitud}
+
+Hay dos maneras de construir una función de Green: con soluciones homogéneas que cumplen las
+condiciones (lo anterior) o {\em desarrollando en una base completa}. La segunda funciona igual
+en cualquier dimensión y explica de dónde salen las fórmulas con sumas sobre $n$.
+
+{\bf La receta.} Se desarrolla la delta con la relación de completitud. Para autofunciones con
+$N_n=\int_\Omega wX_n^2\,dV$ (Pregunta~\ref{preg:einstein}),
+$$
+\delta(\mathbf x-\mathbf x')=\sum_n\frac{w(\mathbf x)\,X_n(\mathbf x)\,X_n(\mathbf x')}{N_n}
+$$
+(en el soporte de la delta, $w(\mathbf x)=w(\mathbf x')$). Se propone $G=\sum_ng_nX_n(\mathbf x)$ y
+se igualan coeficientes. Como el operador es diagonal en la base, cada coeficiente se obtiene
+por separado.
+
+{\bf Green espacial y resolvente.} Para $(\mathcal L-\mu w)G_\mu=\delta(\mathbf x-\mathbf x')$ con
+$\mathcal BG_\mu=0$, usando $\mathcal LX_n=\lambda_nwX_n$,
+$$
+\sum_ng_n(\lambda_n-\mu)\,wX_n=\sum_n\frac{wX_nX_n(\mathbf x')}{N_n}
+\quad\Longrightarrow\quad
+G_\mu(\mathbf x,\mathbf x')=\sum_n\frac{X_n(\mathbf x)\,X_n(\mathbf x')}{(\lambda_n-\mu)\,N_n} .
+$$
+Con $\mu=0$ se obtiene la $G_s$ del estado estacionario. $G_\mu$ tiene {\em polos} en los
+autovalores: existe si y sólo si $\mu$ no es autovalor, que es la alternativa de Fredholm en forma
+explícita. Si $\mu=\lambda_m$, la ecuación $(\mathcal L-\lambda_mw)u=F$ tiene solución sólo si
+$\int_\Omega FX_m\,dV=0$, es decir, si se anula el numerador del término divergente.
+
+{\bf Las dos representaciones coinciden.} Para $-y''=\delta(x-x')$ en $(0,L)$ con Dirichlet,
+$X_n=\sin k_nx$, $k_n=n\pi/L$, $N_n=L/2$:
+$$
+\frac{x_<(L-x_>)}{L}=\frac2L\sum_{n\ge1}\frac{\sin k_nx\,\sin k_nx'}{k_n^2} .
+$$
+La forma cerrada (con $y_a,y_b$) es cómoda para evaluar. La serie es cómoda para proyectar, y
+generaliza a $d$ dimensiones, donde no hay forma cerrada salvo en geometrías simples.
+
+{\bf Green espacio-temporal.} Para $w\,\mathcal T\mathcal G+\mathcal L\mathcal G=
+\delta(\mathbf x-\mathbf x')\,\delta(t-s)$, con $\mathcal B\mathcal G=0$ y $\mathcal G=0$ para $t<s$, se
+combina completitud en el espacio con la Green causal en el tiempo. Proponiendo
+$\mathcal G=\sum_ng_n(t)\,X_n(\mathbf x)X_n(\mathbf x')/N_n$ y usando la relación de completitud,
+$$
+\sum_n\big(\mathcal Tg_n+\lambda_ng_n\big)\frac{wX_nX_n(\mathbf x')}{N_n}
+=\sum_n\delta(t-s)\,\frac{wX_nX_n(\mathbf x')}{N_n}
+\quad\Longrightarrow\quad
+\mathcal Tg_n+\lambda_ng_n=\delta(t-s),
+$$
+o sea $g_n=G_n(t-s)$, la Green causal de cada modo. Así se obtiene
+$\mathcal G=\sum_nG_n(t-s)X_n(\mathbf x)X_n(\mathbf x')/N_n$, el mismo núcleo de antes: el espacio
+aporta la completitud, y el tiempo, las soluciones homogéneas.
+
+{\bf ¿Y completitud en el tiempo?} No hay una base discreta en $t$ (paso 6 de la
+Sección~\ref{sec:separacion}), pero sí una ``completitud continua'': la de las exponenciales,
+$\delta(t)=\frac1{2\pi}\int_{-\infty}^\infty e^{i\Omega t}\,d\Omega$. Como
+$P(d/dt)\,e^{i\Omega t}=P(i\Omega)\,e^{i\Omega t}$, la misma receta da
+$$
+G(t)=\frac1{2\pi}\int_{-\infty}^\infty\frac{e^{i\Omega t}}{P(i\Omega)}\,d\Omega .
+$$
+Por ejemplo, para el calor, $P(i\Omega)=\lambda+i\Omega$ tiene un único polo en
+$\Omega=i\lambda$, en el semiplano superior. Por residuos (cerrando arriba para $t>0$ y abajo
+para $t<0$) se obtiene $G=e^{-\lambda t}$ para $t>0$ y $G=0$ para $t<0$: la causalidad sale sola,
+porque las raíces de $P$ tienen parte real negativa. En ondas sin amortiguar los polos están
+sobre el eje real ($\Omega=\pm\omega$), y hay que elegir una prescripción. Agregando un
+amortiguamiento $\gamma\to0^+$, los polos pasan al semiplano superior y se recupera
+$G=\sin(\omega t)/\omega$ para $t>0$ (la Green {\em retardada}). Es la versión continua de
+$\hat G=1/P(s)$ con Laplace.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Ecuación de ondas en una cuerda inhomogénea}
@@ -1153,7 +1544,7 @@ $\tfrac12\int T\,u_x^2\,dx$ (Sección~\ref{sec:ondas}). Los modos normales son l
 que diagonalizan {\em simultáneamente} ambas energías.
 \end{respuesta}
 
-\begin{pregunta}
+\begin{pregunta}\label{preg:bilineal}
 En la respuesta a la Pregunta~\ref{preg:peso} se dice que ``$A$ y $W$, tal como aparecen aquí,
 son formas bilineales''. ¿Por qué? Una matriz es una matriz: ¿qué la hace ser una forma bilineal
 y no un operador lineal?
@@ -1221,6 +1612,514 @@ simétrica y un operador autoadjunto tienen la misma matriz, y se los identifica
 problema ``$Ax=\lambda x$ con $A$ simétrica'' es en realidad $Ax=\lambda Ix$: el problema
 generalizado con la métrica $W=I$ elegida de antemano. En Sturm--Liouville la métrica natural es
 $w\,dx$ y no $dx$, y por eso hay que escribirla explícitamente.
+\end{respuesta}
+
+\begin{pregunta}\label{preg:einstein}
+¿Por qué suele haber problemas al usar la convención de suma de Einstein en expresiones con
+autovalores y autovectores?
+\end{pregunta}
+
+\begin{respuesta}
+Hay dos razones, ambas relacionadas con las Preguntas~\ref{preg:peso} y~\ref{preg:bilineal}.
+
+{\bf 1. La ecuación $Ax=\lambda x$ no balancea los índices.} Si $A$ es una forma bilineal
+(componentes $A_{ij}$) y $x$ un vector (componentes $x^j$), entonces en
+$$
+A_{ij}x^j=\lambda\,x^i \qquad\text{(incorrecto)}
+$$
+el índice libre $i$ está abajo a la izquierda y arriba a la derecha. La notación avisa así que
+falta una métrica. Hay dos versiones correctas:
+$$
+A_{ij}x^j=\lambda\,g_{ij}x^j
+\qquad\text{o bien}\qquad
+T^i{}_jx^j=\lambda\,x^i,\quad T^i{}_j=g^{ik}A_{kj}.
+$$
+Con el polinomio característico ocurre lo mismo. $\det(A_{ij}-\lambda\,\delta_{ij})$ no es
+invariante, porque $\delta_{ij}$ con dos índices abajo no es un tensor: no se transforma como
+$(0,2)$ bajo un cambio de base genérico. Las formas invariantes son
+$$
+\det\big(A_{ij}-\lambda\,g_{ij}\big)=0\qquad\text{y}\qquad\det\big(T^i{}_j-\lambda\,\delta^i{}_j\big)=0 .
+$$
+Ambas tienen las mismas raíces, pues $\det(T-\lambda I)=\det(g)^{-1}\det(A-\lambda g)$. La delta
+mixta $\delta^i{}_j$ sí es un tensor: es la identidad $V\to V$, y sus componentes son las mismas
+en toda base.
+
+{\bf 2. La etiqueta del autovalor no es un índice tensorial.} En un autovector $e_{(n)}$, la $n$
+sólo enumera autovectores. No se transforma bajo cambios de base y no corresponde a ninguna
+posición ``arriba'' o ``abajo''. Las reglas de suma no se le aplican. La descomposición espectral
+lo muestra:
+$$
+A=\sum_n\lambda_n\,e_ne_n^T .
+$$
+Aquí $n$ aparece {\em tres} veces ($\lambda_n$ y dos veces en $e_n$), así que ninguna regla de la
+forma ``índice repetido arriba y abajo se suma'' puede describirla. Lo mismo ocurre con
+$\lambda_n\,c_n$ o con la ortonormalidad $x_n^TWx_m=\delta_{nm}$.
+
+{\bf Cómo escribirlo correctamente.}
+\begin{itemize}
+\item Poner las etiquetas entre paréntesis, $e_{(n)}^i$, y escribir $\sum_n$ explícitamente. La
+convención de Einstein se reserva para los índices tensoriales $i,j,k,\dots$
+\item La autoecuación: $A_{ij}\,e_{(n)}^j=\lambda_n\,g_{ij}\,e_{(n)}^j$ (sin suma en $n$).
+\item La ortonormalidad: $g_{ij}\,e_{(n)}^ie_{(m)}^j=\delta_{nm}$. Aquí $\delta_{nm}$ es una delta
+de Kronecker entre etiquetas, no un tensor.
+\item Los covectores duales $\theta^{(n)}_i:=g_{ij}\,e_{(n)}^j$ forman la base dual,
+$\theta^{(n)}_i\,e_{(m)}^i=\delta_{nm}$, y con ellos las descomposiciones quedan balanceadas:
+$$
+\delta^i{}_j=\sum_ne_{(n)}^i\,\theta^{(n)}_j,\qquad
+T^i{}_j=\sum_n\lambda_n\,e_{(n)}^i\,\theta^{(n)}_j,
+$$
+$$
+A_{ij}=\sum_n\lambda_n\,\theta^{(n)}_i\theta^{(n)}_j,\qquad
+g_{ij}=\sum_n\theta^{(n)}_i\theta^{(n)}_j,\qquad
+g^{ij}=\sum_ne_{(n)}^i\,e_{(n)}^j .
+$$
+Cada igualdad tiene los mismos índices tensoriales libres, en la misma posición, a ambos lados.
+La suma sobre etiquetas está explícita. Por ejemplo, la de $A_{ij}$ se verifica contrayendo con
+$e_{(m)}^j$: $\sum_n\lambda_n\,\theta^{(n)}_i\,\delta_{nm}=\lambda_m\,\theta^{(m)}_i
+=\lambda_m\,g_{ij}e_{(m)}^j$.
+\item Los coeficientes de un desarrollo $f^i=\sum_nc_{(n)}\,e_{(n)}^i$ son
+$c_{(n)}=\theta^{(n)}_i f^i=g_{ij}\,e_{(n)}^if^j$. Son escalares (un número por cada $n$), lo
+que coincide con $c_n=x_n^TWf$ cuando $x_n^TWx_n=1$.
+\end{itemize}
+
+{\bf El caso de Sturm--Liouville.} El diccionario es $i\leftrightarrow x$,
+$\sum_i\leftrightarrow\int dx$, $g_{ij}\leftrightarrow w(x)\,\delta(x-x')$ y
+$e_{(n)}^i\leftrightarrow y_n(x)$, con $y_n$ normalizadas, $\int y_ny_m\,w\,dx=\delta_{nm}$. Los
+duales son $\theta^{(n)}\leftrightarrow w(x)\,y_n(x)$, y la relación de completitud
+$\delta^i{}_j=\sum_ne_{(n)}^i\theta^{(n)}_j$ se lee
+$$
+\sum_ny_n(x)\,y_n(x')\,w(x')=\delta(x-x') .
+$$
+El factor $w(x')$ aparece porque $\delta(x-x')$ hace el papel de la delta mixta $\delta^i{}_j$, la
+identidad. Sin el peso se estarían mezclando posiciones de índices. Equivalentemente,
+$\sum_ny_n(x)y_n(x')=\delta(x-x')/w(x)$ es la ``métrica inversa'' $g^{ij}$. Del mismo modo,
+$c_n=\int f\,y_n\,w\,dx$ es la contracción $\theta^{(n)}_if^i$.
+
+{\bf Por qué en una base ortonormal no se nota.} Con $g_{ij}=\delta_{ij}$, las componentes de
+$e_{(n)}$ y de $\theta^{(n)}$ coinciden, $T$ y $A$ tienen la misma matriz, y las tres deltas
+$\delta_{ij}$, $\delta^i{}_j$ y $\delta_{nm}$ se ven iguales. Todas las fórmulas incorrectas de
+arriba dan entonces el resultado correcto. Los problemas aparecen al pasar a una base no
+ortonormal o a un problema con peso, que es justamente la situación de Sturm--Liouville.
+\end{respuesta}
+
+\begin{pregunta}\label{preg:mismo-lambda}
+Al separar variables (Sección~\ref{sec:separacion}) se obtienen $\mathcal LX=\lambda wX$ y
+$\mathcal T\Theta=-\lambda\Theta$ con el {\em mismo} $\lambda$. ¿Por qué dos operadores lineales
+distintos pueden compartir autovalores? En general dos operadores no tienen por qué tener los
+mismos autovalores.
+\end{pregunta}
+
+\begin{respuesta}
+La intuición es correcta para operadores con espectro discreto. Dos matrices genéricas, o dos
+problemas de Sturm--Liouville con condiciones de borde, no comparten autovalores. La clave es que
+los dos problemas no están en pie de igualdad. El problema espacial tiene condiciones de borde
+homogéneas y {\em cuantiza} $\lambda$. El problema temporal no tiene condiciones homogéneas que
+imponer a $\Theta$, y admite solución no nula para {\em todo} $\lambda$.
+
+{\bf Por qué el mismo $\lambda$.} No es una coincidencia sino una exigencia. Si $v=X\Theta$
+resuelve $w\,\mathcal Tv+\mathcal Lv=0$, entonces
+$$
+\frac{\mathcal LX(\mathbf x)}{w(\mathbf x)X(\mathbf x)}=-\frac{\mathcal T\Theta(t)}{\Theta(t)} .
+$$
+Un lado depende sólo de $\mathbf x$ y el otro sólo de $t$, así que ambos son iguales a una misma
+constante $\lambda$. La pregunta es entonces si existen $\lambda$ que sirvan a la vez para los
+dos problemas.
+
+{\bf El problema temporal acepta cualquier $\lambda$.} $\mathcal T$ actúa sobre funciones de $t$
+en $(0,\infty)$ {\em sin} condiciones de borde homogéneas. Los datos iniciales no se imponen a
+cada $\Theta_n$, sino a la superposición $\sum_n c_n\Theta_nX_n$ (paso 5). Por eso
+$\mathcal T\Theta=-\lambda\Theta$ es sólo una EDO lineal con coeficientes constantes, que tiene
+solución no nula para todo $\lambda\in\mathbb C$:
+$$
+\mathcal T=\partial_t:\ \Theta=e^{-\lambda t};\qquad
+\mathcal T=\partial_t^2:\ \Theta=A\cos\sqrt\lambda\,t+B\sin\sqrt\lambda\,t .
+$$
+En el lenguaje espectral, $\partial_t$ sobre $C^\infty(0,\infty)$ tiene como autovalores a
+{\em todo} $\mathbb C$, porque $\partial_te^{\mu t}=\mu e^{\mu t}$. En cambio, el problema
+espacial $\mathcal LX=\lambda wX$ con $\mathcal BX=0$ tiene solución no nula sólo para
+$\lambda\in\{\lambda_1,\lambda_2,\dots\}$. La intersección de los dos conjuntos es
+$\{\lambda_n\}$: el espacio fija $\lambda$ y el tiempo se adapta.
+
+{\bf Contraste: cuando ambas direcciones tienen condiciones de borde.} Para el problema de
+Helmholtz $-\Delta u=\kappa u$ en el rectángulo $(0,L_1)\times(0,L_2)$ con Dirichlet en todo el
+borde, $u=X(x)Y(y)$ da
+$$
+-X''=\mu X,\quad X(0)=X(L_1)=0;\qquad -Y''=(\kappa-\mu)\,Y,\quad Y(0)=Y(L_2)=0 .
+$$
+Ahora {\em ambos} problemas cuantizan, y la constante de separación debe ser autovalor de los
+dos: $\mu=(n\pi/L_1)^2$ y $\kappa-\mu=(m\pi/L_2)^2$. Esto es posible sólo porque hay un parámetro
+libre, $\kappa$, que se ajusta: $\kappa_{nm}=(n\pi/L_1)^2+(m\pi/L_2)^2$. Si $\kappa$ estuviera fijado
+de antemano, en general no habría ninguna solución no nula. Esa es precisamente la situación
+``dos operadores con espectros discretos que no tienen por qué coincidir''.
+
+Para Laplace, $\Delta u=0$ en el mismo rectángulo con $u=0$ en $x=0$, $x=L_1$, $y=0$ y
+$u(x,L_2)=h(x)$, la dirección $y$ tiene una sola condición homogénea. $Y''=\mu Y$ con $Y(0)=0$
+tiene la solución $Y=\sinh(\sqrt\mu\,y)$ para todo $\mu$, y el dato inhomogéneo $h$ se impone a la
+superposición. Es el mismo mecanismo que con $t$. Por eso las condiciones inhomogéneas se ubican
+en la dirección ``libre'' (paso 1 del método): la dirección cuyas condiciones son todas
+homogéneas es la que da el problema de autovalores.
+\end{respuesta}
+
+\begin{pregunta}\label{preg:cuantizacion}
+Continuando la Pregunta~\ref{preg:mismo-lambda}: ¿bajo qué condiciones aparece la cuantización
+del espectro? En particular, el problema de la Sección~\ref{sec:separacion} incluye condiciones
+iniciales para $u$ y sus derivadas temporales. ¿Por qué éstas no cuantizan $\lambda$, mientras
+que las condiciones de borde sí?
+\end{pregunta}
+
+\begin{respuesta}
+En una frase: hay cuantización cuando se imponen, {\em a cada función de la base}, tantas
+condiciones {\em homogéneas} como el orden de la ecuación, {\em repartidas entre los dos
+extremos} de un intervalo finito (o en todo el borde de un dominio acotado), con coeficientes
+regulares. Es una propiedad del {\em tipo de condiciones}, no de que la variable sea espacial o
+temporal.
+
+{\bf Las condiciones iniciales y la parte temporal.} Para $\mathcal T$ de orden $k$ los datos
+iniciales son $k$:
+$$
+u(\mathbf x,0)=u_0,\quad \partial_tu(\mathbf x,0)=u_1,\quad\dots,\quad
+\partial_t^{k-1}u(\mathbf x,0)=u_{k-1}
+$$
+(calor: $k=1$, sólo $u_0$; ondas: $k=2$, $u_0$ y $u_1$). No forman parte de $\mathcal T$, que es
+sólo el operador diferencial. Son datos aparte, igual que $\mathcal B$ es aparte de $\mathcal L$.
+Pero los dos tipos de condiciones juegan papeles muy distintos en el método:
+\begin{itemize}
+\item $\mathcal BX=0$ es homogénea y se impone a {\em cada} $X_n$. Define el espacio de funciones
+sobre el que actúa $\mathcal L$, y eso es lo que hace a $w^{-1}\mathcal L$ simétrico y a su
+espectro discreto.
+\item Las condiciones iniciales son inhomogéneas y {\em no} se imponen a ningún $\Theta_n$, sino
+sólo a la superposición $\sum_nc_n\Theta_nX_n$ (paso 5). Cada $\Theta_n$ no satisface ninguna
+condición, y $\mathcal T\Theta=-\lambda\Theta$ tiene solución no nula para todo $\lambda$.
+\end{itemize}
+Aun si se impusieran a $\Theta$ en forma homogénea,
+$\Theta(0)=\dots=\Theta^{(k-1)}(0)=0$, tampoco habría cuantización. Por unicidad del problema de
+valores iniciales, la única solución sería $\Theta\equiv0$ para {\em todo} $\lambda$. Las $k$
+condiciones están todas en el mismo punto $t=0$, y un problema de valores iniciales nunca
+cuantiza.
+
+{\bf El mecanismo: contar condiciones y ver dónde están.} Para cada $\lambda$, la EDO de segundo
+orden $\mathcal Ly=\lambda wy$ tiene un espacio de soluciones de dimensión $2$,
+$y=c_1\varphi_1(x,\lambda)+c_2\varphi_2(x,\lambda)$. Cada condición homogénea es una ecuación
+lineal homogénea sobre $(c_1,c_2)$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+condiciones homogéneas & $\lambda$ con solución no nula\\\hline
+ninguna (como $\Theta_n$) & todo $\lambda$ (2 soluciones independientes)\\
+una (como $Y(0)=0$ en Laplace) & todo $\lambda$ (1 solución)\\
+dos en el mismo punto, $y(a)=y'(a)=0$ & ninguno (valores iniciales: sólo $y\equiv0$)\\
+dos en puntos distintos, $\mathcal B_ay=\mathcal B_by=0$ & un conjunto {\em discreto} $\{\lambda_n\}$
+\end{tabular}
+\end{center}
+Sólo el último caso cuantiza. El sistema para $(c_1,c_2)$ tiene solución no nula sólo si
+$$
+D(\lambda):=\det\begin{pmatrix}\mathcal B_a\varphi_1&\mathcal B_a\varphi_2\\
+\mathcal B_b\varphi_1&\mathcal B_b\varphi_2\end{pmatrix}=0 .
+$$
+Una forma práctica de verlo es el {\em método del disparo}. Sea $\varphi(x,\lambda)$ la solución con
+$\varphi(a)=\alpha_2$, $\varphi'(a)=-\alpha_1$, que cumple $\mathcal B_a\varphi=0$ para todo
+$\lambda$; hasta aquí es un problema de valores iniciales, sin restricción sobre $\lambda$. Al
+exigir además la condición en el otro extremo, $D(\lambda)=\mathcal B_b\varphi(\cdot,\lambda)=0$,
+sólo ciertos $\lambda$ ``dan en el blanco''. La cuantización nace de que una condición en $x=b$
+restringe soluciones ya fijadas en $x=a$.
+
+{\em Ejemplo.} $-y''=\lambda y$, $y(0)=y(L)=0$. El disparo da $\varphi=\sin(\sqrt\lambda\,x)/\sqrt\lambda$,
+con $\varphi(0)=0$ y $\varphi'(0)=1$, y entonces $D(\lambda)=\sin(\sqrt\lambda\,L)/\sqrt\lambda$,
+cuyos ceros son $\lambda_n=(n\pi/L)^2$ (en $\lambda=0$, $\varphi=x$ y $D(0)=L\neq0$).
+
+{\bf Por qué los ceros son aislados.} Las soluciones de una EDO regular dependen
+{\em analíticamente} de $\lambda$, de modo que $D(\lambda)$ es una función entera. No es
+idénticamente nula, porque la simetría de $w^{-1}\mathcal L$ impide autovalores no reales, así que
+$D(\lambda)\neq0$ para $\lambda\notin\RR$. Los ceros de una función entera no nula son aislados y
+no se acumulan en ningún punto finito. De ahí $\lambda_1<\lambda_2<\cdots\to\infty$.
+
+{\bf El caso general: $\mathcal By=0$ en $\partial\Omega$, $\Omega\subset\RR^d$.} El argumento de
+contar condiciones y armar $D(\lambda)$ no se generaliza tal cual. Para cada $\lambda$, las
+soluciones de $\mathcal Ly=\lambda wy$ en $\Omega$ forman un espacio de dimensión {\em infinita}, y
+$\mathcal By=0$ es ``una función de condiciones'', una por cada punto de $\partial\Omega$. El
+conteo queda como heurística, pero la conclusión se mantiene:
+\begin{itemize}
+\item {\em Resultado.} Supongamos $\Omega$ acotado con borde razonable (por ejemplo Lipschitz),
+$p,w$ acotados y con cota inferior positiva, $q$ acotado, y Dirichlet, Neumann o Robin en {\em todo}
+$\partial\Omega$ (también mixtas: Dirichlet en una parte y Neumann en el resto). Entonces los
+autovalores son reales, discretos, $\lambda_1\le\lambda_2\le\cdots\to\infty$, cada uno de
+multiplicidad finita, y las autofunciones forman una base ortogonal de $L^2_w(\Omega)$.
+\item {\em Prueba.} Es la versión abstracta de más abajo. La energía es el numerador del cociente
+de Rayleigh; para Robin, $\beta\,\partial_ny=-\alpha y$, integrando por partes,
+$$
+\lambda=\frac{\int_\Omega\big(p|\nabla y|^2+qy^2\big)dV+\oint_{\partial\Omega}p\,\tfrac\alpha\beta\,y^2\,dS}
+{\int_\Omega w\,y^2\,dV}.
+$$
+El ingrediente clave es el teorema de {\em Rellich--Kondrachov}: en un dominio acotado, las
+funciones con $\int(|\nabla y|^2+y^2)\le C$ forman un conjunto compacto en $L^2$. Eso hace compacta
+la resolvente. Los autovalores se caracterizan por {\em min-max},
+$\lambda_n=\min_{\dim V=n}\max_{y\in V}R[y]$.
+\item {\em Qué cambia respecto de 1D.}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+ & 1D regular & $d>1$\\\hline
+multiplicidad & simple & puede haber degeneración (cuadrado, disco, esfera)\\
+nodos & $y_n$ tiene $n-1$ ceros & $y_n$ tiene a lo sumo $n$ dominios nodales (Courant)\\
+crecimiento & $\lambda_n\sim(n\pi/L)^2$ & ley de Weyl
+\end{tabular}
+\end{center}
+La {\em ley de Weyl} cuenta los autovalores por debajo de $\lambda$ (para $p=w=1$):
+$$
+N(\lambda)\approx\frac{\omega_d\,|\Omega|}{(2\pi)^d}\,\lambda^{d/2}
+\quad\Longleftrightarrow\quad
+\lambda_n\approx(2\pi)^2\Big(\frac{n}{\omega_d|\Omega|}\Big)^{2/d},
+$$
+con $\omega_d$ el volumen de la bola unidad. En 1D ($\omega_1=2$, $|\Omega|=L$) da
+$N=L\sqrt\lambda/\pi$, es decir, exactamente $\lambda_n=(n\pi/L)^2$. El espaciamiento se achica
+cuando crece el volumen.
+\item {\em Cuándo se pierde.}
+\begin{itemize}
+\item {\em Dominio no acotado.} Un ejemplo es la guía de ondas $(0,L)\times\RR$ con Dirichlet en
+$x=0,L$. Separando, la dirección $x$ cuantiza, $\mu_n=(n\pi/L)^2$, y la dirección $y$, sin
+extremos, acepta todo $k^2\ge0$. El espectro es continuo, $[\pi^2/L^2,\infty)$: basta con que una
+sola dirección quede ``libre''.
+\item {\em Parte del borde sin condición.} El operador deja de ser simétrico, y el problema
+homogéneo tiene soluciones para todo $\lambda$, como en la fila ``una condición'' de la tabla.
+\item {\em Borde muy irregular con Neumann.} Hay dominios acotados con cúspides (``habitaciones
+y pasillos'') donde Rellich falla y aparece espectro continuo. Con Dirichlet, cualquier abierto
+acotado alcanza.
+\end{itemize}
+\item {\em Relación con separación de variables.} En geometrías separables, el problema se reduce
+a problemas 1D, y cada uno cuantiza con el criterio 1D:
+\begin{itemize}
+\item {\em rectángulo:} dos problemas regulares con condiciones en ambos extremos, y
+$\lambda_{nm}=\mu_n+\nu_m$;
+\item {\em disco:} en $\theta$, condiciones periódicas, que dan $m\in\mathbb Z$ y la degeneración
+$\pm m$; en $r$, Bessel, singular en $r=0$ (la acotación cuenta como una condición) y con
+condición en $r=a$, que da los ceros $j_{m,k}$;
+\item {\em anillo} de la Sección~\ref{sec:bessel}: problema regular en $r$, con condiciones en
+$r=a$ y $r=2a$.
+\end{itemize}
+El autovalor pasa a llevar un multi-índice, y la discreción en $d$ dimensiones se hereda de la de
+cada factor.
+\end{itemize}
+
+{\bf No es cuestión de tiempo versus espacio.} Lo que importa es el tipo de condiciones:
+\begin{itemize}
+\item {\em Tiempo que cuantiza.} Si se buscan soluciones de ondas {\em periódicas} en el tiempo,
+$\Theta(t+P)=\Theta(t)$, se imponen dos condiciones que conectan dos ``extremos'' ($t$ y $t+P$),
+y entonces $\lambda$ queda cuantizado por el tiempo: $\sqrt\lambda=2\pi m/P$. (Las condiciones
+periódicas en el espacio, $y(a)=y(b)$, $y'(a)=y'(b)$, también cuantizan, con autovalores que
+pueden ser dobles.)
+\item {\em Espacio que no cuantiza.} En Laplace en un rectángulo con datos en $y=L_2$ (Pregunta~\ref{preg:mismo-lambda}),
+la dirección $y$ lleva una sola condición homogénea, $Y(0)=0$, y acepta todo $\mu$.
+\end{itemize}
+
+{\bf Un problema de contorno es necesario, pero no suficiente.} Además se requiere un dominio
+acotado con coeficientes regulares, o algo que haga sus veces.
+\begin{itemize}
+\item {\em Dominio infinito.} En $-y''=\lambda y$ sobre $\RR$, para todo $\lambda=k^2\ge0$ las
+soluciones $e^{\pm ikx}$ son acotadas, pero no de cuadrado integrable. Pedir acotación en
+$\pm\infty$ no restringe nada, y el espectro es {\em continuo}, $[0,\infty)$: la serie de Fourier
+pasa a ser la integral de Fourier. Como límite: en $[0,L]$,
+$\lambda_{n+1}-\lambda_n=\pi^2(2n+1)/L^2\to0$ cuando $L\to\infty$.
+\item {\em Extremos singulares.} Si $p$ o $w$ se anulan en un extremo (Bessel en $r=0$, Legendre
+en $x=\pm1$), allí no se impone $\mathcal B_ay=0$. Pero de las dos soluciones sólo una es
+acotada (la otra va como $\log r$ o $r^{-\nu}$). Exigir acotación elimina una dimensión, es decir,
+cuenta como {\em una} condición, y el espectro sigue siendo discreto.
+\item {\em Potencial confinante.} En $-y''+x^2y=\lambda y$ sobre $\RR$, como $q\to\infty$, pedir
+$y\in L^2$ cuenta como una condición en cada extremo, y resulta $\lambda_n=2n+1$. Un potencial
+que se anula en el infinito da espectro discreto sólo por debajo de $0$ (estados ligados) y
+continuo por encima.
+\end{itemize}
+
+{\bf Formulación abstracta.} Un operador autoadjunto tiene espectro puramente discreto, con
+autovalores $\to\infty$ y autofunciones que forman una base, si y sólo si su inversa (la
+resolvente) es {\em compacta}. Para Sturm--Liouville regular, la inversa es el operador integral
+con función de Green $G(x,x')$ continua en $[a,b]^2$, que es compacto (Hilbert--Schmidt). En $d$
+dimensiones, la versión es: $\Omega$ acotado con condiciones en todo $\partial\Omega$ da espectro
+discreto (teorema de Rellich). Físicamente, el espectro es discreto cuando la onda está
+{\em confinada}, porque sólo ciertas longitudes de onda ``caben''.
+\end{respuesta}
+
+\begin{pregunta}
+Según la Pregunta~\ref{preg:cuantizacion}, las condiciones iniciales no cuantizan porque están
+todas en $t=0$. ¿Quiere decir que no se pueden incluir ``condiciones finales'' (en $t=T$) sin
+crear potencialmente un conflicto?
+\end{pregunta}
+
+\begin{respuesta}
+Se pueden incluir, pero entonces la dirección temporal pasa a ser un problema de {\em contorno},
+con su propio espectro. El conflicto aparece cuando ese espectro coincide con el espacial: es la
+situación ``dos operadores que comparten autovalores'' de la Pregunta~\ref{preg:mismo-lambda}.
+Proyectando sobre los modos, $u=\sum_nc_n(t)X_n$, todo se reduce a estudiar
+$\mathcal Tc_n+\lambda_nc_n=0$ con las condiciones dadas. Hay tres casos.
+
+{\bf 1. Agregar condiciones finales a las $k$ iniciales: sobredeterminación.} Las $k$
+condiciones iniciales ya determinan $u$ de manera única. Una condición adicional
+$u(\mathbf x,T)=u_T$ se cumple sólo si $u_T$ es exactamente lo que da la evolución. En el calor,
+por ejemplo, haría falta
+$$
+c_n(T)=c_n(0)\,e^{-\lambda_nT}\qquad\text{para todo }n .
+$$
+En general esto falla, y no hay solución.
+
+{\bf 2. Reemplazar condiciones iniciales por finales: posible, con resonancias.} En ondas ($k=2$),
+en lugar de $u$ y $u_t$ en $t=0$ se dan $u(\mathbf x,0)=u_0$ y $u(\mathbf x,T)=u_T$. Para cada
+modo, con $\omega_n=\sqrt{\lambda_n}$,
+$$
+c_n''+\omega_n^2c_n=0,\quad c_n(0),\ c_n(T)\ \text{dados}
+\quad\Longrightarrow\quad
+c_n(t)=c_n(0)\cos\omega_nt+\frac{c_n(T)-c_n(0)\cos\omega_nT}{\sin\omega_nT}\,\sin\omega_nt .
+$$
+Ahora el tiempo tiene dos condiciones en puntos distintos, y por la tabla de la
+Pregunta~\ref{preg:cuantizacion} cuantiza: el problema homogéneo $\Theta''+\omega^2\Theta=0$,
+$\Theta(0)=\Theta(T)=0$, tiene solución no nula sólo para $\omega=m\pi/T$.
+\begin{itemize}
+\item {\em Conflicto (resonancia).} Si $\omega_nT=m\pi$ para algún $n$, los espectros espacial y
+temporal comparten un valor. Entonces $\sin\omega_nt$ satisface $\Theta(0)=\Theta(T)=0$ y el
+coeficiente queda indeterminado. Si $c_n(T)=(-1)^mc_n(0)$ hay infinitas soluciones; si no, no hay
+ninguna.
+\item {\em Inestabilidad aun sin resonancia exacta.} $\sin\omega_nT$ puede hacerse arbitrariamente
+chico para $n$ grande (``pequeños divisores''). Datos cercanos producen entonces soluciones muy
+distintas, y el problema está mal planteado en el sentido de Hadamard.
+\item {\em Interpretación física.} Es el planteo del principio de Hamilton, que fija las
+posiciones en dos instantes. Para un oscilador de frecuencia $\omega$, $T=\pi/\omega$ es un
+{\em punto conjugado}: todas las trayectorias que salen de $q=0$ vuelven a $q=0$ en $t=T$, y la
+trayectoria entre esos extremos deja de ser única.
+\end{itemize}
+En el calor ($k=1$), dar sólo la condición final es resolver la ecuación del calor {\em hacia
+atrás}:
+$$
+c_n(0)=c_n(T)\,e^{+\lambda_nT}.
+$$
+Los modos altos se amplifican exponencialmente. Hay solución sólo para $u_T$ extremadamente
+suaves (con $c_n(T)$ que decaen más rápido que $e^{-\lambda_nT}$), y aun así la dependencia de los
+datos no es continua: el problema también está mal planteado.
+
+{\bf ¿Y la separación de variables, si $\lambda$ ``determina el espectro de ambos''?} En el caso
+de ondas con datos en $t=0$ y $t=T$, la separación funciona igual que siempre. $\lambda$ queda
+fijado sólo por el espacio, $\mathcal LX_n=\lambda_nwX_n$, $\mathcal BX_n=0$, y
+$\Theta_n=A_n\cos\omega_nt+B_n\sin\omega_nt$ no tiene condiciones propias (existe para todo
+$\lambda$). Los datos son inhomogéneos y se imponen a la superposición
+$u=\sum_n(A_n\cos\omega_nt+B_n\sin\omega_nt)X_n$:
+$$
+A_n=c_n(0),\qquad A_n\cos\omega_nT+B_n\sin\omega_nT=c_n(T).
+$$
+La única diferencia con el problema de valores iniciales es el determinante de este sistema
+$2\times2$. Con $u$ y $u_t$ en $t=0$ vale $\omega_n\neq0$. Con $u$ en $t=0$ y en $t=T$ vale
+$\sin\omega_nT$, que puede anularse. El problema temporal no es un problema de autovalores,
+porque sus condiciones son inhomogéneas. El espectro temporal entra a través de la
+{\em alternativa de Fredholm}: el problema inhomogéneo para $c_n$ tiene solución única si y sólo
+si el homogéneo, $\Theta''+\omega_n^2\Theta=0$, $\Theta(0)=\Theta(T)=0$, tiene sólo la solución
+nula, es decir, si $\omega_n\neq m\pi/T$. Hay dos posibilidades:
+\begin{itemize}
+\item si $\lambda_n$ no pertenece al espectro temporal, los datos se ajustan sin problema y el
+tiempo ``se adapta'', como siempre;
+\item si $\lambda_n$ pertenece a {\em ambos} espectros, la función
+$$
+u_*(\mathbf x,t)=X_n(\mathbf x)\,\sin\omega_nt
+$$
+satisface todas las condiciones en forma homogénea: $\mathcal Bu_*=0$ en $\partial\Omega$ y
+$u_*=0$ en $t=0$ y $t=T$. Es una solución no nula del problema totalmente homogéneo en el
+``rectángulo'' espacio-tiempo $\Omega\times(0,T)$. Por eso se pierde la unicidad, y la existencia
+pasa a requerir la compatibilidad $c_n(T)=(-1)^mc_n(0)$.
+\end{itemize}
+Es la misma situación que Helmholtz en el rectángulo (Pregunta~\ref{preg:mismo-lambda}). Cuando
+ambas direcciones tienen condiciones en sus dos extremos, una solución separada no nula del
+problema homogéneo existe sólo si la constante de separación es autovalor de los dos problemas a
+la vez. En Helmholtz eso es lo que se busca (los modos $\kappa_{nm}$). Aquí es lo que se quiere
+evitar: esos modos son precisamente la ambigüedad del problema con datos en $t=0$ y $t=T$.
+
+{\bf 3. El caso elíptico: funciona bien.} En Laplace sobre el rectángulo $(0,L_1)\times(0,L_2)$,
+con $u=0$ en $x=0,L_1$ y datos $u(x,0)=h_0(x)$, $u(x,L_2)=h_1(x)$, la ecuación en la dirección
+``temporal'' tiene el signo opuesto, $Y_n''=+\mu_nY_n$, y
+$$
+Y_n(y)=\frac{h_{0,n}\sinh\big(\sqrt{\mu_n}(L_2-y)\big)+h_{1,n}\sinh\big(\sqrt{\mu_n}\,y\big)}
+{\sinh\big(\sqrt{\mu_n}\,L_2\big)} .
+$$
+El denominador no se anula para $\mu_n>0$, porque el problema homogéneo $Y''=\mu Y$,
+$Y(0)=Y(L_2)=0$, sólo tiene la solución nula para $\mu>0$: su espectro está en $\mu<0$ y nunca se
+cruza con el espacial. Además, los factores $\sinh(\sqrt{\mu_n}\,y)/\sinh(\sqrt{\mu_n}\,L_2)$ están
+acotados por $1$, así que el problema está bien planteado. Por eso en las ecuaciones elípticas se
+dan datos en todo el borde, y en las parabólicas e hiperbólicas, datos iniciales.
+
+{\bf En resumen.}
+\begin{itemize}
+\item Agregar condiciones finales a las iniciales sobredetermina el problema.
+\item Reemplazar iniciales por finales es posible siempre que el espectro temporal no se cruce
+con el espacial.
+\item Incluso sin cruce exacto, el problema puede quedar mal planteado: por pequeños divisores
+en ondas, por amplificación exponencial en el calor.
+\item En el caso elíptico los signos impiden el cruce y el problema de contorno es el natural.
+\end{itemize}
+\end{respuesta}
+
+\begin{pregunta}
+Los autovalores de un problema de Sturm--Liouville, ¿son siempre positivos?
+\end{pregunta}
+
+\begin{respuesta}
+No siempre: el signo depende de $q$ y de las condiciones de borde. Lo que sí vale siempre en un
+problema regular es que están {\em acotados inferiormente}. Como $\lambda_n\to\infty$, a lo sumo
+hay una cantidad finita de autovalores negativos.
+
+{\bf La herramienta: el cociente de Rayleigh.} Con condiciones de Robin
+$\alpha_1y(a)+\alpha_2y'(a)=0$ y $\beta_1y(b)+\beta_2y'(b)=0$ (con $\alpha_2,\beta_2\neq0$), el
+término de borde $-[p\,y\,y']_a^b$ de la Proposición de la Sección~\ref{sec:SL} queda
+$$
+\lambda=\frac{\displaystyle\int_a^b\big(p\,y'^2+q\,y^2\big)dx
++p(b)\frac{\beta_1}{\beta_2}\,y(b)^2-p(a)\frac{\alpha_1}{\alpha_2}\,y(a)^2}
+{\displaystyle\int_a^bw\,y^2\,dx}.
+$$
+Escrito con la derivada normal exterior ($\partial_n=-d/dx$ en $a$, $+d/dx$ en $b$), la condición
+$\alpha y+\beta\,\partial_ny=0$ contribuye en ambos extremos con $+p\,(\alpha/\beta)\,y^2$. En
+$d$ dimensiones es igual:
+$$
+\lambda=\frac{\int_\Omega\big(p|\nabla y|^2+qy^2\big)dV+\oint_{\partial\Omega}p\,\tfrac\alpha\beta\,y^2\,dS}
+{\int_\Omega w\,y^2\,dV}.
+$$
+
+{\bf Cuándo son positivos.} Si $q\ge0$ y $\alpha/\beta\ge0$ en todo el borde, todos los términos
+del numerador son $\ge0$ y $\lambda\ge0$. El signo $\alpha/\beta>0$ es el ``físico'': por ejemplo,
+el enfriamiento de Newton, $\partial_nu=-\kappa u$ con $\kappa>0$, en que el borde extrae
+energía. Además:
+\begin{itemize}
+\item con Dirichlet, o Robin con $\alpha/\beta>0$, vale $\lambda>0$. En efecto, $\lambda=0$
+exigiría $\nabla y\equiv0$, o sea $y$ constante, y la condición de borde fuerza esa constante a
+ser $0$;
+\item con Neumann (o periódicas) y $q\equiv0$, $\lambda_1=0$, con autofunción $y=$ constante, y
+los demás autovalores son $>0$.
+\end{itemize}
+
+{\bf Contraejemplos.}
+\begin{itemize}
+\item {\em $q$ negativo.} $-y''-c\,y=\lambda y$, $y(0)=y(L)=0$, con $c>0$ constante, da
+$\lambda_n=(n\pi/L)^2-c$. Hay autovalores negativos si $c>\pi^2/L^2$.
+\item {\em Robin con el signo ``malo''.} Sean $y'(0)=-\kappa\,y(0)$ con $\kappa>0$ (es decir,
+$\partial_ny=\kappa y$ en $x=0$: el borde {\em inyecta} energía) e $y(L)=0$. Probando
+$y=\sinh\big(k(L-x)\big)$, que cumple $y(L)=0$, la condición en $x=0$ da
+$$
+\lambda=-k^2,\qquad k\coth(kL)=\kappa .
+$$
+Como $k\coth(kL)$ crece desde $1/L$ (en $k\to0$) hasta $\infty$, hay un autovalor negativo si y
+sólo si $\kappa L>1$.
+\end{itemize}
+
+{\bf Por qué importa el signo.} En el método de la Sección~\ref{sec:separacion}, cada modo
+evoluciona según $\mathcal T\Theta_n+\lambda_n\Theta_n=0$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+ & calor, $\Theta=e^{-\lambda t}$ & ondas, $\Theta''=-\lambda\Theta$\\\hline
+$\lambda>0$ & decae: $u\to u_s$ & oscila con $\omega=\sqrt\lambda$\\
+$\lambda=0$ & se conserva (Neumann: $u\to$ promedio) & $\Theta=A+Bt$: traslación rígida\\
+$\lambda<0$ & crece exponencialmente: inestabilidad & $\omega$ imaginaria: crecimiento exponencial
+\end{tabular}
+\end{center}
+Un ejemplo físico de $\lambda<0$ es la difusión con reproducción, $u_t=Du_{xx}+c\,u$ con $c>0$ y
+Dirichlet en $[0,L]$. Los autovalores son $\lambda_n=D(n\pi/L)^2-c$, y el modo fundamental crece
+si $L>L_c=\pi\sqrt{D/c}$: es la ``masa crítica'' de un reactor nuclear.
+
+Esto conecta con dos afirmaciones de la Sección~\ref{sec:separacion}:
+\begin{itemize}
+\item la existencia y unicidad de $u_s$ requieren que $\lambda=0$ no sea autovalor, y por eso
+fallan con Neumann y $q=0$ (salvo la condición de compatibilidad);
+\item la convergencia $u\to u_s$ en el calor requiere $\lambda_1>0$.
+\end{itemize}
 \end{respuesta}
 
 \subsection*{Referencias}
