@@ -1,0 +1,362 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sol}{\par\medskip\noindent\textbf{Solución.}\ }
+\newcommand{\obs}[1]{\par\medskip\noindent{\color{red!60!black}\textbf{Observación.} #1}\par}
+
+\begin{document}
+
+\begin{center}
+    \textbf{Examen Final -- Métodos Matemáticos de la Física II}\\[2pt]
+    \textbf{1 de diciembre de 2026 -- Soluciones}
+\end{center}
+
+\vspace{0.5cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\textbf{Problema 1:} La métrica sobre una superficie toroidal de radio grande $R$ y radio pequeño $a$ ($a<R$), está dada en coordenadas $\{\theta,\alpha\}$ por
+\[
+\dd s^2 = (R + a\cos\theta)^2\,\dd\theta^2 + (R + a\sin\theta)^2\,\dd\alpha^2,
+\]
+donde $\theta$ es el ángulo que mide la rotación alrededor del eje de simetría axial del toroide y $\alpha$ mide la rotación sobre la circunferencia de radio $a$ en un plano $\theta=\text{const}$. Calcule la métrica inversa $g^{ij}$, los símbolos de Christoffel y el operador Laplaciano actuando sobre una función $u(\theta,\alpha)$, es decir $\Delta u(\theta,\alpha)=g^{ij}\nabla_i\nabla_j u$.
+
+\sol
+Resolvemos primero con la métrica tal como está escrita en el enunciado. Al final hay una observación sobre la métrica del toro.
+
+Escribimos $x^1=\theta$, $x^2=\alpha$, y
+\[
+A(\theta):=R+a\cos\theta,\qquad B(\theta):=R+a\sin\theta,\qquad A'=-a\sin\theta,\quad B'=a\cos\theta .
+\]
+Como $a<R$, se tiene $A,B>0$. La métrica es diagonal y depende sólo de $\theta$:
+\[
+g_{ij}=\begin{pmatrix}A^2&0\\0&B^2\end{pmatrix},\qquad
+g^{ij}=\begin{pmatrix}A^{-2}&0\\0&B^{-2}\end{pmatrix},\qquad
+\sqrt{g}=\sqrt{\det g_{ij}}=AB .
+\]
+
+\emph{Símbolos de Christoffel.} Usamos $\Gamma^k_{ij}=\tfrac12 g^{kl}(\partial_i g_{lj}+\partial_j g_{li}-\partial_l g_{ij})$. Como la métrica es diagonal y no depende de $\alpha$, sólo sobreviven
+\begin{align*}
+\Gamma^\theta_{\theta\theta}&=\tfrac12 g^{\theta\theta}\partial_\theta g_{\theta\theta}=\frac{A'}{A}=-\frac{a\sin\theta}{R+a\cos\theta},\\
+\Gamma^\theta_{\alpha\alpha}&=-\tfrac12 g^{\theta\theta}\partial_\theta g_{\alpha\alpha}=-\frac{BB'}{A^2}=-\frac{a\cos\theta\,(R+a\sin\theta)}{(R+a\cos\theta)^2},\\
+\Gamma^\alpha_{\theta\alpha}&=\Gamma^\alpha_{\alpha\theta}=\tfrac12 g^{\alpha\alpha}\partial_\theta g_{\alpha\alpha}=\frac{B'}{B}=\frac{a\cos\theta}{R+a\sin\theta},
+\end{align*}
+mientras que $\Gamma^\theta_{\theta\alpha}=\Gamma^\theta_{\alpha\theta}=\Gamma^\alpha_{\theta\theta}=\Gamma^\alpha_{\alpha\alpha}=0$, porque todos contienen derivadas respecto de $\alpha$ o elementos no diagonales.
+
+\emph{Laplaciano.} Sobre una función, $\nabla_i\nabla_j u=\partial_i\partial_j u-\Gamma^k_{ij}\partial_k u$. Entonces
+\begin{align*}
+\Delta u&=g^{\theta\theta}\big(u_{\theta\theta}-\Gamma^\theta_{\theta\theta}u_\theta\big)+g^{\alpha\alpha}\big(u_{\alpha\alpha}-\Gamma^\theta_{\alpha\alpha}u_\theta\big)
+=\frac{u_{\theta\theta}}{A^2}+\Big(-\frac{A'}{A^3}+\frac{B'}{A^2B}\Big)u_\theta+\frac{u_{\alpha\alpha}}{B^2}.
+\end{align*}
+Esto coincide con la fórmula $\Delta u=\frac{1}{\sqrt g}\partial_i(\sqrt g\,g^{ij}\partial_j u)=\frac{1}{AB}\partial_\theta\!\big(\tfrac{B}{A}u_\theta\big)+\frac{1}{B^2}u_{\alpha\alpha}$. Explícitamente,
+\[
+\boxed{\;\Delta u=\frac{u_{\theta\theta}}{(R+a\cos\theta)^2}
++\left[\frac{a\sin\theta}{(R+a\cos\theta)^3}+\frac{a\cos\theta}{(R+a\cos\theta)^2(R+a\sin\theta)}\right]u_\theta
++\frac{u_{\alpha\alpha}}{(R+a\sin\theta)^2}\;}
+\]
+
+\obs{La métrica del enunciado no es la métrica inducida sobre el toro, porque ninguna de sus componentes es constante. Con la parametrización $\vec r=\big((R+a\cos\alpha)\cos\theta,(R+a\cos\alpha)\sin\theta,a\sin\alpha\big)$ y la descripción de los ángulos del enunciado, la métrica del toro es
+\[
+\dd s^2=(R+a\cos\alpha)^2\,\dd\theta^2+a^2\,\dd\alpha^2 .
+\]
+En ese caso $g^{\theta\theta}=(R+a\cos\alpha)^{-2}$, $g^{\alpha\alpha}=a^{-2}$, $\sqrt g=a(R+a\cos\alpha)$, y los únicos Christoffel no nulos son
+\[
+\Gamma^\theta_{\theta\alpha}=\Gamma^\theta_{\alpha\theta}=-\frac{a\sin\alpha}{R+a\cos\alpha},\qquad
+\Gamma^\alpha_{\theta\theta}=\frac{(R+a\cos\alpha)\sin\alpha}{a},
+\]
+con lo cual
+\[
+\Delta u=\frac{u_{\theta\theta}}{(R+a\cos\alpha)^2}+\frac{u_{\alpha\alpha}}{a^2}-\frac{\sin\alpha}{a(R+a\cos\alpha)}\,u_\alpha .
+\]
+Se sugiere corregir el enunciado antes del examen.}
+
+\vspace{0.5cm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\textbf{Problema 2:}
+\begin{enumerate}[label=\alph*)]
+    \item Mostrar que las curvas características de la ecuación $u_t + vu_x = 0$ son de la forma $t\mapsto \xi + vt$, con $\xi\in\R$.
+    \item Definir $U(t,\xi)=u(t,\xi+vt)$, donde $u$ es $C^1$, y probar que $U$ satisface $U_t + aU = 0$ si y sólo si $u$ satisface
+    $u_t + vu_x + au = 0.$
+    \item Hallar la solución general de $u_t + vu_x + au = 0$.
+\end{enumerate}
+
+\sol
+Suponemos que $v$ y $a$ son constantes reales.
+
+\textbf{a)} La ecuación dice que la derivada direccional de $u$ en la dirección $(1,v)$ del plano $(t,x)$ se anula. Las características son las curvas integrales de ese campo:
+\[
+\frac{\dd t}{\dd s}=1,\qquad \frac{\dd x}{\dd s}=v
+\quad\Longrightarrow\quad \frac{\dd x}{\dd t}=v
+\quad\Longrightarrow\quad x(t)=\xi+vt,\qquad \xi=x(0)\in\R .
+\]
+A lo largo de ellas, $\frac{\dd}{\dd t}u(t,\xi+vt)=u_t+vu_x=0$, es decir que $u$ es constante sobre cada característica.
+
+\textbf{b)} Por la regla de la cadena ($u\in C^1$),
+\[
+U_t(t,\xi)=u_t(t,\xi+vt)+v\,u_x(t,\xi+vt),
+\]
+y entonces
+\[
+U_t(t,\xi)+aU(t,\xi)=\big(u_t+vu_x+au\big)(t,\xi+vt).
+\]
+La aplicación $\Phi(t,\xi)=(t,\xi+vt)$ es una biyección $C^\infty$ de $\R^2$ en $\R^2$, con inversa $(t,x)\mapsto(t,x-vt)$. Por lo tanto el miembro izquierdo se anula para todo $(t,\xi)$ si y sólo si $u_t+vu_x+au$ se anula para todo $(t,x)$. \qed
+
+\textbf{c)} Por b), basta resolver $U_t=-aU$ con $\xi$ fijo. Es una EDO lineal en $t$, cuya solución es $U(t,\xi)=f(\xi)\,e^{-at}$, con $f\in C^1(\R)$ arbitraria. Volviendo a las variables originales con $\xi=x-vt$:
+\[
+\boxed{\;u(t,x)=f(x-vt)\,e^{-at},\qquad f\in C^1(\R)\ \text{arbitraria}\;}
+\]
+Con dato inicial $u(0,x)=u_0(x)$ resulta $f=u_0$: el perfil viaja con velocidad $v$ y se amortigua exponencialmente con tasa $a$.
+
+\vspace{0.5cm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\textbf{Problema 3:} Cierta cuerda de largo $L$ cuya densidad es variable está tensada por sus extremos que están fijos y sus desplazamientos $u$ (respecto de la posición de equilibrio) están bien modelados por la ecuación (de onda)
+\[
+u_{tt} = c^2(1+\epsilon x)^2\,u_{xx}, \qquad 0<x<L,
+\]
+donde $\epsilon>0$. Determine los modos de esta cuerda.
+
+\sol
+Como la ecuación es $u_{tt}=\frac{T}{\rho(x)}u_{xx}$, la densidad de la cuerda es $\rho(x)=\rho_0/(1+\epsilon x)^2$ con $c^2=T/\rho_0$. Las condiciones de contorno son $u(0,t)=u(L,t)=0$.
+
+\emph{Separación de variables.} Proponemos $u=X(x)\,T(t)$:
+\[
+\frac{T''}{c^2T}=\frac{(1+\epsilon x)^2X''}{X}=-\lambda
+\quad\Longrightarrow\quad
+T''+\omega^2T=0,\quad \omega^2=c^2\lambda,\qquad
+(1+\epsilon x)^2X''+\lambda X=0,\quad X(0)=X(L)=0 .
+\]
+El problema espacial es de Sturm--Liouville, $X''+\lambda\,(1+\epsilon x)^{-2}X=0$, con peso $w(x)=(1+\epsilon x)^{-2}>0$, proporcional a $\rho(x)$.
+
+\emph{Cambio de variable.} Con $y=1+\epsilon x\in[1,Y]$, $Y:=1+\epsilon L$, y $\frac{\dd}{\dd x}=\epsilon\frac{\dd}{\dd y}$:
+\[
+y^2\frac{\dd^2X}{\dd y^2}+\frac{\lambda}{\epsilon^2}X=0,\qquad X(1)=X(Y)=0 .
+\]
+Es una ecuación de Euler. Con $X=y^m$ se obtiene $m^2-m+\lambda/\epsilon^2=0$, es decir $m_\pm=\tfrac12\pm\sqrt{\tfrac14-\lambda/\epsilon^2}$.
+
+\begin{itemize}
+\item Si $\lambda/\epsilon^2<\tfrac14$: $X=C_1y^{m_+}+C_2y^{m_-}$. De $X(1)=0$ sale $C_2=-C_1$, y entonces $X(Y)=C_1(Y^{m_+}-Y^{m_-})=0$. Como $Y>1$ y $m_+\neq m_-$, debe ser $C_1=0$, y la solución es trivial.
+\item Si $\lambda/\epsilon^2=\tfrac14$: $X=\sqrt y\,(C_1+C_2\ln y)$. De $X(1)=0$ sale $C_1=0$, y de $X(Y)=0$ sale $C_2\ln Y=0$, o sea $C_2=0$. Solución trivial.
+\item Si $\lambda/\epsilon^2>\tfrac14$: escribimos $\mu:=\sqrt{\lambda/\epsilon^2-\tfrac14}>0$, de modo que $m_\pm=\tfrac12\pm i\mu$ y
+\[
+X=\sqrt y\,\big[C_1\cos(\mu\ln y)+C_2\sin(\mu\ln y)\big].
+\]
+$X(1)=0$ da $C_1=0$, y $X(Y)=0$ da $\sin(\mu\ln Y)=0$. Luego
+\[
+\mu_n=\frac{n\pi}{\ln(1+\epsilon L)},\qquad n=1,2,3,\dots
+\]
+\end{itemize}
+
+\emph{Modos.} Los autovalores son $\lambda_n=\epsilon^2\big(\mu_n^2+\tfrac14\big)$, y por lo tanto
+\[
+\boxed{\;
+X_n(x)=\sqrt{1+\epsilon x}\;\sin\!\left(n\pi\,\frac{\ln(1+\epsilon x)}{\ln(1+\epsilon L)}\right),\qquad
+\omega_n=c\,\epsilon\sqrt{\left(\frac{n\pi}{\ln(1+\epsilon L)}\right)^2+\frac14}\;}
+\]
+y los modos normales son
+\[
+u_n(x,t)=X_n(x)\,\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big],\qquad n\ge1 .
+\]
+
+\emph{Ortogonalidad y solución general.} Con $s=\ln y$ resulta $\dd x/(1+\epsilon x)=\dd s/\epsilon$, y entonces
+\[
+\int_0^L X_n(x)X_m(x)\,\frac{\dd x}{(1+\epsilon x)^2}
+=\frac1\epsilon\int_0^{\ln Y}\sin\!\Big(\frac{n\pi s}{\ln Y}\Big)\sin\!\Big(\frac{m\pi s}{\ln Y}\Big)\dd s
+=\frac{\ln(1+\epsilon L)}{2\epsilon}\,\delta_{nm}.
+\]
+Así, $u(x,t)=\sum_{n\ge1}u_n(x,t)$, con $A_n$ y $B_n$ dados por los datos iniciales $u(x,0)=\phi(x)$, $u_t(x,0)=\psi(x)$:
+\[
+A_n=\frac{2\epsilon}{\ln(1+\epsilon L)}\int_0^L\frac{\phi(x)X_n(x)}{(1+\epsilon x)^2}\,\dd x,\qquad
+B_n=\frac{2\epsilon}{\omega_n\ln(1+\epsilon L)}\int_0^L\frac{\psi(x)X_n(x)}{(1+\epsilon x)^2}\,\dd x .
+\]
+
+\emph{Control.} Para $\epsilon\to0$ se tiene $\ln(1+\epsilon L)\simeq\epsilon L$, así que $\omega_n\to n\pi c/L$ y $X_n\to\sin(n\pi x/L)$: se recupera la cuerda homogénea.
+
+\vspace{0.5cm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\textbf{Problema 3 (variante A):} Una cuerda de largo $L$, con sus extremos fijos, tiene tensión y densidad lineal que varían a lo largo de ella como $T(x)=T_0\,e^{2\gamma x}$ y $\rho(x)=\rho_0\,e^{2\gamma x}$, con $\gamma>0$. Sus desplazamientos transversales $u(x,t)$ satisfacen
+\[
+u_{tt}=c^2\big(u_{xx}+2\gamma\,u_x\big),\qquad 0<x<L,\qquad c^2=T_0/\rho_0 .
+\]
+\begin{enumerate}[label=\alph*)]
+    \item Muestre que esta ecuación es $\rho\,u_{tt}=(T\,u_x)_x$. Escriba el problema espacial que resulta de separar variables como un problema de Sturm--Liouville e identifique el peso.
+    \item Muestre que con $u(x,t)=e^{-\gamma x}\,w(x,t)$ la función $w$ satisface $w_{tt}=c^2\big(w_{xx}-\gamma^2w\big)$. Determine los modos normales y las frecuencias propias de la cuerda. ¿Cuál es la frecuencia más baja posible?
+    \item Halle $u(x,t)$ si la cuerda parte de la posición de equilibrio con velocidad uniforme: $u(x,0)=0$, $u_t(x,0)=V$.
+\end{enumerate}
+
+\sol
+\textbf{a)} Como $T(x)=T_0e^{2\gamma x}$, se tiene $(T\,u_x)_x=T_0e^{2\gamma x}\big(u_{xx}+2\gamma u_x\big)$. Dividiendo por $\rho=\rho_0e^{2\gamma x}$ se recupera la ecuación del enunciado. Separando variables con $u=X(x)\,T(t)$ obtenemos $T''+c^2\lambda\,T=0$ y
+\[
+X''+2\gamma X'+\lambda X=0
+\quad\Longleftrightarrow\quad
+\big(e^{2\gamma x}X'\big)'+\lambda\,e^{2\gamma x}X=0,\qquad X(0)=X(L)=0 .
+\]
+Es un problema de Sturm--Liouville regular con $p(x)=e^{2\gamma x}$, $q=0$ y peso $w(x)=e^{2\gamma x}$, proporcional a $\rho(x)$. Por lo tanto sus autovalores son reales y simples, y sus autofunciones son ortogonales respecto de ese peso.
+
+\textbf{b)} Con $u=e^{-\gamma x}w$:
+\[
+u_x=e^{-\gamma x}(w_x-\gamma w),\qquad u_{xx}=e^{-\gamma x}(w_{xx}-2\gamma w_x+\gamma^2w),
+\]
+\[
+u_{xx}+2\gamma u_x=e^{-\gamma x}\big(w_{xx}-\gamma^2w\big),
+\]
+de modo que $w_{tt}=c^2(w_{xx}-\gamma^2w)$ (ecuación de Klein--Gordon), con $w(0,t)=w(L,t)=0$, porque $e^{-\gamma x}\neq0$. Separando, $w=W(x)\,T(t)$ con
+\[
+W''+(\lambda-\gamma^2)\,W=0,\qquad W(0)=W(L)=0 .
+\]
+Si $\lambda-\gamma^2\le0$, la única solución es $W\equiv0$, igual que para la cuerda homogénea: las soluciones son exponenciales reales o lineales, y no pueden anularse en dos puntos sin ser idénticamente nulas. Si $\lambda-\gamma^2=k^2>0$, entonces $W=\sin(kx)$ con $k_n=n\pi/L$. Luego
+\[
+\boxed{\;X_n(x)=e^{-\gamma x}\sin\!\Big(\frac{n\pi x}{L}\Big),\qquad
+\omega_n=c\,\sqrt{\Big(\frac{n\pi}{L}\Big)^2+\gamma^2},\qquad n=1,2,\dots\;}
+\]
+y los modos normales son $u_n(x,t)=X_n(x)\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big]$.
+
+La frecuencia más baja es $\omega_1=c\sqrt{\pi^2/L^2+\gamma^2}$. Además, para todo $L$ vale $\omega_n>c\gamma$: el término en $u_x$ introduce una frecuencia de corte $c\gamma$, y el espectro deja de ser armónico, ya que $\omega_n/\omega_1\neq n$. Las amplitudes de los modos decaen como $e^{-\gamma x}$ hacia el extremo más pesado y tenso de la cuerda. Para $\gamma\to0$ se recupera la cuerda homogénea.
+
+\textbf{c)} Ortogonalidad con el peso:
+\[
+\int_0^L X_n X_m\,e^{2\gamma x}\,\dd x=\int_0^L\sin\!\Big(\frac{n\pi x}{L}\Big)\sin\!\Big(\frac{m\pi x}{L}\Big)\dd x=\frac L2\,\delta_{nm}.
+\]
+La condición $u(x,0)=0$ da $A_n=0$. De $u_t(x,0)=\sum_n\omega_nB_nX_n(x)=V$, y usando $\int_0^Le^{\gamma x}\sin(k_nx)\,\dd x=\dfrac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{k_n^2+\gamma^2}$, se obtiene
+\[
+\omega_nB_n\,\frac L2=V\int_0^L e^{2\gamma x}\,e^{-\gamma x}\sin(k_nx)\,\dd x
+\quad\Longrightarrow\quad
+B_n=\frac{2V}{cL}\,\frac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{\big(k_n^2+\gamma^2\big)^{3/2}},\qquad k_n=\frac{n\pi}{L}.
+\]
+Por lo tanto
+\[
+\boxed{\;u(x,t)=\frac{2V}{cL}\,e^{-\gamma x}\sum_{n=1}^\infty
+\frac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{\big(k_n^2+\gamma^2\big)^{3/2}}\,
+\sin(k_nx)\,\sin\!\Big(c\sqrt{k_n^2+\gamma^2}\;t\Big)\;}
+\]
+\emph{Control.} Para $\gamma\to0$, $B_n\to\dfrac{2V(1-(-1)^n)}{cLk_n^2}$, que es el resultado de la cuerda homogénea: sólo contribuyen los modos impares.
+
+\vspace{0.5cm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\textbf{Problema 3 (variante B):} Una cuerda de largo $L$ y densidad lineal uniforme $\rho_0$ tiene sus extremos fijos y está sometida a una tensión que varía a lo largo de ella como $T(x)=T_0\,(1+\epsilon x)^2$, con $\epsilon>0$.
+\begin{enumerate}[label=\alph*)]
+    \item Muestre que los desplazamientos transversales $u(x,t)$ satisfacen
+    \[
+    u_{tt}=c^2\Big[(1+\epsilon x)^2\,u_{xx}+2\epsilon\,(1+\epsilon x)\,u_x\Big],\qquad 0<x<L,\qquad c^2=T_0/\rho_0 .
+    \]
+    \item Determine los modos normales y las frecuencias propias de la cuerda. \emph{Sugerencia:} use la variable $y:=1+\epsilon x$.
+    \item Compare con la cuerda de tensión uniforme $T_0$ y densidad $\rho(x)=\rho_0/(1+\epsilon x)^2$, cuya ecuación es $u_{tt}=c^2(1+\epsilon x)^2u_{xx}$ y cuyos modos son $X_n(x)=\sqrt{1+\epsilon x}\,\sin\!\big(n\pi\ln(1+\epsilon x)/\ln(1+\epsilon L)\big)$. ¿Qué observa en las frecuencias? Explíquelo encontrando una relación sencilla entre las autofunciones de ambos problemas.
+\end{enumerate}
+
+\sol
+\textbf{a)} La ecuación de la cuerda con tensión y densidad variables es $\rho\,u_{tt}=(T\,u_x)_x$. Con $\rho=\rho_0$ y $T=T_0(1+\epsilon x)^2$:
+\[
+\rho_0\,u_{tt}=T_0\Big[(1+\epsilon x)^2u_{xx}+2\epsilon(1+\epsilon x)u_x\Big],
+\]
+que es la ecuación del enunciado con $c^2=T_0/\rho_0$.
+
+\textbf{b)} Separando variables con $u=Z(x)\,T(t)$ obtenemos $T''+\omega^2T=0$, con $\omega^2=c^2\lambda$, y
+\[
+\big((1+\epsilon x)^2Z'\big)'+\lambda Z=0,\qquad Z(0)=Z(L)=0 .
+\]
+Es un problema de Sturm--Liouville regular con $p=(1+\epsilon x)^2$ y peso $w=1$: la densidad es uniforme. En la variable $y=1+\epsilon x\in[1,Y]$, con $Y:=1+\epsilon L$ y $\Lambda:=\lambda/\epsilon^2$:
+\[
+y^2Z''+2y\,Z'+\Lambda Z=0,\qquad Z(1)=Z(Y)=0 .
+\]
+Es una ecuación de Euler. Con $Z=y^m$ se obtiene $m^2+m+\Lambda=0$, es decir $m_\pm=-\tfrac12\pm\sqrt{\tfrac14-\Lambda}$. Igual que en el Problema 3, si $\Lambda\le\tfrac14$ sólo existe la solución trivial: para $\Lambda<\tfrac14$ porque $Y^{m_+}\neq Y^{m_-}$, y para $\Lambda=\tfrac14$ porque $Z=y^{-1/2}(C_1+C_2\ln y)$. Si $\Lambda>\tfrac14$, escribimos $\mu=\sqrt{\Lambda-\tfrac14}$ y
+\[
+Z=y^{-1/2}\big[C_1\cos(\mu\ln y)+C_2\sin(\mu\ln y)\big].
+\]
+$Z(1)=0$ da $C_1=0$, y $Z(Y)=0$ da $\mu_n=n\pi/\ln(1+\epsilon L)$. Por lo tanto
+\[
+\boxed{\;Z_n(x)=\frac{1}{\sqrt{1+\epsilon x}}\,\sin\!\left(n\pi\,\frac{\ln(1+\epsilon x)}{\ln(1+\epsilon L)}\right),\qquad
+\omega_n=c\,\epsilon\sqrt{\left(\frac{n\pi}{\ln(1+\epsilon L)}\right)^2+\frac14},\qquad n\ge1\;}
+\]
+y los modos normales son $u_n=Z_n(x)\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big]$. Con $s=\ln(1+\epsilon x)$ resulta $\dd x=e^s\dd s/\epsilon$, y la ortogonalidad (peso $1$) es
+\[
+\int_0^LZ_nZ_m\,\dd x=\frac1\epsilon\int_0^{\ln Y}\sin\!\Big(\frac{n\pi s}{\ln Y}\Big)\sin\!\Big(\frac{m\pi s}{\ln Y}\Big)\dd s=\frac{\ln(1+\epsilon L)}{2\epsilon}\,\delta_{nm}.
+\]
+Para $\epsilon\to0$ se recuperan $\omega_n\to n\pi c/L$ y $Z_n\to\sin(n\pi x/L)$.
+
+\textbf{c)} Las frecuencias son \emph{idénticas} a las de la otra cuerda, y $Z_n=X_n/(1+\epsilon x)$. La razón es la siguiente. En la variable $y$, el otro problema es $y^2X''+\Lambda X=0$. Si definimos $Z:=X/y$, entonces $y^2Z'=yX'-X$, y por lo tanto
+\[
+(y^2Z')'+\Lambda Z=yX''+\frac{\Lambda X}{y}=\frac1y\big(y^2X''+\Lambda X\big).
+\]
+Así, $X$ es autofunción de un problema si y sólo si $Z=X/y$ lo es del otro, con el \emph{mismo} autovalor. Como $y\ge1$, ambas se anulan en los mismos puntos y las condiciones de contorno se conservan. Las dos cuerdas son físicamente distintas (en una varía la densidad y en la otra la tensión), pero tienen el mismo espectro.
+
+\emph{Comentario para los docentes.} Esta variante pertenece a la familia $u_{tt}=c^2\big[(1+\epsilon x)^2u_{xx}+\beta\epsilon(1+\epsilon x)u_x\big]$, que corresponde a $T\propto(1+\epsilon x)^\beta$ y $\rho\propto(1+\epsilon x)^{\beta-2}$. Para toda esa familia, $X_n=(1+\epsilon x)^{(1-\beta)/2}\sin(n\pi\ln y/\ln Y)$ y $\omega_n=c\epsilon\sqrt{\mu_n^2+(1-\beta)^2/4}$. El Problema 3 original es $\beta=0$; esta variante es $\beta=2$. En cambio, un término $u_x$ con coeficiente constante lleva a $y^2X''+bX'+\Lambda X=0$, que tiene un punto singular irregular en $y=0$. Sus soluciones son funciones hipergeométricas confluentes y la condición de autovalores sólo puede resolverse numéricamente, por lo que no es adecuado para el examen.
+
+\vspace{0.5cm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\textbf{Problema 4:} Considere un fluido que se encuentra entre dos cilindros infinitos, de radios $a$ y $2a$, cuya temperatura está dada por $u=\alpha r$ con $\alpha$ constante y $r$ es la coordenada radial cilíndrica. En $t=0$ se fija la temperatura de los cilindros de manera que $u(r=a)=T_o$ y $u(r=2a)=2T_o$.
+\begin{enumerate}[label=\alph*)]
+    \item Calcule la distribución estacionaria de temperatura.
+    \item Encuentre la distribución de temperatura para $t>0$.
+\end{enumerate}
+
+\sol
+Suponemos transporte de calor sólo por conducción, con difusividad térmica $\kappa$ (el enunciado no la da). Por la simetría del problema, $u=u(r,t)$ y
+\[
+u_t=\kappa\,\frac1r\,\partial_r\big(r\,u_r\big),\quad a<r<2a,\ t>0;\qquad
+u(a,t)=T_o,\quad u(2a,t)=2T_o,\qquad u(r,0)=\alpha r .
+\]
+
+\textbf{a)} En el estado estacionario, $(r\,u_r)_r=0$, de donde $u_s=C_1+C_2\ln r$. Las condiciones de contorno dan $C_2\ln2=T_o$, y entonces
+\[
+\boxed{\;u_s(r)=T_o\left[1+\frac{\ln(r/a)}{\ln2}\right]=T_o\big(1+\log_2(r/a)\big)\;}
+\]
+
+\textbf{b)} Escribimos $u=u_s+w$. Entonces $w$ satisface la ecuación del calor con condiciones de Dirichlet homogéneas, $w(a,t)=w(2a,t)=0$, y dato inicial
+\[
+w(r,0)=f(r):=\alpha r-T_o\left[1+\frac{\ln(r/a)}{\ln2}\right].
+\]
+Con $w=Z(r)\,e^{-\kappa k^2t}$ se obtiene la ecuación de Bessel de orden cero, $Z''+\frac1rZ'+k^2Z=0$, con $Z(a)=Z(2a)=0$. La combinación que se anula en $r=a$ es
+\[
+Z_0(kr):=J_0(kr)\,Y_0(ka)-J_0(ka)\,Y_0(kr).
+\]
+La condición $Z_0(2ka)=0$ da la ecuación de autovalores
+\[
+J_0(2k_na)\,Y_0(k_na)-J_0(k_na)\,Y_0(2k_na)=0,\qquad n=1,2,\dots
+\]
+Numéricamente, $k_na\simeq3.1230,\ 6.2734,\ 9.4182,\ 12.5614,\ 15.7040,\dots$. Asintóticamente $k_na\simeq n\pi$, porque la separación entre los cilindros es $a$. Este es un problema de Sturm--Liouville regular con peso $r$, así que las $Z_0(k_nr)$ son ortogonales y completas en $L^2([a,2a],r\,\dd r)$. La solución es
+\[
+\boxed{\;u(r,t)=T_o\left[1+\frac{\ln(r/a)}{\ln2}\right]+\sum_{n=1}^\infty c_n\,Z_0(k_nr)\,e^{-\kappa k_n^2t},\qquad
+c_n=\frac{\displaystyle\int_a^{2a}f(r)\,Z_0(k_nr)\,r\,\dd r}{\displaystyle\int_a^{2a}Z_0(k_nr)^2\,r\,\dd r}\;}
+\]
+
+\emph{Cálculo explícito de los coeficientes.} Definimos $Z_1(kr):=J_1(kr)Y_0(ka)-J_0(ka)Y_1(kr)$, de modo que $\frac{\dd}{\dd r}Z_0(kr)=-k\,Z_1(kr)$. También definimos $\rho_n:=J_0(k_na)/J_0(2k_na)$. Usando el wronskiano $J_1(x)Y_0(x)-J_0(x)Y_1(x)=\frac{2}{\pi x}$ y la condición de autovalores, se obtiene
+\[
+Z_1(k_na)=\frac{2}{\pi k_na},\qquad Z_1(2k_na)=\frac{\rho_n}{\pi k_na}.
+\]
+\begin{itemize}
+\item \emph{Norma.} Con $\int rZ_0^2\,\dd r=\frac{r^2}{2}\big(Z_0^2+Z_1^2\big)$ y $Z_0=0$ en los extremos:
+\[
+N_n=\int_a^{2a}Z_0(k_nr)^2\,r\,\dd r=\frac{(2a)^2Z_1(2k_na)^2-a^2Z_1(k_na)^2}{2}=\frac{2}{\pi^2k_n^2}\big(\rho_n^2-1\big).
+\]
+\item \emph{Proyección.} Si $g$ es $C^2$, como $(rZ_0')'=-k^2rZ_0$ y $Z_0$ se anula en los extremos, integrando por partes dos veces:
+\[
+\int_a^{2a}g\,Z_0\,r\,\dd r=-\frac1{k^2}\Big[g\,r\,Z_0'\Big]_a^{2a}-\frac1{k^2}\int_a^{2a}(r\,g')'\,Z_0\,\dd r,
+\qquad
+\Big[r\,Z_0'(k_nr)\Big]_{a}^{2a}=-\frac{2\rho_n}{\pi}\ \text{y}\ -\frac{2}{\pi}\ \text{en } 2a \text{ y } a .
+\]
+Para $g=u_s$ vale $(ru_s')'=0$, y resulta $\int u_sZ_0\,r\,\dd r=\frac{2T_o}{\pi k_n^2}(2\rho_n-1)$. Para $g=\alpha r$ vale $(r g')'=\alpha$, y resulta $\int\alpha r\,Z_0\,r\,\dd r=\frac{2\alpha a}{\pi k_n^2}(2\rho_n-1)-\frac{\alpha}{k_n^2}I_n$, donde
+\[
+I_n:=\int_a^{2a}Z_0(k_nr)\,\dd r .
+\]
+La primitiva de $J_0$ e $Y_0$ se expresa con funciones de Struve; para este examen basta dejar $I_n$ indicada.
+\end{itemize}
+Finalmente,
+\[
+\boxed{\;c_n=\frac{\pi\,(\alpha a-T_o)\,(2\rho_n-1)-\dfrac{\pi^2\alpha}{2}\,I_n}{\rho_n^2-1},\qquad \rho_n=\frac{J_0(k_na)}{J_0(2k_na)}\;}
+\]
+Las fórmulas para $k_n$, $N_n$ y $c_n$ se verificaron numéricamente.
+
+\emph{Comentarios.}
+\begin{itemize}
+\item Para $t\to\infty$, $u\to u_s$. El tiempo de relajación es $\tau\simeq1/(\kappa k_1^2)\approx a^2/(9.75\,\kappa)$.
+\item Si $\alpha a\neq T_o$, el dato inicial no coincide con las condiciones de contorno: $f(a)=\alpha a-T_o$ y $f(2a)=2(\alpha a-T_o)$. La serie converge en $L^2$ pero no uniformemente cerca de las paredes en $t=0$; para $t>0$ converge rápidamente. El caso compatible es $\alpha=T_o/a$, en el que el primer término de $c_n$ se anula.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sol}{\par\medskip\noindent\textbf{Solución.}\ }
+\newcommand{\obs}[1]{\par\medskip\noindent{\color{red!60!black}\textbf{Observación.} #1}\par}
+
+\begin{document}
+
+\begin{center}
+    \textbf{Examen Final -- Métodos Matemáticos de la Física II}\\[2pt]
+    \textbf{1 de diciembre de 2026 -- Soluciones}
+\end{center}
+
+\vspace{0.5cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent\textbf{Problema 3 (variante propuesta):} Una cuerda de largo $L$, con sus extremos fijos, tiene tensión y densidad lineal que varían a lo largo de ella como $T(x)=T_0\,e^{2\gamma x}$ y $\rho(x)=\rho_0\,e^{2\gamma x}$, con $\gamma>0$. Sus desplazamientos transversales $u(x,t)$ satisfacen
+\[
+u_{tt}=c^2\big(u_{xx}+2\gamma\,u_x\big),\qquad 0<x<L,\qquad c^2=T_0/\rho_0 .
+\]
+\begin{enumerate}[label=\alph*)]
+    \item Muestre que esta ecuación es $\rho\,u_{tt}=(T\,u_x)_x$. Escriba el problema espacial que resulta de separar variables como un problema de Sturm--Liouville e identifique el peso.
+    \item Muestre que con $u(x,t)=e^{-\gamma x}\,w(x,t)$ la función $w$ satisface $w_{tt}=c^2\big(w_{xx}-\gamma^2w\big)$. Determine los modos normales y las frecuencias propias de la cuerda. ¿Cuál es la frecuencia más baja posible?
+    \item Halle $u(x,t)$ si la cuerda parte de la posición de equilibrio con velocidad uniforme: $u(x,0)=0$, $u_t(x,0)=V$.
+\end{enumerate}
+
+\sol
+\textbf{a)} Como $T(x)=T_0e^{2\gamma x}$, se tiene $(T\,u_x)_x=T_0e^{2\gamma x}\big(u_{xx}+2\gamma u_x\big)$. Dividiendo por $\rho=\rho_0e^{2\gamma x}$ se recupera la ecuación del enunciado. Separando variables con $u=X(x)\,T(t)$ obtenemos $T''+c^2\lambda\,T=0$ y
+\[
+X''+2\gamma X'+\lambda X=0
+\quad\Longleftrightarrow\quad
+\big(e^{2\gamma x}X'\big)'+\lambda\,e^{2\gamma x}X=0,\qquad X(0)=X(L)=0 .
+\]
+Es un problema de Sturm--Liouville regular con $p(x)=e^{2\gamma x}$, $q=0$ y peso $w(x)=e^{2\gamma x}$, proporcional a $\rho(x)$. Por lo tanto sus autovalores son reales y simples, y sus autofunciones son ortogonales respecto de ese peso.
+
+\textbf{b)} Con $u=e^{-\gamma x}w$:
+\[
+u_x=e^{-\gamma x}(w_x-\gamma w),\qquad u_{xx}=e^{-\gamma x}(w_{xx}-2\gamma w_x+\gamma^2w),
+\]
+\[
+u_{xx}+2\gamma u_x=e^{-\gamma x}\big(w_{xx}-\gamma^2w\big),
+\]
+de modo que $w_{tt}=c^2(w_{xx}-\gamma^2w)$ (ecuación de Klein--Gordon), con $w(0,t)=w(L,t)=0$, porque $e^{-\gamma x}\neq0$. Separando, $w=W(x)\,T(t)$ con
+\[
+W''+(\lambda-\gamma^2)\,W=0,\qquad W(0)=W(L)=0 .
+\]
+Si $\lambda-\gamma^2\le0$, la única solución es $W\equiv0$, igual que para la cuerda homogénea: las soluciones son exponenciales reales o lineales, y no pueden anularse en dos puntos sin ser idénticamente nulas. Si $\lambda-\gamma^2=k^2>0$, entonces $W=\sin(kx)$ con $k_n=n\pi/L$. Luego
+\[
+\boxed{\;X_n(x)=e^{-\gamma x}\sin\!\Big(\frac{n\pi x}{L}\Big),\qquad
+\omega_n=c\,\sqrt{\Big(\frac{n\pi}{L}\Big)^2+\gamma^2},\qquad n=1,2,\dots\;}
+\]
+y los modos normales son $u_n(x,t)=X_n(x)\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big]$.
+
+La frecuencia más baja es $\omega_1=c\sqrt{\pi^2/L^2+\gamma^2}$. Además, para todo $L$ vale $\omega_n>c\gamma$: el término en $u_x$ introduce una frecuencia de corte $c\gamma$, y el espectro deja de ser armónico, ya que $\omega_n/\omega_1\neq n$. Las amplitudes de los modos decaen como $e^{-\gamma x}$ hacia el extremo más pesado y tenso de la cuerda. Para $\gamma\to0$ se recupera la cuerda homogénea.
+
+\textbf{c)} Ortogonalidad con el peso:
+\[
+\int_0^L X_n X_m\,e^{2\gamma x}\,\dd x=\int_0^L\sin\!\Big(\frac{n\pi x}{L}\Big)\sin\!\Big(\frac{m\pi x}{L}\Big)\dd x=\frac L2\,\delta_{nm}.
+\]
+La condición $u(x,0)=0$ da $A_n=0$. De $u_t(x,0)=\sum_n\omega_nB_nX_n(x)=V$, y usando $\int_0^Le^{\gamma x}\sin(k_nx)\,\dd x=\dfrac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{k_n^2+\gamma^2}$, se obtiene
+\[
+\omega_nB_n\,\frac L2=V\int_0^L e^{2\gamma x}\,e^{-\gamma x}\sin(k_nx)\,\dd x
+\quad\Longrightarrow\quad
+B_n=\frac{2V}{cL}\,\frac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{\big(k_n^2+\gamma^2\big)^{3/2}},\qquad k_n=\frac{n\pi}{L}.
+\]
+Por lo tanto
+\[
+\boxed{\;u(x,t)=\frac{2V}{cL}\,e^{-\gamma x}\sum_{n=1}^\infty
+\frac{k_n\big(1-(-1)^ne^{\gamma L}\big)}{\big(k_n^2+\gamma^2\big)^{3/2}}\,
+\sin(k_nx)\,\sin\!\Big(c\sqrt{k_n^2+\gamma^2}\;t\Big)\;}
+\]
+\emph{Control.} Para $\gamma\to0$, $B_n\to\dfrac{2V(1-(-1)^n)}{cLk_n^2}$, que es el resultado de la cuerda homogénea: sólo contribuyen los modos impares.
+
+\vspace{0.5cm}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
