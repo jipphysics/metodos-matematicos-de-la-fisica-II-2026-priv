@@ -53,8 +53,9 @@ escalares de primer orden y método de las características; (3) problemas de St
 separación de variables para la ecuación de ondas en un medio inhomogéneo; (4) ecuación del
 calor en coordenadas cilíndricas, solución estacionaria y funciones de Bessel. Incluye además
 una sección sobre teoría de distribuciones, que da sentido preciso a la delta de Dirac usada en
-las funciones de Green y en las relaciones de completitud, y otra sobre la forma canónica de
-Jordan y el cálculo de exponenciales de matrices.
+las funciones de Green y en las relaciones de completitud, otra sobre el lema de Jordan y el
+cálculo de integrales por residuos, y otra sobre la forma canónica de Jordan y el cálculo de
+exponenciales de matrices.
 No reemplaza a los apuntes de la cátedra, a los que se remite en cada sección.
 \end{abstract}
 
@@ -1594,12 +1595,206 @@ G(t)=\frac1{2\pi}\int_{-\infty}^\infty\frac{e^{i\Omega t}}{P(i\Omega)}\,d\Omega 
 $$
 Por ejemplo, para el calor, $P(i\Omega)=\lambda+i\Omega$ tiene un único polo en
 $\Omega=i\lambda$, en el semiplano superior. Por residuos (cerrando arriba para $t>0$ y abajo
-para $t<0$) se obtiene $G=e^{-\lambda t}$ para $t>0$ y $G=0$ para $t<0$: la causalidad sale sola,
+para $t<0$, lo que justifica el lema de Jordan de la Sección~\ref{sec:lema-jordan}) se obtiene $G=e^{-\lambda t}$ para $t>0$ y $G=0$ para $t<0$: la causalidad sale sola,
 porque las raíces de $P$ tienen parte real negativa. En ondas sin amortiguar los polos están
 sobre el eje real ($\Omega=\pm\omega$), y hay que elegir una prescripción. Agregando un
 amortiguamiento $\gamma\to0^+$, los polos pasan al semiplano superior y se recupera
 $G=\sin(\omega t)/\omega$ para $t>0$ (la Green {\em retardada}). Es la versión continua de
 $\hat G=1/P(s)$ con Laplace.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Lema de Jordan e integrales por residuos}
+\label{sec:lema-jordan}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+En la Sección~\ref{sec:edo} la función de Green causal se obtuvo como una integral de Fourier,
+$G(t)=\frac1{2\pi}\int_{-\infty}^\infty e^{i\Omega t}/P(i\Omega)\,d\Omega$, ``cerrando el
+contorno arriba o abajo''. Para que eso sea legítimo, la integral sobre el semicírculo grande
+debe tender a cero. Cuando el integrando decae como $1/|\Omega|$, como en el calor, la estimación
+elemental no alcanza, y lo que hace falta es el {\em lema de Jordan}. (Es del mismo C.\ Jordan
+de la forma canónica de la Sección~\ref{sec:jordan}.)
+
+\subsection{Repaso: teorema de los residuos}
+
+Si $f$ es analítica dentro y sobre una curva cerrada simple $\gamma$ orientada positivamente,
+salvo en singularidades aisladas $z_j$ interiores,
+$$
+\oint_\gamma f(z)\,dz=2\pi i\sum_j\operatorname{Res}_{z=z_j}f .
+$$
+Fórmulas útiles para el residuo:
+\begin{itemize}
+\item polo simple: $\operatorname{Res}_{z_0}f=\lim_{z\to z_0}(z-z_0)f(z)$. Si $f=g/h$ con
+$h(z_0)=0\neq h'(z_0)$ y $g$ analítica, $\operatorname{Res}_{z_0}f=g(z_0)/h'(z_0)$;
+\item polo de orden $m$:
+$$
+\operatorname{Res}_{z_0}f=\frac1{(m-1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}\big[(z-z_0)^mf(z)\big].
+$$
+Por ejemplo, $\operatorname{Res}_{z=r}\big[e^{zt}/(z-r)^2\big]=t\,e^{rt}$.
+\end{itemize}
+
+{\bf Estrategia.} Para calcular $\int_{-\infty}^\infty f(x)\,dx$, se cierra el segmento $[-R,R]$
+con el semicírculo $C_R=\{Re^{i\theta}:0\le\theta\le\pi\}$ (o el de abajo), se aplica el teorema
+de los residuos y se hace $R\to\infty$. Todo depende de que $\int_{C_R}f\,dz\to0$.
+
+{\bf Estimación elemental ($ML$).} $\big|\int_{C_R}f\,dz\big|\le\pi R\max_{C_R}|f|$. Esto tiende
+a cero si $|f|\le C/R^{1+\epsilon}$, por ejemplo para cocientes de polinomios en los que el grado
+del denominador supera al del numerador en al menos $2$. Si la diferencia de grados es $1$, la
+cota es $O(1)$ y no sirve. Ése es justamente el caso de $\frac{x}{x^2+b^2}e^{iax}$ o de
+$\frac{e^{i\Omega t}}{\lambda+i\Omega}$.
+
+\subsection{El lema de Jordan}
+
+\begin{proposicion}[Desigualdad de Jordan]
+$\sin\theta\ge\dfrac{2\theta}{\pi}$ para $0\le\theta\le\dfrac\pi2$.
+\end{proposicion}
+\begin{proof}
+$\sin$ es cóncava en $[0,\pi/2]$, así que queda por encima de la cuerda que une $(0,0)$ con
+$(\pi/2,1)$.
+\end{proof}
+
+\begin{teorema}[Lema de Jordan]
+Sea $f$ continua sobre los arcos $C_R=\{Re^{i\theta}:0\le\theta\le\pi\}$ para $R$ grande, con
+$M_R=\max_{C_R}|f|\to0$ cuando $R\to\infty$. Entonces, para todo $a>0$,
+$$
+\Big|\int_{C_R}f(z)\,e^{iaz}\,dz\Big|\le\frac{\pi}{a}\,M_R\ \xrightarrow[R\to\infty]{}\ 0 .
+$$
+\end{teorema}
+\begin{proof}
+Sobre $C_R$, $z=Re^{i\theta}$, $|e^{iaz}|=e^{-aR\sin\theta}$ y $|dz|=R\,d\theta$. Usando la
+simetría $\theta\to\pi-\theta$ y la desigualdad de Jordan,
+\begin{align*}
+\Big|\int_{C_R}f\,e^{iaz}\,dz\Big|&\le M_RR\int_0^\pi e^{-aR\sin\theta}d\theta
+=2M_RR\int_0^{\pi/2}e^{-aR\sin\theta}d\theta\\
+&\le2M_RR\int_0^{\pi/2}e^{-2aR\theta/\pi}d\theta=\frac{\pi M_R}{a}\big(1-e^{-aR}\big). \qedhere
+\end{align*}
+\end{proof}
+
+La clave es que $e^{iaz}$ decae exponencialmente en casi todo el arco. Sólo cerca de los
+extremos $\theta\approx0,\pi$ no decae, y esa región tiene longitud efectiva $\sim1/a$, no
+$\sim R$. Por eso basta $M_R\to0$, sin ninguna tasa.
+
+{\bf Variantes.} Se obtienen rotando el plano:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+factor oscilante & se cierra en & condición\\
+\midrule
+$e^{iaz}$, $a>0$ & semiplano superior & $M_R\to0$\\
+$e^{iaz}$, $a<0$ & semiplano inferior (horario) & $M_R\to0$\\
+$e^{zt}$, $t>0$ (Bromwich) & semiplano izquierdo & $M_R\to0$\\
+$e^{zt}$, $t<0$ & semiplano derecho & $M_R\to0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Al cerrar en sentido horario, el teorema de los residuos lleva un signo $-$.
+{\bf Regla práctica:} se cierra hacia donde la exponencial {\em decae}. Si se cierra hacia el otro
+lado, la exponencial crece y la integral sobre el arco diverge.
+
+\begin{observacion}
+Las funciones $\cos ax$ y $\sin ax$ no pueden usarse directamente, porque crecen en {\em ambos}
+semiplanos ($\cos(iy)=\cosh y$). Se escribe $\cos ax=\operatorname{Re}e^{iax}$ (para $f$ real), se
+calcula la integral con $e^{iaz}$ y al final se toma la parte real o imaginaria.
+\end{observacion}
+
+\subsection{Ejemplos}
+
+\begin{ejemplo}[Basta la estimación $ML$]
+Para $a,b>0$,
+$$
+\int_{-\infty}^\infty\frac{\cos ax}{x^2+b^2}\,dx
+=\operatorname{Re}\Big[2\pi i\operatorname{Res}_{z=ib}\frac{e^{iaz}}{z^2+b^2}\Big]
+=\operatorname{Re}\Big[2\pi i\,\frac{e^{-ab}}{2ib}\Big]=\frac{\pi}{b}\,e^{-ab}.
+$$
+Es la transformada de Fourier de una lorentziana. Leída al revés, dice que
+$\widehat{e^{-b|x|}}(k)=\frac{2b}{k^2+b^2}$.
+\end{ejemplo}
+
+\begin{ejemplo}[Hace falta Jordan]
+$$
+\int_{-\infty}^\infty\frac{x\sin ax}{x^2+b^2}\,dx
+=\operatorname{Im}\Big[2\pi i\operatorname{Res}_{z=ib}\frac{z\,e^{iaz}}{z^2+b^2}\Big]
+=\operatorname{Im}\Big[2\pi i\,\frac{ib\,e^{-ab}}{2ib}\Big]=\pi\,e^{-ab}.
+$$
+Aquí $M_R=\max_{C_R}\big|\frac{z}{z^2+b^2}\big|\sim1/R$: la cota $ML$ da $O(1)$, pero Jordan da
+$\le\pi M_R/a\to0$. Además, la integral es sólo condicionalmente convergente: hay que entenderla
+como $\lim_{R\to\infty}\int_{-R}^R$.
+\end{ejemplo}
+
+\begin{ejemplo}[Polo sobre el eje real: $\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2$]
+$e^{iz}/z$ tiene un polo simple en $z=0$, sobre el contorno. Se lo evita con un semicírculo
+pequeño $c_\epsilon$ por encima, recorrido en sentido horario. No hay polos dentro del contorno,
+así que
+$$
+0=\int_{\epsilon<|x|<R}\frac{e^{ix}}{x}\,dx+\int_{c_\epsilon}\frac{e^{iz}}{z}\,dz+\int_{C_R}\frac{e^{iz}}{z}\,dz .
+$$
+La última tiende a $0$ por Jordan. Sobre $c_\epsilon$, que recorre medio círculo en sentido
+horario, la integral tiende a $-i\pi\operatorname{Res}_0=-i\pi$. Por lo tanto
+$\operatorname{VP}\int\frac{e^{ix}}{x}dx=i\pi$, y tomando parte imaginaria,
+$\int_{-\infty}^\infty\frac{\sin x}{x}dx=\pi$. Es la normalización del núcleo de Dirichlet de la
+Sección~\ref{sec:distribuciones}. Un polo simple sobre el contorno contribuye con la mitad de su
+residuo: es la versión ``por residuos'' de la fórmula de Sokhotski--Plemelj.
+\end{ejemplo}
+
+\begin{ejemplo}[Green causal del calor]
+$G(t)=\frac1{2\pi}\int_{-\infty}^\infty\frac{e^{i\Omega t}}{\lambda+i\Omega}\,d\Omega$ con
+$\lambda>0$. El integrando es $\frac{e^{i\Omega t}}{i(\Omega-i\lambda)}$, con un único polo en
+$\Omega=i\lambda$, en el semiplano superior, y $M_R\sim1/R$: hace falta Jordan.
+\begin{itemize}
+\item $t>0$: se cierra arriba. $G=\frac{1}{2\pi}\,2\pi i\,\frac{e^{-\lambda t}}{i}=e^{-\lambda t}$.
+\item $t<0$: se cierra abajo, donde no hay polos, y $G=0$.
+\end{itemize}
+Así se obtiene $G(t)=H(t)\,e^{-\lambda t}$: la causalidad sale de la posición del polo. En $t=0$
+ningún cierre es válido. La integral simétrica $\lim\int_{-R}^R$ vale $\frac12$, el promedio del
+salto.
+\end{ejemplo}
+
+\begin{ejemplo}[Oscilador amortiguado: Green retardada]
+Para $c''+\gamma c'+\omega^2c$ se tiene $P(i\Omega)=\omega^2-\Omega^2+i\gamma\Omega$, con ceros en
+$\Omega_\pm=\frac{i\gamma}2\pm\omega_d$, $\omega_d=\sqrt{\omega^2-\gamma^2/4}$. Ambos están en el
+semiplano superior si $\gamma>0$. Para $t>0$ se cierra arriba (Jordan, ya que $M_R\sim1/R^2$, y
+alcanza incluso con $ML$):
+$$
+G(t)=i\sum_\pm\operatorname{Res}_{\Omega_\pm}\frac{e^{i\Omega t}}{-(\Omega-\Omega_+)(\Omega-\Omega_-)}
+=i\,\frac{e^{i\Omega_-t}-e^{i\Omega_+t}}{\Omega_+-\Omega_-}
+=e^{-\gamma t/2}\,\frac{\sin\omega_dt}{\omega_d},
+$$
+y $G=0$ para $t<0$. Coincide con la tabla de la Sección~\ref{sec:edo}. Para $\gamma\to0^+$ los
+polos bajan al eje real {\em desde arriba}: es la prescripción $\Omega\to\Omega-i0$ que define la
+Green retardada.
+\end{ejemplo}
+
+\begin{ejemplo}[Inversión de Laplace]
+Con la fórmula de Bromwich,
+$c(t)=\frac1{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}\hat c(s)\,e^{st}\,ds$, con $\sigma$ a
+la derecha de todos los polos. Para $t>0$ se cierra a la izquierda (Jordan rotado), y
+$c(t)=\sum\operatorname{Res}\big[\hat c(s)e^{st}\big]$. Para $\hat G=1/P(s)$ con una raíz doble
+$r$, el residuo $t\,e^{rt}$ reproduce el término resonante o crítico de la Sección~\ref{sec:edo}.
+\end{ejemplo}
+
+\begin{observacion}[Los dos Jordan]
+La misma idea calcula exponenciales de matrices: para un camino que encierra todo el espectro de
+$A$,
+$$
+e^{At}=\frac1{2\pi i}\oint e^{zt}\,(zI-A)^{-1}\,dz .
+$$
+Para un bloque, $(zI-J_m(\lambda))^{-1}=\sum_{j=0}^{m-1}\frac{N^j}{(z-\lambda)^{j+1}}$: la
+resolvente tiene un polo de orden igual al tamaño del bloque, y sus residuos
+$\frac{t^j}{j!}e^{\lambda t}N^j$ reconstruyen la fórmula de $e^{J_m(\lambda)t}$ de la
+Sección~\ref{sec:jordan}.
+\end{observacion}
+
+\subsection{Cuándo falla}
+\begin{itemize}
+\item Si $M_R\not\to0$, por ejemplo con $f$ acotada pero sin decaer, o con numerador de grado
+mayor o igual que el denominador, el lema no se aplica, y la integral sobre el eje en general ni
+siquiera converge (puede tener sentido como distribución; Sección~\ref{sec:distribuciones}).
+\item Si se cierra en el semiplano equivocado, la exponencial crece y el arco no se anula.
+\item Si hay polos sobre el eje real, la integral original no está definida sin una
+prescripción: valor principal (medio residuo) o $\pm i0$ (residuo entero o nada). La elección
+es física, como la causalidad en la Green retardada.
+\item Si $f$ tiene puntos de ramificación, como $\sqrt z$ o $\ln z$, hay que agregar cortes y
+rodearlos.
+\end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Forma de Jordan y exponencial de matrices}
