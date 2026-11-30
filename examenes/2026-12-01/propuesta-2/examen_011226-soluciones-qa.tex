@@ -1,0 +1,342 @@
+\documentclass[11pt,spanish]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.5\baselineskip}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\inpr}[2]{\left\langle{#1},{#2}\right\rangle}
+
+% Entorno de preguntas y respuestas (numeradas por sección)
+\newcounter{pregunta}[section]
+\renewcommand{\thepregunta}{\thesection.\arabic{pregunta}}
+\newenvironment{pregunta}{\refstepcounter{pregunta}\par\medskip\noindent
+  {\bfseries Pregunta \thepregunta.}\itshape\ }{\par}
+\newenvironment{respuesta}{\par\smallskip\noindent{\bfseries Respuesta.}\ }{\hfill$\square$\par\medskip}
+
+\title{Métodos Matemáticos de la Física II\\[2mm]
+\large Preguntas y respuestas sobre las soluciones del Examen Final del 1/12/2026}
+\author{FAMAF -- UNC}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+Este documento recoge preguntas surgidas al estudiar las soluciones del examen
+(\nolinkurl{examen_011226-soluciones.tex}) y sus respuestas, organizadas por problema. Para la
+teoría general se remite al resumen teórico (\nolinkurl{theory/teoria-examen-011226.tex}).
+% Para agregar una entrada:
+% \begin{pregunta} ... \end{pregunta}
+% \begin{respuesta} ... \end{respuesta}
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problema 1: métrica inducida sobre un hiperboloide}
+\label{sec:p1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\em (Sin preguntas por ahora.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problema 2: transporte con decaimiento}
+\label{sec:p2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\em (Sin preguntas por ahora.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problema 3: cuerda inhomogénea}
+\label{sec:p3}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{pregunta}
+¿Cuál es la relación entre $T$, $\rho$ y $u$?
+\end{pregunta}
+
+\begin{respuesta}
+Son objetos de naturaleza distinta. $u(x,t)$ es la {\em incógnita}: el desplazamiento transversal
+de la cuerda (unidades de longitud). $T(x)$ y $\rho(x)$ son {\em datos} del medio, que no dependen
+de $u$ ni de $t$: la tensión (una fuerza, en N) y la densidad lineal de masa (en kg/m). La relación
+entre los tres es la ecuación de movimiento
+$$
+\rho(x)\,u_{tt}=\big(T(x)\,u_x\big)_x ,
+$$
+que es la segunda ley de Newton para cada elemento de cuerda.
+
+{\bf Deducción.} Consideremos el elemento $[x,x+dx]$, de masa $\rho\,dx$. La tensión es tangente a
+la cuerda. Si $\theta$ es el ángulo con el eje $x$, su componente vertical es
+$T\sin\theta\approx T\tan\theta=T\,u_x$ para pendientes chicas ($|u_x|\ll1$). La fuerza vertical
+neta sobre el elemento es la diferencia entre los extremos:
+$$
+\big(T\,u_x\big)\big|_{x+dx}-\big(T\,u_x\big)\big|_x=\big(T\,u_x\big)_x\,dx .
+$$
+Igualando a masa por aceleración, $\rho\,dx\,u_{tt}$, se obtiene la ecuación. Si $T$ es constante
+queda la ecuación de ondas usual, $\rho u_{tt}=Tu_{xx}$. Con $T$ variable aparece el término
+$T'u_x$: por eso la ecuación del enunciado tiene el término $2\gamma u_x$, ya que $T'/T=2\gamma$.
+
+{\bf Qué papel juega cada uno.}
+\begin{itemize}
+\item $\rho$ multiplica a la aceleración: es la {\em inercia}. Por eso es el peso $w$ del problema
+de Sturm--Liouville y aparece en la energía cinética $\tfrac12\int\rho\,u_t^2\,dx$.
+\item $T$ multiplica a la pendiente: es la {\em rigidez}, la fuerza restauradora. Por eso es el
+coeficiente $p$ y aparece en la energía potencial $\tfrac12\int T\,u_x^2\,dx$.
+\item La energía total $E=\tfrac12\int_0^L(\rho u_t^2+Tu_x^2)\,dx$ se conserva con extremos fijos.
+\end{itemize}
+
+{\bf Lo particular de este problema.} $T$ y $\rho$ varían con el mismo factor $e^{2\gamma x}$, así
+que su cociente es constante:
+$$
+\frac{T(x)}{\rho(x)}=\frac{T_0}{\rho_0}=c^2 .
+$$
+La velocidad local de las ondas, $\sqrt{T/\rho}$, es la misma en toda la cuerda, aunque el medio sea
+inhomogéneo. Lo que sí varía es la {\em impedancia} $Z=\sqrt{T\rho}=\sqrt{T_0\rho_0}\,e^{2\gamma x}$.
+Eso explica el factor $e^{-\gamma x}$ de los modos: una onda que transporta un flujo de energía
+fijo, proporcional a $Z\,\omega^2A^2$, debe tener una amplitud $A\propto Z^{-1/2}\propto e^{-\gamma x}$.
+Las ondas son más pequeñas donde la cuerda es más pesada y tensa. La variación de $Z$ es también
+la responsable de la dispersión y de la frecuencia de corte $c\gamma$ (parte (b)).
+
+{\bf Una observación física.} En una cuerda sin fuerzas externas longitudinales, el equilibrio
+horizontal de cada elemento obliga a que $T$ sea constante: $(T\cos\theta)_x\approx T'=0$. Una
+tensión variable requiere una fuerza externa longitudinal por unidad de longitud, $f=-T'(x)$. Un
+ejemplo es la cadena colgante, en que el peso de la parte de abajo hace que $T$ crezca con la
+altura. En el problema, $T(x)=T_0e^{2\gamma x}$ se toma como dato del modelo, sin preguntar qué la
+produce.
+\end{respuesta}
+
+\begin{pregunta}
+¿Es válido decir que la separación de variables de la ecuación de movimiento define un problema
+de Sturm--Liouville con $p=T$, $q=0$ y $w=\rho$?
+\end{pregunta}
+
+\begin{respuesta}
+Sí. Con $u=X(x)\Theta(t)$ en $\rho u_{tt}=(Tu_x)_x$,
+$$
+\frac{\Theta''}{\Theta}=\frac{(TX')'}{\rho X}=-\lambda
+\quad\Longrightarrow\quad
+-\big(T\,X'\big)'=\lambda\,\rho\,X,\qquad X(0)=X(L)=0,
+$$
+que es la forma $-(pX')'+qX=\lambda wX$ con $p=T$, $q=0$, $w=\rho$ y autovalor $\lambda=\omega^2$.
+Es {\em regular}: $T\in C^1[0,L]$, $\rho\in C[0,L]$, ambos positivos, intervalo finito y
+condiciones de Dirichlet en los dos extremos. La solución escrita usa otra elección,
+$p=w=e^{2\gamma x}$ con autovalor $\mu=\lambda/c^2$. Las dos son correctas, y conviene entender por
+qué.
+
+{\bf La forma de Sturm--Liouville es única salvo constantes.} Si se multiplica la ecuación por
+constantes, $(p,q,w,\lambda)\mapsto(\alpha p,\alpha q,\beta w,\tfrac\alpha\beta\lambda)$ con
+$\alpha,\beta>0$, el problema sigue siendo el mismo. En cambio, no se puede multiplicar por una
+{\em función} arbitraria, porque se pierde la forma de divergencia. Para
+$Ay''+By'+\lambda Dy=0$, la condición $(py')'=p\,(y''+\tfrac BAy')$ fija $p'/p=B/A$, o sea, $p$ salvo
+una constante, y luego $w=pD/A$. En este problema $B/A=2\gamma$, así que
+$$
+p=\alpha\,e^{2\gamma x},\qquad w=\beta\,e^{2\gamma x}.
+$$
+$p=T$ ($\alpha=T_0$, $\beta=\rho_0$, autovalor $\lambda$) y $p=e^{2\gamma x}$ ($\alpha=\beta=1$, autovalor
+$\mu=\lambda/c^2$) son dos miembros de esta familia.
+
+{\bf Qué cambia y qué no.}
+\begin{itemize}
+\item {\em No cambian} las autofunciones $X_n=e^{-\gamma x}\sin(n\pi x/L)$, la ortogonalidad (los
+pesos $\rho$ y $e^{2\gamma x}$ son proporcionales) ni los coeficientes de los desarrollos, porque
+$c_n=\int fX_nw\,dx\big/\!\int X_n^2w\,dx$ es invariante si $w\mapsto\beta w$.
+\item {\em Cambian} la escala del autovalor y las normas $\int X_n^2w\,dx$, que se multiplican por
+$\beta$. En particular, cambian las {\em unidades} del autovalor. Con $p=T$, $w=\rho$, $\lambda$ tiene
+unidades de $[T]/([\rho]\,[L]^2)=\mathrm{s}^{-2}$: es directamente $\omega^2$. Con $p=w=e^{2\gamma x}$,
+$\mu=k_n^2+\gamma^2$ tiene unidades de $\mathrm m^{-2}$: es un número de onda al cuadrado.
+\end{itemize}
+La elección $p=T$, $w=\rho$ es la más física: el autovalor es la frecuencia al cuadrado, $w$ es la
+masa y la ecuación temporal queda $\Theta''+\lambda\Theta=0$ sin constantes extra.
+
+{\bf Por qué $q=0$.} $q$ representaría una fuerza restauradora proporcional al desplazamiento
+mismo, $-q\,u$ por unidad de longitud, además de la de la tensión. Un ejemplo es una cuerda
+apoyada sobre un lecho elástico de constante $\kappa$ por unidad de longitud, con $q=\kappa$. Aquí la
+única fuerza es la tensión, que depende de la pendiente, y por lo tanto $q=0$.
+
+Notar que $q=0$ vale en la ecuación {\em original} para $u$. Tras el cambio $u=e^{-\gamma x}w$ de la
+parte (b), la parte espacial $W$ de $w$ satisface $-W''+\gamma^2W=\mu\,W$: aparece un $q=\gamma^2$
+efectivo, con $p=1$ y peso $1$. Es otro problema de Sturm--Liouville equivalente, con los mismos
+autovalores $\mu$. El cambio de variable traslada la inhomogeneidad de los coeficientes $p,w$ a un
+potencial $q$. Éste es el origen del término $\gamma^2$ de Klein--Gordon y de la frecuencia de
+corte.
+\end{respuesta}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Problema 4: calor entre dos cilindros}
+\label{sec:p4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{pregunta}
+¿Por qué la solución estacionaria satisface
+$\dfrac1r\dfrac{d}{dr}\Big(r\,\dfrac{du_s}{dr}\Big)=0$?
+\end{pregunta}
+
+\begin{respuesta}
+Hay tres ingredientes: {\em estacionaria} significa $\partial_tu_s=0$, la {\em simetría} del
+problema hace que $u_s$ dependa sólo de $r$, y el {\em Laplaciano en cilíndricas}, para una
+función de $r$ sola, es $\frac1r(ru')'$.
+
+{\bf 1. Estacionaria $\Rightarrow$ Laplace.} La temperatura satisface $u_t=\kappa\,\nabla^2u$.
+Una solución estacionaria no depende de $t$, así que $u_t=0$ y, como $\kappa>0$,
+$$
+\nabla^2u_s=0\quad\text{en } a<r<2a,\qquad u_s=T_0\ \text{en } r=a,\qquad u_s=2T_0\ \text{en } r=2a .
+$$
+El dato inicial $u(r,0)=\alpha r$ no interviene: el estado estacionario depende sólo de la
+ecuación y de las condiciones de borde. Es el paso 1 del método de separación de variables del
+resumen teórico, $\mathcal Lu_s=f$ con $\mathcal Bu_s=g$, aquí con $f=0$.
+
+{\bf 2. Simetría $\Rightarrow$ $u_s=u_s(r)$.} Los datos de borde son constantes sobre cada
+cilindro, y los cilindros son infinitos. Si $u_s(r,\theta,z)$ es solución, también lo son
+$u_s(r,\theta+\theta_0,z)$ y $u_s(r,\theta,z+z_0)$: rotar o trasladar no cambia ni la ecuación
+(el Laplaciano es invariante por rotaciones y traslaciones) ni las condiciones de borde. Por
+unicidad del problema de Dirichlet (entre soluciones acotadas), todas coinciden, y por lo tanto
+$u_s$ no depende de $\theta$ ni de $z$.
+
+{\bf 3. El Laplaciano en cilíndricas.} Con la fórmula de Laplace--Beltrami
+$\Delta f=\frac1{\sqrt g}\partial_i\big(\sqrt g\,g^{ij}\partial_jf\big)$ y la métrica
+$ds^2=dr^2+r^2d\theta^2+dz^2$, se tiene $\sqrt g=r$ y $g^{rr}=1$, $g^{\theta\theta}=1/r^2$,
+$g^{zz}=1$:
+$$
+\nabla^2u=\frac1r\,\partial_r\big(r\,\partial_ru\big)+\frac1{r^2}\,\partial_\theta^2u+\partial_z^2u .
+$$
+Para $u=u_s(r)$ sobrevive sólo el primer término, y $\nabla^2u_s=0$ es exactamente
+$$
+\frac1r\frac{d}{dr}\Big(r\frac{du_s}{dr}\Big)=0
+\qquad\Big(\text{equivalentemente } u_s''+\tfrac1ru_s'=0\Big).
+$$
+El factor $r$ dentro de la derivada es el $\sqrt g$: mide cómo crece el ``área'' de un cilindro de
+radio $r$. El factor $1/r$ de afuera se puede quitar, porque $r\ge a>0$: la ecuación es
+$(ru_s')'=0$, que es la forma de Sturm--Liouville $-(pu_s')'=0$ con $p=r$, el mismo $p$ del
+problema de autovalores de la parte (b).
+
+{\bf Lectura física: conservación del flujo.} Por la ley de Fourier, el flujo de calor es
+$-k\nabla u$, y el calor que atraviesa por unidad de tiempo un cilindro de radio $r$ y largo
+$\ell$ es
+$$
+Q(r)=-k\,\frac{du_s}{dr}\cdot2\pi r\,\ell .
+$$
+En estado estacionario la energía en la cáscara $r<r'<r+dr$ no cambia, así que lo que entra por
+$r$ sale por $r+dr$: $Q(r)$ es independiente de $r$. Eso es $\frac{d}{dr}(ru_s')=0$. Como el área
+crece como $r$, el gradiente tiene que decrecer como $1/r$, y $u_s'=B/r$. Integrando,
+$$
+u_s=A+B\ln r ,
+$$
+y no una función lineal: en coordenadas cilíndricas el perfil lineal $\alpha r$ no es armónico
+($\nabla^2(\alpha r)=\alpha/r\neq0$), por eso el dato inicial no es estacionario aunque
+$\alpha a=T_0$.
+\end{respuesta}
+
+\begin{pregunta}
+En el punto (b), ¿por qué $v=u-u_s$ satisface condiciones de borde homogéneas?
+\end{pregunta}
+
+\begin{respuesta}
+Porque $u_s$ se eligió justamente para que cumpla las {\em mismas} condiciones de borde que $u$,
+que no dependen de $t$. Al restar, los valores de borde se cancelan.
+
+{\bf La cuenta.} Para todo $t>0$,
+$$
+v(a,t)=u(a,t)-u_s(a)=T_0-T_0=0,\qquad
+v(2a,t)=u(2a,t)-u_s(2a)=2T_0-2T_0=0 .
+$$
+La ecuación también se conserva, por linealidad y porque $u_s$ es estacionaria
+($\partial_tu_s=0$, $\nabla^2u_s=0$):
+$$
+v_t=u_t=\kappa\nabla^2u=\kappa\nabla^2(u_s+v)=\kappa\nabla^2v ,
+$$
+y el dato inicial es $v(r,0)=u(r,0)-u_s(r)=\alpha r-u_s(r)$. Toda la información
+``inhomogénea'' de los bordes quedó en $u_s$, y toda la del dato inicial, en $v$. Físicamente, $v$
+es la desviación respecto del equilibrio. En las paredes la temperatura ya vale lo mismo que en
+el equilibrio, así que la desviación es nula.
+
+{\bf Por qué hace falta.} La separación de variables construye $v$ como superposición
+$$
+v=\sum_nc_n\,Z_0(\lambda_nr)\,e^{-\kappa\lambda_n^2t},
+$$
+y cada término debe cumplir por separado las condiciones de borde, que definen el problema de Sturm--Liouville $R(a)=R(2a)=0$. Eso funciona
+sólo si las condiciones son homogéneas, porque las funciones con $R(a)=R(2a)=0$ forman un
+subespacio vectorial: sumas y múltiplos las siguen cumpliendo. Con condiciones inhomogéneas no:
+si cada término valiera $T_0$ en $r=a$, la suma de $N$ términos valdría $NT_0$. Intentar separar
+directamente $u=R(r)\Theta(t)$ tampoco funciona: $R(a)\Theta(t)=T_0$ para todo $t$ obliga a que
+$\Theta$ sea constante, y no queda evolución temporal.
+
+{\bf Una sutileza en $t=0$.} Las condiciones homogéneas valen para $t>0$, pero el dato inicial no
+las cumple en general: $v(a,0)=\alpha a-T_0$ y $v(2a,0)=2\alpha a-2T_0$, que son nulos sólo si
+$\alpha a=T_0$. Si $\alpha a\neq T_0$, hay una discontinuidad entre el dato inicial y el dato de
+borde en las ``esquinas'' $(r,t)=(a,0)$ y $(2a,0)$: en $t=0$ se cambia bruscamente la temperatura
+de las paredes. No es una contradicción. La serie de $f=\alpha r-u_s$ en las $Z_0(\lambda_nr)$
+converge en media cuadrática (no uniformemente cerca de las paredes, donde cada término se anula
+pero $f$ no), y para todo $t>0$ los factores $e^{-\kappa\lambda_n^2t}$ hacen que la serie converja
+rápidamente a una función suave que sí cumple $v(a,t)=v(2a,t)=0$.
+\end{respuesta}
+
+\begin{pregunta}
+Demostrar que la ecuación $R''+\frac1rR'+\lambda^2R=0$ es la ecuación de Bessel de orden $0$ en la
+variable $\lambda r$.
+\end{pregunta}
+
+\begin{respuesta}
+Recordemos que la ecuación de Bessel de orden $\nu$ es
+$$
+x^2y''(x)+x\,y'(x)+\big(x^2-\nu^2\big)\,y(x)=0 ,
+$$
+con solución general $y=c_1J_\nu(x)+c_2Y_\nu(x)$. Sea $\lambda>0$ (ver el final para $\lambda=0$).
+
+{\bf Cambio de variable.} Definimos $x=\lambda r$ e $y(x):=R(x/\lambda)$, es decir,
+$R(r)=y(\lambda r)$. Por la regla de la cadena,
+$$
+\frac{dR}{dr}=\lambda\,y'(x),\qquad \frac{d^2R}{dr^2}=\lambda^2\,y''(x),
+$$
+y además $\dfrac1r=\dfrac\lambda x$. Sustituyendo en la ecuación,
+$$
+\lambda^2y''+\frac\lambda x\,\lambda\,y'+\lambda^2y=0
+\quad\Longrightarrow\quad
+\lambda^2\Big(y''+\frac1xy'+y\Big)=0 .
+$$
+Dividiendo por $\lambda^2\neq0$ y multiplicando por $x^2$,
+$$
+x^2y''+x\,y'+x^2y=0 ,
+$$
+que es la ecuación de Bessel con $\nu=0$. Por lo tanto
+$$
+R(r)=c_1J_0(\lambda r)+c_2Y_0(\lambda r).
+$$
+
+{\bf Otra forma de verlo: invariancia de escala.} Multiplicando la ecuación original por $r^2$,
+$$
+r^2R''+rR'+\lambda^2r^2R=0 .
+$$
+Los operadores $r\,\frac{d}{dr}$ y $r^2\frac{d^2}{dr^2}$ no cambian bajo el reescaleo $x=\lambda r$:
+$r\frac{d}{dr}=x\frac{d}{dx}$ y $r^2\frac{d^2}{dr^2}=x^2\frac{d^2}{dx^2}$. Sólo el término $\lambda^2r^2$
+siente la escala, y se convierte en $x^2$. El parámetro $\lambda$ desaparece de la ecuación y
+queda sólo en el argumento de la solución. Por eso las autofunciones son siempre las mismas
+funciones $J_0$, $Y_0$ evaluadas en $\lambda r$: $\lambda$ fija la escala de longitud de la
+oscilación, $1/\lambda$.
+
+{\bf Observaciones.}
+\begin{itemize}
+\item {\em Por qué $Y_0$ no se descarta.} $Y_0(x)\sim\frac2\pi\ln x$ diverge en $x=0$, pero aquí
+$r\in[a,2a]$, o sea $x\in[\lambda a,2\lambda a]$, que no contiene al origen. Las dos soluciones son
+regulares en el dominio, y la combinación $Z_0$ de la solución se arma con ambas para anularse en
+$r=a$.
+\item {\em Orden distinto de cero.} Si $u$ dependiera también de $\theta$, como $e^{im\theta}$, el
+Laplaciano agregaría $-\frac{m^2}{r^2}R$, y se obtendría $x^2y''+xy'+(x^2-m^2)y=0$: Bessel de orden
+$m$. El orden $0$ refleja la simetría axial.
+\item {\em El caso $\lambda=0$.} La ecuación es $R''+\frac1rR'=0$, cuya solución es $A+B\ln r$
+(la misma forma que $u_s$). Con $R(a)=R(2a)=0$ resulta $B\ln2=0$ y $A=0$, o sea $R\equiv0$:
+$\lambda=0$ no es autovalor. Era de esperar, porque el problema de Sturm--Liouville con $q=0$ y
+Dirichlet tiene todos sus autovalores positivos.
+\end{itemize}
+\end{respuesta}
+
+\end{document}

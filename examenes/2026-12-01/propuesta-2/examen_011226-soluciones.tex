@@ -436,11 +436,59 @@ $$
 $$
 (ecuación de Klein--Gordon). Las condiciones de borde se conservan: $w(0,t)=w(L,t)=0$.
 
-Separando $w=W(x)\Theta(t)$: $W''+k^2W=0$, $W(0)=W(L)=0$, cuyas soluciones no triviales son
+{\em Separación de variables para $w$.} Buscamos soluciones de la forma $w(x,t)=W(x)\,\Theta(t)$,
+no idénticamente nulas. Sustituyendo en la ecuación de Klein--Gordon,
 $$
-W_n(x)=\sin(k_nx),\qquad k_n=\frac{n\pi}{L},\qquad n=1,2,\ldots
+W\,\Theta''=c^2\big(W''\,\Theta-\gamma^2\,W\,\Theta\big),
 $$
-y entonces $\Theta''+c^2\big(k_n^2+\gamma^2\big)\Theta=0$. Los modos normales de la cuerda son
+y dividiendo por $c^2W\Theta$ (donde no se anula):
+$$
+\frac{\Theta''(t)}{c^2\,\Theta(t)}+\gamma^2=\frac{W''(x)}{W(x)} .
+$$
+El lado izquierdo depende sólo de $t$ y el derecho sólo de $x$, así que ambos son iguales a una
+constante, que llamamos $-k^2$ (por ahora $k^2\in\mathbb{R}$ es arbitrario; el signo se justifica abajo).
+Se obtienen dos EDOs:
+$$
+W''+k^2\,W=0,\qquad\qquad \Theta''+c^2\big(k^2+\gamma^2\big)\,\Theta=0 .
+$$
+Las condiciones de borde $w(0,t)=W(0)\Theta(t)=0$ y $w(L,t)=W(L)\Theta(t)=0$ para todo $t$, con
+$\Theta\not\equiv0$, implican $W(0)=W(L)=0$. El problema espacial es entonces el problema de
+Sturm--Liouville
+$$
+-W''=k^2\,W,\qquad W(0)=W(L)=0 .
+$$
+Analizamos los posibles valores de $k^2$:
+\begin{itemize}
+\item $k^2=-\kappa^2<0$: $W=A\cosh\kappa x+B\sinh\kappa x$. $W(0)=0$ da $A=0$, y $W(L)=B\sinh\kappa L=0$
+da $B=0$, porque $\sinh\kappa L\neq0$. Sólo la solución trivial.
+\item $k^2=0$: $W=A+Bx$, y $W(0)=W(L)=0$ da $A=B=0$. Sólo la solución trivial.
+\item $k^2>0$: $W=A\cos kx+B\sin kx$. $W(0)=0$ da $A=0$, y $W(L)=B\sin kL=0$ tiene solución no
+trivial ($B\neq0$) si y sólo si $\sin kL=0$, es decir, $kL=n\pi$.
+\end{itemize}
+Equivalentemente, multiplicando $-W''=k^2W$ por $W$ e integrando por partes,
+$$
+k^2=\frac{\int_0^LW'^2\,dx}{\int_0^LW^2\,dx}>0 .
+$$
+Los autovalores y autofunciones son
+$$
+k_n=\frac{n\pi}{L},\qquad W_n(x)=\sin(k_nx),\qquad n=1,2,\ldots
+$$
+($n\le0$ no da funciones nuevas: $n=0$ da $W\equiv0$ y $-n$ da $-W_n$). Las $W_n$ son ortogonales
+con peso $1$, $\int_0^LW_nW_m\,dx=\frac L2\delta_{nm}$.
+
+Para cada $n$, la ecuación temporal es
+$$
+\Theta_n''+\omega_n^2\,\Theta_n=0,\qquad \omega_n^2:=c^2\big(k_n^2+\gamma^2\big)>0,
+$$
+cuya solución general es $\Theta_n(t)=A_n\cos(\omega_nt)+B_n\sin(\omega_nt)$. Notar que el término
+$-\gamma^2w$ de Klein--Gordon no modifica las autofunciones espaciales, que son las de la cuerda
+homogénea, sino que desplaza las frecuencias: $\omega_n^2=c^2k_n^2+c^2\gamma^2$. En términos del
+problema de Sturm--Liouville de (a), $\lambda_n=\omega_n^2$, $\mu_n=k_n^2+\gamma^2$ y
+$X_n=e^{-\gamma x}W_n$. Por superposición,
+$$
+w(x,t)=\sum_{n=1}^\infty\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big]\sin(k_nx),
+$$
+con $A_n$ y $B_n$ fijados por los datos iniciales. Los modos normales de la cuerda son
 $$
 \boxed{
 u_n(x,t)=e^{-\gamma x}\sin\!\left(\frac{n\pi x}{L}\right)\big[A_n\cos(\omega_nt)+B_n\sin(\omega_nt)\big],
