@@ -775,7 +775,8 @@ $$
 c_n(t)=c_n^{\rm hom}(t)+\int_0^tG_n(t-s)\,F_n(s)\,ds ,
 $$
 donde $G_n$ es la respuesta al impulso (función de Green causal) del modo $n$, es decir, la
-solución homogénea con $G_n(0)=\dots=G_n^{(k-2)}(0)=0$, $G_n^{(k-1)}(0)=1$:
+solución de la ecuación {\em homogénea} para $t>0$ con los datos iniciales {\em no homogéneos}
+$G_n(0)=\dots=G_n^{(k-2)}(0)=0$, $G_n^{(k-1)}(0)=1$ (Sección~\ref{sec:edo}):
 $$
 \text{calor: } c_n(t)=c_n(0)\,e^{-\lambda_nt}+\int_0^te^{-\lambda_n(t-s)}F_n(s)\,ds ,
 $$
@@ -900,12 +901,31 @@ $$
 P\Big(\frac d{dt}\Big)G(t,s)=\delta(t-s),\qquad G(t,s)=0\ \ \text{para }t<s .
 $$
 
-{\bf Cómo calcularla.} Integrando la ecuación en un entorno de $t=s$: la derivada de orden
-$k-1$ salta en $1$ y las de orden menor son continuas. Para $t>s$, $G$ es entonces la solución
-{\em homogénea} con
+{\bf Cómo calcularla.} Integrando la ecuación en $(s-\epsilon,s+\epsilon)$, el término
+$\partial_t^kG$ da el salto $\big[\partial_t^{k-1}G\big]_{s^-}^{s^+}$, los demás términos (derivadas
+de orden menor, acotadas) dan una integral que tiende a $0$, y el lado derecho da $1$. Como
+$G\equiv0$ para $t<s$, la derivada de orden $k-1$ salta de $0$ a $1$ y las de orden menor son
+continuas y nulas. Para $t>s$, $G$ es entonces la solución de la ecuación {\em homogénea}
+$P(d/dt)G=0$ con los datos iniciales {\em no homogéneos}
 $$
-G(s,s)=\dots=\partial_t^{k-2}G(s,s)=0,\qquad \partial_t^{k-1}G(s,s)=1 .
+G(s^+,s)=\dots=\partial_t^{k-2}G(s^+,s)=0,\qquad \partial_t^{k-1}G(s^+,s)=1 .
 $$
+{\em Dónde quedó la inhomogeneidad.} No hay contradicción: ``homogénea'' se refiere a la
+ecuación, no a los datos. La misma función admite dos descripciones equivalentes:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+ & ecuación & condiciones\\\hline
+$G$ en todo $t$ & inhomogénea: $P(d/dt)G=\delta(t-s)$ & homogéneas: $G=0$ para $t<s$\\
+$G$ para $t>s$ & homogénea: $P(d/dt)G=0$ & inhomogéneas: $\partial_t^{k-1}G(s^+,s)=1$
+\end{tabular}
+\end{center}
+La delta se traslada de la ecuación al dato inicial, y queda entera en ese ``$1$''. Ese $1$ es
+imprescindible: con datos todos nulos, por unicidad sería $G\equiv0$. Físicamente, un martillazo
+$m\ddot x=\delta(t)$ sobre una masa en reposo no la desplaza instantáneamente, pero le da una
+velocidad $\dot x(0^+)=1/m$. Después del golpe la masa se mueve libremente (ecuación homogénea)
+a partir de ese dato. Ésta es la formulación original del principio de Duhamel: la respuesta a $F$
+es la superposición de soluciones de la ecuación homogénea que arrancan en cada instante $s$ con
+datos $(0,\dots,0,F(s))$.
 Con coeficientes constantes la ecuación es invariante por traslaciones temporales, así que
 $G(t,s)=G(t-s)$. Basta calcular $G(t)$ con datos en $t=0$:
 \begin{center}
@@ -925,8 +945,8 @@ $\Theta_n^{(1)},\dots,\Theta_n^{(k)}$: $e^{-\lambda_nt}$ (calor), $\cos\omega_nt
 (ondas), $e^{r_1t},e^{r_2t}$ (raíces distintas). Son autofunciones de $\mathcal T$ con autovalor
 $-\lambda_n$, y forman una base de ese autoespacio, no de las funciones de $t$ en general (paso 6
 de la Sección~\ref{sec:separacion}). $G_n$ es un elemento de ese espacio,
-$G_n=\sum_ja_j\Theta_n^{(j)}$, con los $a_j$ fijados por $G(0)=\dots=G^{(k-2)}(0)=0$,
-$G^{(k-1)}(0)=1$. Es un sistema lineal cuya matriz es la wronskiana en $t=0$, siempre invertible.
+$G_n=\sum_ja_j\Theta_n^{(j)}$, con los $a_j$ fijados por los datos iniciales (no homogéneos)
+$G(0)=\dots=G^{(k-2)}(0)=0$, $G^{(k-1)}(0)=1$. Es un sistema lineal cuya matriz es la wronskiana en $t=0$, siempre invertible.
 El resultado no depende de la base elegida. En general (incluso con coeficientes variables), con
 una base $y_1,\dots,y_k$ y coeficiente principal $1$,
 $$
@@ -1013,7 +1033,9 @@ donde $G_s$ es la función de Green del problema estacionario: $\mathcal LG_s=\d
 con $\mathcal BG_s=0$. Es la solución $u_s$ del paso 1, obtenida ahora como límite $t\to\infty$.
 
 {\bf Contraste: la función de Green espacial con soluciones homogéneas.} En 1D, $G_s$ también se
-construye con dos soluciones de la homogénea $\mathcal Ly=0$, pero elegidas de otra manera: $y_a$
+construye con dos soluciones de la ecuación homogénea $\mathcal Ly=0$ (válida a cada lado de
+$x'$), pero elegidas de otra manera. Como en el caso temporal, la inhomogeneidad $\delta$ no
+desaparece: queda en la condición de salto en $x=x'$. La solución $y_a$
 cumple la condición en $a$ ($\mathcal B_ay_a=0$) e $y_b$ la condición en $b$
 ($\mathcal B_by_b=0$). Pidiendo continuidad en $x=x'$ y el salto $-p\,[\partial_xG_s]_{x'}=1$
 (que sale de integrar $-(pG_s')'+qG_s=\delta(x-x')$),
