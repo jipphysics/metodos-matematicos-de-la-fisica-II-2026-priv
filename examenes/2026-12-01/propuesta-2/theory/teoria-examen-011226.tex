@@ -51,7 +51,10 @@ $ds^2=g_{ij}\,dx^i\,dx^j$; (1) métricas, cambios de coordenadas,
 métrica inducida, símbolos de Christoffel y operador de Laplace--Beltrami; (2) ecuaciones
 escalares de primer orden y método de las características; (3) problemas de Sturm--Liouville y
 separación de variables para la ecuación de ondas en un medio inhomogéneo; (4) ecuación del
-calor en coordenadas cilíndricas, solución estacionaria y funciones de Bessel.
+calor en coordenadas cilíndricas, solución estacionaria y funciones de Bessel. Incluye además
+una sección sobre teoría de distribuciones, que da sentido preciso a la delta de Dirac usada en
+las funciones de Green y en las relaciones de completitud, y otra sobre la forma canónica de
+Jordan y el cálculo de exponenciales de matrices.
 No reemplaza a los apuntes de la cátedra, a los que se remite en cada sección.
 \end{abstract}
 
@@ -74,6 +77,9 @@ Métrica, cambios de coordenadas, Christoffel & \texttt{Campos\_tensoriales-Camb
 Clasificación, características & \texttt{edp\_segundo\_orden\_y\_elípticas.pdf}, \texttt{edp\_hiperbólicas.pdf}\\
  & \texttt{my-notes/partial-differential-equations.tex}\\
 Sturm--Liouville & \texttt{Sturm-Liouville.pdf} (O.\ Ortiz)\\
+Distribuciones & \texttt{Distribuciones.pdf} (O.\ Ortiz)\\
+Forma de Jordan, $e^{At}$ & \texttt{guias/guia-01-2026.tex}, \texttt{guias/guia-02-2026.tex}\\
+ & \texttt{my-notes/distribuciones-y-funciones-de-prueba.tex}\\
 Calor y ondas, separación de variables & \texttt{edp\_parabólicas.pdf}, \texttt{edp\_hiperbólicas.pdf}\\
  & \texttt{my-notes/pde-cheat-sheet.tex}\\
 \bottomrule
@@ -807,6 +813,477 @@ $1$ en lugar de $w$ da coeficientes incorrectos.
 \end{observacion}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Teoría de distribuciones}
+\label{sec:distribuciones}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+En las secciones siguientes la delta de Dirac se usa libremente: como fuente impulsiva en las
+funciones de Green (Sección~\ref{sec:edo}), para deducir condiciones de salto y en la relación de
+completitud $\sum_nX_n(x)X_n(x')/N_n=\delta(x-x')/w$. Sin embargo, ninguna función
+$\delta:\RR\to\RR$ cumple $\int\delta(x)\varphi(x)\,dx=\varphi(0)$ para toda $\varphi$ continua.
+La teoría de distribuciones de L.\ Schwartz da sentido preciso a $\delta$ y justifica todas esas
+manipulaciones. La idea es no definir una ``función generalizada'' por sus valores, sino por
+cómo actúa sobre funciones de prueba, es decir, como un elemento de un espacio dual. Seguimos la
+notación del apunte \texttt{Distribuciones.pdf} de O.\ Ortiz.
+
+\subsection{Funciones de prueba}
+
+\begin{definicion}
+El {\em soporte} de $\varphi:\Omega\to\mathbb C$, con $\Omega\subseteq\RR^n$ abierto, es la
+clausura del conjunto $\{x:\varphi(x)\neq0\}$, y se denota $\operatorname{supp}\varphi$. El
+espacio de {\em funciones de prueba} es
+$$
+\mathcal D(\Omega)=C^\infty_c(\Omega)=\{\varphi\in C^\infty(\Omega):\ \operatorname{supp}\varphi
+\text{ es compacto y está contenido en }\Omega\}.
+$$
+\end{definicion}
+
+\begin{ejemplo}
+Las funciones analíticas no nulas no tienen soporte compacto, pero
+$$
+\psi(x)=\begin{cases}e^{-1/(1-x^2)},&|x|<1,\\0,&|x|\ge1,\end{cases}
+$$
+es $C^\infty$ (todas sus derivadas tienden a $0$ en $x=\pm1$) y tiene soporte $[-1,1]$.
+Trasladando, reescalando y multiplicando por cualquier función $C^\infty$ se obtienen funciones de
+prueba con soporte en cualquier intervalo. En $\RR^n$ se usa $\psi(|x|)$.
+\end{ejemplo}
+
+\begin{definicion}
+Una sucesión $\varphi_k\in\mathcal D(\Omega)$ {\em converge a $\varphi$ en $\mathcal D(\Omega)$} si
+(i) existe un compacto $K\subset\Omega$ que contiene los soportes de todas las $\varphi_k$, y
+(ii) para todo multiíndice $p$, $\partial^p\varphi_k\to\partial^p\varphi$ uniformemente en $K$.
+\end{definicion}
+
+La condición (i) impide que el soporte ``escape al infinito'' o al borde de $\Omega$. Es una
+noción de convergencia muy exigente: por eso el dual es grande.
+
+\subsection{Distribuciones}
+
+\begin{definicion}
+Una {\em distribución} en $\Omega$ es una funcional lineal $T:\mathcal D(\Omega)\to\mathbb C$
+{\em continua}: si $\varphi_k\to\varphi$ en $\mathcal D(\Omega)$, entonces
+$T[\varphi_k]\to T[\varphi]$. El espacio de distribuciones es el dual $\mathcal D'(\Omega)$. Por
+linealidad, basta verificar la continuidad en $\varphi=0$. También se escribe
+$\langle T,\varphi\rangle$ en lugar de $T[\varphi]$.
+\end{definicion}
+
+{\bf Criterio práctico.} $T$ lineal es continua si y sólo si para cada compacto $K\subset\Omega$
+existen $C$ y $N$ tales que
+$$
+|T[\varphi]|\le C\sum_{|p|\le N}\sup_K|\partial^p\varphi|
+\qquad\text{para toda }\varphi\text{ con soporte en }K .
+$$
+El menor $N$ que sirve para todos los $K$ es el {\em orden} de $T$.
+
+\begin{ejemplo}[Distribuciones regulares]
+Si $f\in L^1_{\rm loc}(\Omega)$, es decir si $f$ es integrable sobre cada compacto,
+$$
+T_f[\varphi]=\int_\Omega f(x)\,\varphi(x)\,d^nx
+$$
+es una distribución de orden $0$, porque
+$|T_f[\varphi]|\le\big(\int_K|f|\big)\sup_K|\varphi|$. Además, si $T_f=T_g$ entonces $f=g$ en
+casi todo punto (lema de du Bois-Reymond). Así, $f\mapsto T_f$ identifica $L^1_{\rm loc}$ con un
+subespacio de $\mathcal D'$: toda función localmente integrable {\em es} una distribución, y se
+escribe simplemente $f$ en lugar de $T_f$. Por ejemplo, la función de Heaviside $H(x)$ ($=1$ si
+$x>0$, $=0$ si $x<0$) y $\ln|x|$ son distribuciones; $1/x$ no lo es, porque no es integrable cerca
+de $0$.
+\end{ejemplo}
+
+\begin{ejemplo}[Delta de Dirac]
+$\delta_a[\varphi]=\varphi(a)$ es una distribución de orden $0$, pues
+$|\delta_a[\varphi]|\le\sup|\varphi|$. Se escribe $\delta_a=\delta(x-a)$ y
+$\int\delta(x-a)\varphi(x)\,dx=\varphi(a)$, pero esa integral es sólo una {\em notación}.
+\end{ejemplo}
+
+\begin{proposicion}
+$\delta$ no es una distribución regular.
+\end{proposicion}
+\begin{proof}
+Supongamos $\delta=T_f$ con $f\in L^1_{\rm loc}(\RR)$. Sea $\psi$ la función del ejemplo anterior,
+normalizada para que $\psi(0)=1$, y sea $\psi_\epsilon(x)=\psi(x/\epsilon)$. Entonces
+$1=\psi_\epsilon(0)=\int f\psi_\epsilon\,dx\le\int_{-\epsilon}^{\epsilon}|f|\,dx\to0$
+cuando $\epsilon\to0$, lo cual es absurdo.
+\end{proof}
+
+\begin{ejemplo}[Valor principal]
+Aunque $1/x\notin L^1_{\rm loc}$, la funcional
+$$
+\operatorname{VP}\frac1x\,[\varphi]=\lim_{\epsilon\to0^+}\int_{|x|>\epsilon}\frac{\varphi(x)}{x}\,dx
+=\int_0^\infty\frac{\varphi(x)-\varphi(-x)}{x}\,dx
+$$
+es una distribución de orden $1$. El último integrando es acotado por $2\sup|\varphi'|$ (teorema
+del valor medio), y así $|\operatorname{VP}\frac1x[\varphi]|\le 2R\sup|\varphi'|$ si
+$\operatorname{supp}\varphi\subset[-R,R]$.
+\end{ejemplo}
+
+\subsection{Convergencia y sucesiones delta}
+
+\begin{definicion}
+$T_k\to T$ en $\mathcal D'(\Omega)$ si $T_k[\varphi]\to T[\varphi]$ para toda
+$\varphi\in\mathcal D(\Omega)$ (convergencia débil).
+\end{definicion}
+
+\begin{teorema}[Sucesiones delta]
+Sea $f\in L^1(\RR^n)$ con $\int f=1$, y sea $f_\epsilon(x)=\epsilon^{-n}f(x/\epsilon)$. Entonces
+$f_\epsilon\to\delta$ en $\mathcal D'(\RR^n)$ cuando $\epsilon\to0^+$.
+\end{teorema}
+\begin{proof}
+Con $x=\epsilon y$, $\int f_\epsilon(x)\varphi(x)\,dx=\int f(y)\,\varphi(\epsilon y)\,dy$. El
+integrando tiende a $f(y)\varphi(0)$ y está acotado por $|f(y)|\sup|\varphi|$, que es integrable.
+Por convergencia dominada, el límite es $\varphi(0)\int f=\varphi(0)$.
+\end{proof}
+
+Ejemplos importantes en $\RR$:
+\begin{itemize}
+\item núcleo del calor: $\dfrac{1}{\sqrt{4\pi\kappa t}}\,e^{-x^2/4\kappa t}\to\delta$ para
+$t\to0^+$ (con $\epsilon=\sqrt{\kappa t}$). Es la solución de $u_t=\kappa u_{xx}$ con dato
+$u(x,0)=\delta(x)$;
+\item lorentziana: $\dfrac1\pi\,\dfrac{\epsilon}{x^2+\epsilon^2}\to\delta$;
+\item núcleo de Dirichlet: $\dfrac{\sin Nx}{\pi x}=\dfrac1{2\pi}\displaystyle\int_{-N}^Ne^{ikx}\,dk
+\to\delta$ para $N\to\infty$. Aquí $f=\sin x/(\pi x)\notin L^1$ y el teorema no se aplica
+directamente, pero el resultado vale usando $\int_{-\infty}^\infty\frac{\sin x}{\pi x}dx=1$ y el
+lema de Riemann--Lebesgue.
+\end{itemize}
+
+\begin{observacion}
+La convergencia en $\mathcal D'$ no implica convergencia puntual. Por ejemplo, $\sin Nx\to0$ en
+$\mathcal D'$ (Riemann--Lebesgue), aunque no converge en ningún punto salvo $x=k\pi$. A la
+inversa, $f_\epsilon(x)\to0$ para todo $x\neq0$, y sin embargo $f_\epsilon\to\delta\neq0$.
+Físicamente, $\delta$ idealiza una fuente concentrada. Lo que se mide son promedios contra
+funciones suaves, y esos promedios no dependen del perfil $f$ elegido.
+\end{observacion}
+
+\subsection{Operaciones con distribuciones}
+
+{\bf Principio de transposición.} Si una operación $A$ sobre funciones cumple
+$\int(Af)\varphi=\int f\,(A^t\varphi)$ para $f$ suave, se define $(AT)[\varphi]=T[A^t\varphi]$.
+Así la operación coincide con la usual sobre distribuciones regulares suaves.
+
+{\bf Derivada.} Integrando por partes, el término de borde se anula porque $\varphi$ tiene soporte
+compacto, y entonces $\int f'\varphi=-\int f\varphi'$. Se define
+$$
+\boxed{(\partial_iT)[\varphi]=-T[\partial_i\varphi],\qquad
+(\partial^pT)[\varphi]=(-1)^{|p|}\,T[\partial^p\varphi].}
+$$
+Consecuencias:
+\begin{itemize}
+\item toda distribución es infinitamente derivable, y las derivadas cruzadas conmutan;
+\item la derivada es continua en $\mathcal D'$: si $T_k\to T$, entonces
+$T_k'[\varphi]=-T_k[\varphi']\to-T[\varphi']=T'[\varphi]$. En particular, {\em una serie
+convergente en $\mathcal D'$ puede derivarse término a término}, algo que es falso para la
+convergencia puntual o en $L^2$;
+\item $\delta'[\varphi]=-\varphi'(0)$, y en general $\delta^{(m)}[\varphi]=(-1)^m\varphi^{(m)}(0)$.
+\end{itemize}
+
+{\bf Multiplicación por funciones suaves.} Si $a\in C^\infty$, se define
+$(aT)[\varphi]=T[a\varphi]$, y vale la regla de Leibniz $(aT)'=a'T+aT'$. Por ejemplo,
+$$
+a(x)\,\delta(x-b)=a(b)\,\delta(x-b),\qquad x\,\delta=0,\qquad
+a\,\delta'=a(0)\,\delta'-a'(0)\,\delta ,
+$$
+donde la última sale de $\delta'[a\varphi]=-a'(0)\varphi(0)-a(0)\varphi'(0)$.
+
+{\bf Traslaciones y cambios de variable.} $T(x-b)[\varphi]=T[\varphi(x+b)]$ y
+$T(\lambda x)[\varphi]=|\lambda|^{-n}\,T[\varphi(x/\lambda)]$. Así,
+$\delta(\lambda x)=\delta(x)/|\lambda|^n$, y en una variable, si $g$ tiene ceros simples $x_i$,
+$$
+\delta\big(g(x)\big)=\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|} .
+$$
+
+\begin{observacion}[No hay producto de distribuciones]
+En general no puede definirse el producto de dos distribuciones: $\delta^2$, $H\delta$ o
+$\delta(x)\,\operatorname{VP}\frac1x$ no tienen sentido. Un producto asociativo y conmutativo
+que extendiera el de funciones llevaría a una contradicción:
+$\big(\delta\cdot x\big)\cdot\operatorname{VP}\frac1x=0$, mientras que
+$\delta\cdot\big(x\cdot\operatorname{VP}\frac1x\big)=\delta\cdot1=\delta$. Por eso la teoría
+lineal (EDP lineales, funciones de Green) funciona perfectamente con distribuciones, mientras que
+las ecuaciones no lineales con datos distribucionales requieren mucho más cuidado.
+\end{observacion}
+
+\subsection{Heaviside, saltos y primitivas}
+
+La función de Heaviside cumple
+$$
+H'[\varphi]=-\int_0^\infty\varphi'(x)\,dx=\varphi(0)
+\quad\Longrightarrow\quad\boxed{H'=\delta.}
+$$
+
+\begin{proposicion}[Fórmula del salto]
+Sea $f$ de clase $C^1$ a trozos en $\RR$, con discontinuidades de salto en $x_1<\dots<x_m$, y
+sea $[f]_{x_i}=f(x_i^+)-f(x_i^-)$. Si $\{f'\}$ denota la derivada clásica (definida salvo en los
+$x_i$), entonces
+$$
+\boxed{f'=\{f'\}+\sum_{i=1}^m[f]_{x_i}\,\delta(x-x_i)\qquad\text{en }\mathcal D'(\RR).}
+$$
+\end{proposicion}
+\begin{proof}
+Partiendo la integral en los intervalos entre saltos e integrando por partes en cada uno,
+$$
+-\int f\varphi'\,dx=\int\{f'\}\varphi\,dx+\sum_i\big(f(x_i^+)-f(x_i^-)\big)\varphi(x_i). \qedhere
+$$
+\end{proof}
+
+Ejemplos:
+\begin{itemize}
+\item $|x|'=\operatorname{sgn}x$ y $|x|''=2\delta$;
+\item $(\ln|x|)'=\operatorname{VP}\frac1x$. Integrando por partes en $|x|>\epsilon$ queda un término
+de borde $\ln\epsilon\,\big(\varphi(\epsilon)-\varphi(-\epsilon)\big)=O(\epsilon\ln\epsilon)\to0$;
+\item una función continua con derivada discontinua, como el perfil triangular de una cuerda
+pulsada, tiene derivada segunda con deltas en los vértices.
+\end{itemize}
+
+\begin{teorema}[Primitivas]
+Si $T\in\mathcal D'(\RR)$ cumple $T'=0$, entonces $T$ es constante. Toda $S\in\mathcal D'(\RR)$
+tiene primitivas ($T'=S$), y dos primitivas difieren en una constante.
+\end{teorema}
+
+Por ejemplo, las soluciones de $T'=\delta$ son exactamente $T=H+c$. Análogamente, las soluciones de
+$xT=0$ son $T=c\,\delta$: ésta es la ambigüedad que aparece al ``dividir por $x$'', y reaparece
+en la transformada de Fourier.
+
+\subsection{Soluciones fundamentales}
+
+Una {\em solución fundamental} de un operador diferencial lineal $L$ con coeficientes constantes
+es una $E\in\mathcal D'$ tal que $LE=\delta$. La función de Green causal de la
+Sección~\ref{sec:edo} es la solución fundamental que se anula para $t<0$, y con la fórmula del
+salto su construcción se vuelve una cuenta de dos líneas.
+
+\begin{teorema}
+Sea $P(d/dt)=\frac{d^k}{dt^k}+a_{k-1}\frac{d^{k-1}}{dt^{k-1}}+\dots+a_0$, y sea $y$ la solución de
+$P(d/dt)y=0$ con $y(0)=\dots=y^{(k-2)}(0)=0$ e $y^{(k-1)}(0)=1$. Entonces
+$$
+\boxed{E(t)=H(t)\,y(t)}
+$$
+cumple $P(d/dt)E=\delta$ en $\mathcal D'(\RR)$, y es la única solución fundamental que se anula
+para $t<0$.
+\end{teorema}
+\begin{proof}
+Por la fórmula del salto, $\big(Hy^{(j-1)}\big)'=Hy^{(j)}+y^{(j-1)}(0)\,\delta$. Como
+$y^{(j-1)}(0)=0$ para $j\le k-1$, por inducción $(Hy)^{(j)}=Hy^{(j)}$ para $j\le k-1$, mientras que
+$(Hy)^{(k)}=Hy^{(k)}+y^{(k-1)}(0)\,\delta=Hy^{(k)}+\delta$. Sumando,
+$P(d/dt)(Hy)=H\,P(d/dt)y+\delta=\delta$. Si $E_1,E_2$ son dos soluciones fundamentales nulas para
+$t<0$, su diferencia resuelve $P(d/dt)u=0$ en $\mathcal D'$. Para EDOs con coeficientes
+constantes (o suaves y coeficiente principal $1$), esas soluciones son clásicas. Como $u$ es
+nula para $t<0$, por unicidad del problema de valores iniciales es $u\equiv0$.
+\end{proof}
+
+Por ejemplo, $\big(H(t)\,e^{-\lambda t}\big)'+\lambda H(t)\,e^{-\lambda t}=\delta$ y
+$\big(\frac{d^2}{dt^2}+\omega^2\big)\big(H(t)\frac{\sin\omega t}{\omega}\big)=\delta$. Esto
+justifica el procedimiento de ``integrar en $(s-\epsilon,s+\epsilon)$'' de la
+Sección~\ref{sec:edo}: los datos iniciales no homogéneos $\partial_t^{k-1}G(s^+)=1$ son
+exactamente el coeficiente de $\delta$ que produce el salto.
+
+{\bf Condición de salto en problemas de contorno.} Sea $G(x)$ continua en $[a,b]$, de clase
+$C^2$ a cada lado de $x'$, y solución de $-(pG')'+qG=0$ a cada lado. Como $G$ es continua,
+$G'=\{G'\}$, y por la fórmula del salto
+$(pG')'=\{(pG')'\}+p(x')\,[G']_{x'}\,\delta(x-x')$. Por lo tanto
+$$
+-(pG')'+qG=-p(x')\,[G']_{x'}\;\delta(x-x') ,
+$$
+y $G$ es la función de Green si y sólo si $-p(x')[G']_{x'}=1$. Es la condición usada en la
+Sección~\ref{sec:edo}.
+
+{\bf Laplaciano en $\RR^3$ y $\RR^2$.}
+$$
+-\Delta\frac{1}{4\pi|x|}=\delta\quad\text{en }\RR^3,\qquad
+-\Delta\Big(-\frac{1}{2\pi}\ln|x|\Big)=\delta\quad\text{en }\RR^2 .
+$$
+Para $\RR^3$: como $1/r\in L^1_{\rm loc}$,
+$\Delta\frac1r[\varphi]=\lim_{\epsilon\to0}\int_{r>\epsilon}\frac1r\Delta\varphi\,d^3x$. Usamos la
+segunda identidad de Green en $r>\epsilon$, donde $\Delta\frac1r=0$, con normal $-\hat r$ sobre la
+esfera $r=\epsilon$:
+$$
+\int_{r>\epsilon}\frac1r\,\Delta\varphi
+=\oint_{r=\epsilon}\Big(-\frac1r\,\partial_r\varphi+\varphi\,\partial_r\frac1r\Big)dS
+=-\frac1\epsilon\oint\partial_r\varphi\,dS-\frac{1}{\epsilon^2}\oint\varphi\,dS
+\ \longrightarrow\ 0-4\pi\varphi(0).
+$$
+En el plano, $\ln r$ es la solución fundamental. Por eso la solución estacionaria radial
+$u_s=A+B\ln r$ de la Sección~\ref{sec:calor} es armónica en el anillo: su ``fuente'' $2\pi B\,\delta$
+está en $r=0$, fuera del dominio.
+
+\subsection{Convolución}
+
+Para $T\in\mathcal D'(\RR^n)$ y $\varphi\in\mathcal D(\RR^n)$ se define
+$(T*\varphi)(x)=T[\varphi(x-\cdot)]$, que es una función $C^\infty$, con
+$$
+\partial^p(T*\varphi)=(\partial^pT)*\varphi=T*\partial^p\varphi,\qquad
+\delta*\varphi=\varphi,\qquad \delta'*\varphi=\varphi' .
+$$
+La convolución de dos distribuciones está definida si una de ellas tiene soporte compacto, y
+también si ambas tienen soporte en $[0,\infty)$ (caso causal). Entonces, si $P(D)E=\delta$,
+$$
+P(D)(E*F)=(P(D)E)*F=\delta*F=F ,
+$$
+es decir, {\em $u=E*F$ resuelve $P(D)u=F$}. Para $E=Hy$ y $F$ con soporte en $[0,\infty)$,
+$u(t)=\int_0^ty(t-s)F(s)\,ds$: el principio de Duhamel es la convolución con la solución
+fundamental.
+
+\subsection{Distribuciones temperadas y transformada de Fourier}
+
+Para transformar Fourier hace falta una clase de funciones de prueba invariante por la
+transformada. $\mathcal D$ no sirve, porque la transformada de una función de soporte compacto no
+nula es analítica y no tiene soporte compacto.
+
+\begin{definicion}
+El {\em espacio de Schwartz} $\mathcal S(\RR^n)$ es el de las $\varphi\in C^\infty$ tales que
+$x^\alpha\partial^\beta\varphi$ es acotada para todos los multiíndices $\alpha,\beta$
+(decaimiento más rápido que cualquier potencia, y lo mismo para todas las derivadas). Las {\em
+distribuciones temperadas} $\mathcal S'(\RR^n)$ son las funcionales lineales continuas sobre
+$\mathcal S$.
+\end{definicion}
+
+Como $\mathcal D\subset\mathcal S$, se tiene $\mathcal S'\subset\mathcal D'$. Son temperadas las
+funciones con crecimiento a lo sumo polinomial, todas las $L^p$, $\delta$ y sus derivadas,
+$\operatorname{VP}\frac1x$, y toda distribución con soporte compacto. No lo es $e^{x}$.
+
+Con la convención $\hat\varphi(k)=\int\varphi(x)\,e^{-ik\cdot x}\,d^nx$ e inversa
+$\varphi(x)=(2\pi)^{-n}\int\hat\varphi(k)\,e^{ik\cdot x}\,d^nk$, la transformada es una
+biyección continua de $\mathcal S$ en $\mathcal S$. Por Fubini,
+$\int\hat f\varphi=\int f\hat\varphi$, lo que motiva
+$$
+\boxed{\hat T[\varphi]=T[\hat\varphi],\qquad T\in\mathcal S' .}
+$$
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$T$ & $\hat T$\\
+\midrule
+$\delta$ & $1$\\
+$1$ & $(2\pi)^n\,\delta(k)$\\
+$\partial_jT$ & $ik_j\,\hat T$\\
+$x_jT$ & $i\,\partial_{k_j}\hat T$\\
+$T(x-b)$ & $e^{-ik\cdot b}\,\hat T$\\
+$H(x)$ & $\pi\,\delta(k)-i\operatorname{VP}\dfrac1k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Por ejemplo, $\hat\delta[\varphi]=\hat\varphi(0)=\int\varphi$, o sea $\hat\delta=1$; y
+$\hat1[\varphi]=\int\hat\varphi\,dk=2\pi\varphi(0)$ en una dimensión. Leída al revés, la segunda
+identidad es
+$$
+\frac1{2\pi}\int_{-\infty}^\infty e^{ikx}\,dk=\delta(x),
+$$
+la ``completitud continua'' de la Sección~\ref{sec:edo}. La integral no converge para ningún $x$:
+su sentido es el límite en $\mathcal D'$ del núcleo de Dirichlet.
+
+{\bf Fórmula de Sokhotski--Plemelj.} En $\mathcal D'(\RR)$,
+$$
+\boxed{\lim_{\epsilon\to0^+}\frac{1}{x\pm i\epsilon}=\operatorname{VP}\frac1x\mp i\pi\,\delta(x).}
+$$
+En efecto, $\frac1{x\pm i\epsilon}=\frac{x}{x^2+\epsilon^2}\mp\frac{i\epsilon}{x^2+\epsilon^2}$. El
+segundo término es $\mp i\pi$ por una lorentziana, y el primero tiende a
+$\operatorname{VP}\frac1x$, porque $\frac{x}{x^2+\epsilon^2}$ es impar y se acota como en el
+ejemplo del valor principal. Aplicándola a
+$\widehat{H(x)e^{-\epsilon x}}=\frac1{\epsilon+ik}=\frac{-i}{k-i\epsilon}$ se obtiene la
+transformada de $H$ de la tabla. Ésta es la prescripción ``$+i0$'' que en la Sección~\ref{sec:edo}
+selecciona la función de Green retardada.
+
+{\bf Soluciones fundamentales por Fourier.} $P(D)E=\delta$ se transforma en $P(ik)\hat E=1$. Si
+$P(ik)\neq0$ para todo $k$ real, $\hat E=1/P(ik)$ es la única solución temperada. Si $P(ik)$ se
+anula, ``dividir'' es ambiguo: se puede sumar cualquier distribución soportada en los ceros, como
+en $xT=0\Rightarrow T=c\delta$, lo que equivale a sumar soluciones homogéneas. Una condición
+física adicional, como la causalidad, elige la solución.
+
+\subsection{Completitud de autofunciones como identidad distribucional}
+
+\begin{proposicion}
+Sea $\{y_n\}$ el sistema de autofunciones de un problema de Sturm--Liouville regular en $[a,b]$,
+normalizado con $\int_a^by_ny_m\,w\,dx=\delta_{nm}$. Para cada $x\in(a,b)$,
+$$
+\sum_{n=1}^\infty y_n(x)\,y_n(x')\,w(x')=\delta(x'-x)\qquad\text{en }\mathcal D'\big((a,b)\big)
+\ \text{(en la variable }x'\text{)}.
+$$
+\end{proposicion}
+\begin{proof}
+Aplicada a $\varphi\in\mathcal D((a,b))$, la suma parcial da
+$\sum_{n\le N}y_n(x)\int_a^b w\,y_n\varphi\,dx'$, que es la suma parcial del desarrollo de
+$\varphi$ en autofunciones, evaluada en $x$. Como $\varphi$ es $C^2$ y se anula cerca de los
+extremos (cumple cualquier condición de contorno homogénea), su desarrollo converge
+uniformemente a $\varphi$ (Sección~\ref{sec:SL}). Por lo tanto la suma tiende a $\varphi(x)$.
+\end{proof}
+
+\begin{observacion}
+Como serie de funciones, $\sum_ny_n(x)y_n(x')$ diverge (por ejemplo, en $x'=x$ es
+$\sum_n y_n(x)^2$). La identidad sólo tiene sentido en $\mathcal D'$: las sumas parciales forman
+una sucesión delta. Para Dirichlet en $(0,L)$,
+$\frac2L\sum_n\sin k_nx\,\sin k_nx'=\delta(x-x')$ en $\mathcal D'((0,L))$. En todo $\RR$, la
+serie es $2L$-periódica e impar en $x'$, y suma
+$\sum_{m\in\mathbb Z}\big[\delta(x'-x-2mL)-\delta(x'+x-2mL)\big]$.
+\end{observacion}
+
+{\bf Derivar series término a término.} La serie de la función de Green estacionaria
+$G_s=\frac2L\sum_n\frac{\sin k_nx\,\sin k_nx'}{k_n^2}$ converge uniformemente (los términos son
+$O(1/n^2)$). Como la derivada es continua en $\mathcal D'$, se puede aplicar $-\partial_x^2$
+término a término, y se obtiene $\frac2L\sum_n\sin k_nx\,\sin k_nx'=\delta(x-x')$, que es
+$-\partial_x^2G_s=\delta$, sin necesidad de que la serie resultante converja puntualmente. Del
+mismo modo, la serie de Fourier $\frac{\pi-x}{2}=\sum_{n\ge1}\frac{\sin nx}{n}$ en $(0,2\pi)$,
+extendida periódicamente, tiene saltos $+\pi$ en $x=2\pi m$. Derivando ambos lados con la fórmula
+del salto,
+$$
+-\frac12+\pi\sum_{m\in\mathbb Z}\delta(x-2\pi m)=\sum_{n\ge1}\cos nx
+\quad\Longrightarrow\quad
+\sum_{n\in\mathbb Z}e^{inx}=2\pi\sum_{m\in\mathbb Z}\delta(x-2\pi m),
+$$
+el ``peine de Dirac''. Aplicado a $\varphi\in\mathcal S$, da la fórmula de sumación de Poisson
+$\sum_n\hat\varphi(n)=2\pi\sum_m\varphi(2\pi m)$.
+
+\subsection{Soluciones débiles}
+
+\begin{definicion}
+Sea $L=\sum_pa_p\,\partial^p$ un operador lineal con coeficientes $C^\infty$ y
+$L^t\varphi=\sum_p(-1)^{|p|}\partial^p(a_p\varphi)$ su traspuesto formal. Una $u\in
+L^1_{\rm loc}(\Omega)$ es {\em solución débil} (o distribucional) de $Lu=f$ si
+$$
+\int_\Omega u\,L^t\varphi\,dx=\int_\Omega f\varphi\,dx\qquad\text{para toda }\varphi\in\mathcal D(\Omega),
+$$
+es decir, si $Lu=f$ en $\mathcal D'(\Omega)$.
+\end{definicion}
+
+\begin{ejemplo}[Transporte con decaimiento y datos discontinuos]
+En la Sección~\ref{sec:primer-orden}, $u=f(x-vt)\,e^{-at}$ resuelve $u_t+vu_x+au=0$ si
+$f\in C^1$. Si sólo $f\in L^1_{\rm loc}$ (por ejemplo, un escalón), $u$ sigue siendo solución
+débil. Aquí $L^t\varphi=-\varphi_t-v\varphi_x+a\varphi$. Con $\xi=x-vt$ (jacobiano $1$) y
+$\psi(t,\xi)=\varphi(t,\xi+vt)$ se tiene $\psi_t=\varphi_t+v\varphi_x$, y entonces
+$$
+\iint u\,L^t\varphi\,dx\,dt=\int f(\xi)\Big[\int_{-\infty}^{\infty}e^{-at}(-\psi_t+a\psi)\,dt\Big]d\xi
+=-\int f(\xi)\Big[\int_{-\infty}^\infty\partial_t\big(e^{-at}\psi\big)\,dt\Big]d\xi=0 ,
+$$
+porque $\psi$ tiene soporte compacto. Directamente: para $f=H$,
+$\partial_tH(x-vt)=-v\,\delta(x-vt)$ y $\partial_xH(x-vt)=\delta(x-vt)$, y las deltas se cancelan
+en $u_t+vu_x$. Las discontinuidades viajan a lo largo de las características.
+\end{ejemplo}
+
+\begin{observacion}
+En el problema del calor de la Sección~\ref{sec:calor}, el dato inicial puede no coincidir con
+las condiciones de contorno. Eso no es un problema: el dato sólo necesita estar en $L^2$ (o
+incluso ser una distribución), y para $t>0$ la solución es $C^\infty$ por el efecto regularizante
+del núcleo del calor, cuyos coeficientes modales llevan factores $e^{-\kappa k_n^2t}$.
+\end{observacion}
+
+\subsection{Resumen}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Definición / regla & Fórmula\\
+\midrule
+acción de $\delta$ & $\delta_a[\varphi]=\varphi(a)$\\
+derivada & $T'[\varphi]=-T[\varphi']$\\
+Heaviside & $H'=\delta$\\
+salto & $f'=\{f'\}+\sum_i[f]_{x_i}\delta(x-x_i)$\\
+producto por $a\in C^\infty$ & $a\delta=a(0)\delta$, \ $a\delta'=a(0)\delta'-a'(0)\delta$\\
+cambio de variable & $\delta(g(x))=\sum_i\delta(x-x_i)/|g'(x_i)|$\\
+Green causal & $P(d/dt)\big(H\,y\big)=\delta$ si $y^{(j)}(0)=\delta_{j,k-1}$\\
+Green de contorno & $-p(x')\,[G']_{x'}=1$\\
+Laplaciano & $-\Delta\frac{1}{4\pi r}=\delta$ ($\RR^3$), \ $-\Delta\big(-\frac{\ln r}{2\pi}\big)=\delta$ ($\RR^2$)\\
+Fourier & $\hat\delta=1$, \ $\frac{1}{2\pi}\int e^{ikx}dk=\delta$\\
+Sokhotski--Plemelj & $\frac{1}{x\pm i0}=\operatorname{VP}\frac1x\mp i\pi\delta$\\
+completitud & $\sum_ny_n(x)y_n(x')w(x')=\delta(x-x')$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{EDOs lineales inhomogéneas y funciones de Green}
 \label{sec:edo}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -894,7 +1371,8 @@ El núcleo de esta integral es justamente la función de Green que sigue.
 \subsection{Función de Green causal (respuesta al impulso)}
 
 {\bf Idea.} Se escribe la fuente como superposición de impulsos,
-$F(t)=\int_0^\infty F(s)\,\delta(t-s)\,ds$, se resuelve para un impulso unitario y se superpone.
+$F(t)=\int_0^\infty F(s)\,\delta(t-s)\,ds$, se resuelve para un impulso unitario y se superpone. (El sentido preciso de $\delta$ y de las
+manipulaciones que siguen se da en la Sección~\ref{sec:distribuciones}.)
 La {\em función de Green causal} $G(t,s)$ es la respuesta a un impulso en el instante $s$,
 partiendo del reposo:
 $$
@@ -1122,6 +1600,260 @@ sobre el eje real ($\Omega=\pm\omega$), y hay que elegir una prescripción. Agre
 amortiguamiento $\gamma\to0^+$, los polos pasan al semiplano superior y se recupera
 $G=\sin(\omega t)/\omega$ para $t>0$ (la Green {\em retardada}). Es la versión continua de
 $\hat G=1/P(s)$ con Laplace.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Forma de Jordan y exponencial de matrices}
+\label{sec:jordan}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Un sistema lineal $\dot{\mathbf x}=A\mathbf x$, con $A\in\mathbb C^{n\times n}$ constante, tiene
+solución $\mathbf x(t)=e^{At}\mathbf x(0)$. Toda EDO lineal de orden $k$ con coeficientes
+constantes de la Sección~\ref{sec:edo} es de este tipo. Para calcular $e^{At}$ hace falta conocer
+las potencias de $A$, y la forma de Jordan es la herramienta que lo permite cuando $A$ no es
+diagonalizable. Receta: {\em transformar $A$ a forma de Jordan, exponenciar y antitransformar}.
+
+\subsection{Exponencial de una matriz}
+
+\begin{definicion}
+$\displaystyle e^{A}=\sum_{k=0}^\infty\frac{A^k}{k!}$. La serie converge absolutamente para
+toda $A$, porque $\|A^k\|\le\|A\|^k$ en cualquier norma submultiplicativa.
+\end{definicion}
+
+Propiedades:
+\begin{itemize}
+\item $\frac{d}{dt}e^{At}=A\,e^{At}=e^{At}A$ y $e^{A\cdot0}=I$. Por lo tanto $e^{At}$ es la {\em
+matriz fundamental} de $\dot{\mathbf x}=A\mathbf x$: su columna $j$ es la solución con dato
+$\mathbf e_j$;
+\item si $AB=BA$, entonces $e^{A+B}=e^Ae^B$. En general esto es {\em falso} si no conmutan. En
+particular, $e^{A(t+s)}=e^{At}e^{As}$ y $(e^{A})^{-1}=e^{-A}$;
+\item $e^{PBP^{-1}}=P\,e^{B}P^{-1}$, porque $(PBP^{-1})^k=PB^kP^{-1}$;
+\item $\det e^{A}=e^{\operatorname{tr}A}$ (fórmula de Liouville);
+\item si $A\mathbf v=\lambda\mathbf v$, entonces $e^{At}\mathbf v=e^{\lambda t}\mathbf v$.
+\end{itemize}
+
+{\bf Caso diagonalizable.} Si $A=PDP^{-1}$ con $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$,
+las columnas $\mathbf v_i$ de $P$ son autovectores y las filas $\theta^i$ de $P^{-1}$ son
+la base dual de covectores, $\theta^i(\mathbf v_j)=\delta^i_j$ (Sección~\ref{sec:tensores}). Entonces
+$$
+e^{At}=P\,e^{Dt}P^{-1}=\sum_ie^{\lambda_it}\,\mathbf v_i\otimes\theta^i ,
+$$
+y $\mathbf v_i\otimes\theta^i$ es el proyector sobre el autoespacio $i$ a lo largo de los demás.
+Si $A$ es normal ($AA^\dagger=A^\dagger A$), $P$ puede elegirse unitaria y $\theta^i=\mathbf
+v_i^\dagger$ (teorema espectral). Si $A$ no es diagonalizable, faltan autovectores y hay que
+completar la base con {\em autovectores generalizados}.
+
+\subsection{Teorema de Jordan}
+
+\begin{definicion}
+El {\em bloque de Jordan} de tamaño $m$ y autovalor $\lambda$ es
+$$
+J_m(\lambda)=\begin{pmatrix}
+\lambda&1&&\\
+&\lambda&\ddots&\\
+&&\ddots&1\\
+&&&\lambda
+\end{pmatrix}=\lambda I+N,\qquad
+N\mathbf e_1=0,\quad N\mathbf e_j=\mathbf e_{j-1},\quad N^m=0 .
+$$
+\end{definicion}
+
+\begin{teorema}[Forma canónica de Jordan]
+Toda $A\in\mathbb C^{n\times n}$ es semejante a una matriz diagonal por bloques
+$J=\operatorname{diag}\big(J_{m_1}(\lambda_1),\dots,J_{m_r}(\lambda_r)\big)$, es decir
+$A=PJP^{-1}$. Los $\lambda_i$ no son necesariamente distintos, y $J$ es única salvo el orden de
+los bloques.
+\end{teorema}
+
+{\bf Lectura de la estructura de bloques.} Para un autovalor $\lambda$, sean
+$N_\lambda=A-\lambda I$ y $r_j=\operatorname{rank}N_\lambda^{\,j}$, con $r_0=n$. Entonces:
+\begin{itemize}
+\item la {\em multiplicidad algebraica} (multiplicidad como raíz de $\det(A-\lambda I)$) es la
+suma de los tamaños de los bloques de $\lambda$;
+\item la {\em multiplicidad geométrica} $\dim\ker N_\lambda=n-r_1$ es el {\em número} de bloques
+de $\lambda$;
+\item el número de bloques de tamaño $\ge j$ es $r_{j-1}-r_j$;
+\item el tamaño del bloque más grande es el exponente de $(x-\lambda)$ en el {\em polinomio
+mínimo}.
+\end{itemize}
+$A$ es diagonalizable si y sólo si todas las multiplicidades geométricas igualan a las
+algebraicas, es decir, si todos los bloques son de tamaño $1$.
+
+{\bf Cadenas de Jordan.} Las columnas de $P$ que corresponden a un bloque $J_m(\lambda)$ forman
+una {\em cadena} $\mathbf v_1,\dots,\mathbf v_m$ con
+$$
+(A-\lambda I)\mathbf v_1=0,\qquad(A-\lambda I)\mathbf v_j=\mathbf v_{j-1}\quad(j=2,\dots,m),
+$$
+o sea $A\mathbf v_j=\lambda\mathbf v_j+\mathbf v_{j-1}$, que es lo que dice la columna $j$ de
+$J_m(\lambda)$. $\mathbf v_1$ es un autovector, y $\mathbf v_j\in\ker N_\lambda^{\,j}$ es un
+autovector generalizado de orden $j$.
+
+{\bf Algoritmo.}
+\begin{enumerate}[label=\arabic*.]
+\item Calcular $\det(A-\lambda I)$ y sus raíces con sus multiplicidades algebraicas. Controles:
+$\sum\lambda_i=\operatorname{tr}A$ y $\prod\lambda_i=\det A$.
+\item Para cada $\lambda$, calcular los rangos $r_j$ hasta que se estabilicen, y leer el número
+y los tamaños de los bloques.
+\item Construir las cadenas. Si hay un solo bloque para $\lambda$, basta tomar un autovector
+$\mathbf v_1$ y resolver sucesivamente $(A-\lambda I)\mathbf v_j=\mathbf v_{j-1}$: el sistema es
+compatible. Si hay varios bloques para el mismo $\lambda$, conviene empezar por arriba: elegir
+$\mathbf v_m\in\ker N_\lambda^{\,m}\setminus\ker N_\lambda^{\,m-1}$ y bajar con
+$\mathbf v_{j-1}=N_\lambda\mathbf v_j$. Un autovector elegido al azar en general {\em no} es el
+final de una cadena larga, y entonces $(A-\lambda I)\mathbf v_2=\mathbf v_1$ resulta incompatible.
+\item Formar $P$ con las cadenas como columnas (cada cadena en orden $\mathbf v_1,\dots,\mathbf
+v_m$), calcular $P^{-1}$ y verificar $AP=PJ$, que es más fácil que verificar $A=PJP^{-1}$.
+\end{enumerate}
+
+\subsection{Exponencial de un bloque de Jordan}
+
+Como $\lambda I$ y $N$ conmutan y $N^m=0$, la serie de $e^{Nt}$ es finita:
+$$
+e^{J_m(\lambda)t}=e^{\lambda t}e^{Nt}=e^{\lambda t}\sum_{j=0}^{m-1}\frac{t^j}{j!}N^j
+=e^{\lambda t}\begin{pmatrix}
+1&t&\frac{t^2}{2!}&\cdots&\frac{t^{m-1}}{(m-1)!}\\
+&1&t&\ddots&\vdots\\
+&&\ddots&\ddots&\frac{t^2}{2!}\\
+&&&1&t\\
+&&&&1
+\end{pmatrix}.
+$$
+Así, $e^{At}=P\,\operatorname{diag}\big(e^{J_{m_1}(\lambda_1)t},\dots\big)P^{-1}$. Los bloques
+no triviales producen los factores polinomiales $t^je^{\lambda t}$, los mismos que en la
+Sección~\ref{sec:edo} aparecen para raíces múltiples. Análogamente,
+$J_m(\lambda)^k=\sum_j\binom kj\lambda^{k-j}N^j$, y en general $f(J_m(\lambda))$ es la matriz
+triangular superior con $f^{(j)}(\lambda)/j!$ en la diagonal $j$.
+
+\begin{observacion}[Forma real]
+Si $A$ es real y tiene un par complejo simple $\alpha\pm i\beta$, con autovector
+$\mathbf u+i\mathbf w$, en la base real $\{\mathbf u,\mathbf w\}$ el bloque es
+$\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}$, y
+$$
+\exp\!\Big[t\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}\Big]
+=e^{\alpha t}\begin{pmatrix}\cos\beta t&\sin\beta t\\-\sin\beta t&\cos\beta t\end{pmatrix}.
+$$
+\end{observacion}
+
+\subsection{Ejemplo completo}
+
+Calculemos $e^{At}$ (y $e^A$) para
+$$
+A=\begin{pmatrix}-2&0&1\\-1&-3&3\\-1&-1&1\end{pmatrix}.
+$$
+
+{\bf 1. Autovalores.} Desarrollando,
+$\det(A-\lambda I)=-\lambda^3-4\lambda^2-5\lambda-2=-(\lambda+1)^2(\lambda+2)$. Así,
+$\lambda=-1$ es doble y $\lambda=-2$ es simple. Controles: $\operatorname{tr}A=-4=-1-1-2$ y
+$\det A=-2=(-1)(-1)(-2)$.
+
+{\bf 2. Estructura de bloques.}
+$$
+A+I=\begin{pmatrix}-1&0&1\\-1&-2&3\\-1&-1&2\end{pmatrix},\qquad
+A+2I=\begin{pmatrix}0&0&1\\-1&-1&3\\-1&-1&3\end{pmatrix}.
+$$
+$A+I$ tiene rango $2$: la multiplicidad geométrica de $\lambda=-1$ es $3-2=1<2$, así que hay
+{\em un} bloque $J_2(-1)$ y $A$ no es diagonalizable. Para $\lambda=-2$ (simple) hay un bloque
+$J_1(-2)$. Por lo tanto
+$$
+J=\begin{pmatrix}-2&0&0\\0&-1&1\\0&0&-1\end{pmatrix}.
+$$
+
+{\bf 3. Cadenas.}
+\begin{itemize}
+\item $\lambda=-2$: de $(A+2I)\mathbf w=0$ sale $w_3=0$ y $w_1+w_2=0$, es decir
+$\mathbf w=(1,-1,0)^T$.
+\item $\lambda=-1$: de $(A+I)\mathbf v_1=0$ sale $\mathbf v_1=(1,1,1)^T$. Luego
+$(A+I)\mathbf v_2=\mathbf v_1$: las ecuaciones $-a+c=1$, $-a-2b+3c=1$, $-a-b+2c=1$ dan
+$b=c$, $a=c-1$. Tomando $c=0$, $\mathbf v_2=(-1,0,0)^T$.
+\end{itemize}
+
+{\bf 4. Matriz de cambio de base.}
+$$
+P=\big(\mathbf w\,|\,\mathbf v_1\,|\,\mathbf v_2\big)=\begin{pmatrix}1&1&-1\\-1&1&0\\0&1&0\end{pmatrix},
+\qquad
+P^{-1}=\begin{pmatrix}0&-1&1\\0&0&1\\-1&-1&2\end{pmatrix}.
+$$
+Control: $AP=PJ$, porque $A\mathbf w=-2\mathbf w$, $A\mathbf v_1=-\mathbf v_1$ y
+$A\mathbf v_2=-\mathbf v_2+\mathbf v_1$.
+
+{\bf 5. Exponenciar y antitransformar.}
+$$
+e^{Jt}=\begin{pmatrix}e^{-2t}&0&0\\0&e^{-t}&te^{-t}\\0&0&e^{-t}\end{pmatrix},\qquad
+e^{At}=Pe^{Jt}P^{-1},
+$$
+$$
+\boxed{e^{At}=\begin{pmatrix}
+(1-t)e^{-t}&(1-t)e^{-t}-e^{-2t}&(2t-1)e^{-t}+e^{-2t}\\
+-te^{-t}&-te^{-t}+e^{-2t}&(2t+1)e^{-t}-e^{-2t}\\
+-te^{-t}&-te^{-t}&(2t+1)e^{-t}
+\end{pmatrix}.}
+$$
+En $t=1$:
+$$
+e^{A}=\begin{pmatrix}
+0&-e^{-2}&e^{-1}+e^{-2}\\
+-e^{-1}&e^{-2}-e^{-1}&3e^{-1}-e^{-2}\\
+-e^{-1}&-e^{-1}&3e^{-1}
+\end{pmatrix}.
+$$
+Controles: en $t=0$ se obtiene $I$; $\det e^{A}=e^{-4}=e^{\operatorname{tr}A}$; y como todos los
+autovalores son negativos, $e^{At}\to0$ para $t\to\infty$.
+
+\subsection{Método alternativo: interpolación (Cayley--Hamilton)}
+
+Por el teorema de Cayley--Hamilton, $p(A)=0$ para el polinomio característico $p$, y entonces
+toda serie de potencias de $A$ se reduce a un polinomio de grado $<n$. Para cualquier $f$
+analítica, $f(A)=r(A)$, donde $r$ es el polinomio de grado $<n$ que coincide con $f$ y sus
+derivadas hasta orden $(\text{multiplicidad}-1)$ en cada autovalor. Basta usar las
+multiplicidades del polinomio mínimo. Esto se deduce de la fórmula para $f(J_m(\lambda))$.
+
+En el ejemplo, con $f(\lambda)=e^{\lambda t}$ y $r(\lambda)=c_0+c_1\lambda+c_2\lambda^2$:
+$$
+r(-2)=e^{-2t},\qquad r(-1)=e^{-t},\qquad r'(-1)=te^{-t},
+$$
+de donde
+$$
+c_0=2te^{-t}+e^{-2t},\qquad c_1=(3t-2)e^{-t}+2e^{-2t},\qquad c_2=(t-1)e^{-t}+e^{-2t},
+$$
+y con
+$A^2=\begin{pmatrix}3&-1&-1\\2&6&-7\\2&2&-3\end{pmatrix}$ resulta
+$e^{At}=c_0I+c_1A+c_2A^2$, que coincide con el resultado anterior. Este método no requiere
+autovectores ni $P^{-1}$, y es un buen control. La forma de Jordan, en cambio, muestra la
+estructura: qué modos aparecen y cuáles vienen multiplicados por $t$.
+
+\subsection{Relación con las EDOs de orden $k$}
+
+La EDO $P(d/dt)c=F$ de la Sección~\ref{sec:edo} equivale al sistema
+$\dot{\mathbf x}=C\mathbf x+F(t)\,\mathbf e_k$ para $\mathbf x=(c,c',\dots,c^{(k-1)})^T$, con la
+{\em matriz compañera}
+$$
+C=\begin{pmatrix}
+0&1&&\\
+&\ddots&\ddots&\\
+&&0&1\\
+-a_0&-a_1&\cdots&-a_{k-1}
+\end{pmatrix},\qquad \det(\lambda I-C)=P(\lambda).
+$$
+\begin{itemize}
+\item Para todo autovalor $r$, $\operatorname{rank}(C-rI)=k-1$, porque las primeras $k-1$ filas
+son independientes. Por lo tanto hay {\em un único bloque de Jordan por autovalor}. Una raíz de
+multiplicidad $m$ da un bloque $J_m(r)$, y de ahí las soluciones $e^{rt},te^{rt},\dots,
+t^{m-1}e^{rt}$ de la Sección~\ref{sec:edo}. El amortiguamiento crítico
+($c''+\gamma c'+\frac{\gamma^2}{4}c=0$) es el caso $J_2(-\gamma/2)$.
+\item La función de Green causal es una entrada de la exponencial: $G(t)=(e^{Ct})_{1k}$. Es la
+primera componente de la solución con dato $\mathbf e_k=(0,\dots,0,1)^T$, que son justamente los
+datos $G(0)=\dots=G^{(k-2)}(0)=0$, $G^{(k-1)}(0)=1$. La primera fila de $e^{Ct}$ para $k=2$ es
+$\big(G'+a_1G,\ G\big)$, de acuerdo con la fórmula para $c_h$ de la Sección~\ref{sec:edo}.
+\item Duhamel en forma vectorial: la solución de $\dot{\mathbf x}=A\mathbf x+\mathbf f(t)$ es
+$$
+\mathbf x(t)=e^{At}\mathbf x(0)+\int_0^te^{A(t-s)}\,\mathbf f(s)\,ds ,
+$$
+y $H(t)\,e^{At}$ es la solución fundamental matricial de $\frac{d}{dt}-A$
+(Sección~\ref{sec:distribuciones}).
+\item Separación de variables: si una EDP se discretiza o se proyecta sobre finitos modos,
+resulta $\dot{\mathbf c}=-\Lambda\mathbf c$. Cuando los modos son autofunciones de un operador
+de Sturm--Liouville, $\Lambda$ es diagonal (autoadjunto, sin bloques de Jordan) y cada modo
+evoluciona por separado. Los bloques de Jordan aparecen sólo cuando el operador no es
+diagonalizable.
+\end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Ecuación de ondas en una cuerda inhomogénea}
@@ -2154,6 +2886,9 @@ Engineering}, Cambridge University Press.
 \item G.\ B.\ Arfken, H.\ J.\ Weber, F.\ E.\ Harris, {\em Mathematical Methods for Physicists},
 7th ed., Elsevier.
 \item O.\ A.\ Reula, {\em Métodos Matemáticos de la Física}, Editorial de la UNC.
+\item R.\ S.\ Strichartz, {\em A Guide to Distribution Theory and Fourier Transforms}, World
+Scientific, 2003.
+\item L.\ Schwartz, {\em Théorie des distributions}, Hermann, 1966.
 \item NIST Digital Library of Mathematical Functions, caps.\ 10 (Bessel) y 11 (Struve),
 \url{https://dlmf.nist.gov}.
 \end{itemize}
