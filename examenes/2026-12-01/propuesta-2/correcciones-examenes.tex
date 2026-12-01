@@ -1,0 +1,217 @@
+\documentclass[11pt,spanish]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.5\baselineskip}
+
+% Entorno de preguntas y respuestas (numeradas por alumno)
+\newcounter{pregunta}[section]
+\renewcommand{\thepregunta}{\thesection.\arabic{pregunta}}
+\newenvironment{pregunta}{\refstepcounter{pregunta}\par\medskip\noindent
+  {\bfseries Pregunta \thepregunta.}\itshape\ }{\par}
+\newenvironment{respuesta}{\par\smallskip\noindent{\bfseries Respuesta.}\ }{\hfill$\square$\par\medskip}
+
+\title{Métodos Matemáticos de la Física II\\[2mm]
+\large Correcciones del Examen Final del 1/12/2026}
+\author{FAMAF -- UNC}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+Este documento recoge las dudas surgidas al corregir los exámenes, organizadas alumno por alumno.
+Los alumnos se identifican con un número. La notación es la de la solución
+(\nolinkurl{examen_011226-soluciones.tex}) y de su documento de preguntas y respuestas
+(\nolinkurl{examen_011226-soluciones-qa.tex}). En particular, para el Problema~4:
+$$
+u_t=\kappa\Big(u_{rr}+\frac1r\,u_r\Big),\quad a<r<2a,\qquad
+u(a,t)=T_0,\quad u(2a,t)=2T_0,\quad u(r,0)=\alpha r,
+$$
+con $\alpha=T_0/a$, solución estacionaria $u_s=T_0\big(1+\log_2(r/a)\big)$ y $v=u-u_s$, que
+satisface condiciones de Dirichlet homogéneas en $r=a$ y $r=2a$.
+% Para agregar un alumno: \section{Alumno N} con sus preguntas y respuestas.
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Alumno 1 (Problema 4)}
+\label{sec:alumno1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{pregunta}\label{q:a1-y0}
+El alumno descarta $Y_0(\lambda r)$ porque ``diverge''. ¿Diverge $Y_0(\lambda r)$ para $a\le r\le2a$?
+\end{pregunta}
+
+\begin{respuesta}
+No.
+\begin{itemize}
+\item {\em Dónde diverge.} La única singularidad de $Y_0(x)$ está en $x=0$, y es logarítmica:
+$Y_0(x)\simeq\frac2\pi\big[\ln(x/2)+\gamma\big]$ cuando $x\to0^+$, con $\gamma\approx0{,}5772$ la
+constante de Euler. Fuera de $x=0$, $Y_0$ es analítica en todo $x>0$.
+\item {\em Qué argumentos aparecen acá.} Con $x=\lambda r$, $\lambda>0$ y $a>0$, el argumento
+recorre $[\lambda a,2\lambda a]$, que no contiene al $0$: el mínimo es $\lambda a$, y para $n=1$ vale
+$\lambda_1a\approx3{,}12$. En ese intervalo $Y_0$ es suave y acotada. Tiene ceros y oscila, pero no
+diverge.
+\item {\em Por qué no se descarta.} En un disco completo ($0\le r\le R$) el origen sí está en el
+dominio, y se descarta $Y_0$ porque exigimos que la solución sea acotada en $r=0$. En el anillo esa
+condición no existe. Entonces $Y_0$ es tan válida como $J_0$, y hace falta la combinación
+$Z_0(\lambda r)=J_0(\lambda r)Y_0(\lambda a)-Y_0(\lambda r)J_0(\lambda a)$ para cumplir las dos
+condiciones de Dirichlet.
+\end{itemize}
+\end{respuesta}
+
+\begin{pregunta}\label{q:a1-razonamiento}
+Aceptando (incorrectamente) que $Y_0$ se descarta, el alumno sigue así. Dice que $J_0(\lambda a)=0$
+determina las raíces, e infiere que los valores de $\lambda$ a considerar son $\lambda_n=\alpha_n/a$
+y $\lambda_m=\alpha_m/(2a)$, donde $\alpha_m$ es la $m$-ésima raíz de $J_0$. Propone como solución
+del problema homogéneo
+$$
+v(r,t)=\sum_{m=1}^\infty A_m\,J_0\Big(\frac{\alpha_mr}{a}\Big)\,J_0\Big(\frac{\alpha_nr}{2a}\Big)\,
+e^{-(\lambda_m+\lambda_n)t},
+$$
+y, ``por ortogonalidad de Bessel'',
+$$
+A_m=\frac{2}{a^2J_1(\alpha_m)^2}\int_0^a r\,v(r,0)\,J_0\Big(\frac{\alpha_mr}{a}\Big)\,
+J_0\Big(\frac{\alpha_mr}{2a}\Big)\,dr .
+$$
+¿Qué se puede decir de este razonamiento, una vez hecha la suposición?
+\end{pregunta}
+
+\begin{respuesta}
+Aun aceptando que se descarta $Y_0$, el razonamiento se cae. Lo más grave es que el alumno no sacó
+la conclusión que su propia suposición le imponía. Lo interesante es que su intento muestra
+justamente por qué hace falta $Y_0$.
+
+{\bf 1. La consecuencia correcta de la suposición: no hay solución no trivial.} Con
+$R(r)=J_0(\lambda r)$ hay que cumplir las dos condiciones de borde {\em con el mismo $\lambda$}:
+$$
+J_0(\lambda a)=0\quad\text{y}\quad J_0(2\lambda a)=0
+\quad\Longrightarrow\quad \lambda a=\alpha_n,\ \ 2\lambda a=\alpha_m
+\quad\Longrightarrow\quad \alpha_m=2\alpha_n .
+$$
+Ningún par de ceros de $J_0$ cumple $\alpha_m=2\alpha_n$:
+\begin{itemize}
+\item Para $n=1,\dots,8$, $J_0(2\alpha_n)$ vale $-0{,}24$, $-0{,}16$, $-0{,}13$, $-0{,}11$,
+$-0{,}10$, $-0{,}09$, $-0{,}09$, $-0{,}08$: nunca cero.
+\item Asintóticamente $\alpha_n\simeq(n-\tfrac14)\pi$, así que $2\alpha_n\simeq(2n-\tfrac12)\pi$
+queda siempre a $\pi/4$ de un cero.
+\end{itemize}
+Entonces la única solución sería $v\equiv0$. Eso no puede ser, porque el dato inicial
+$f=\alpha r-u_s$ no es cero. Ésa era la señal para concluir que la suposición es falsa: con una sola
+función de Bessel no se puede anular en las dos paredes, y por eso hace falta la combinación con
+$Y_0$.
+
+{\bf 2. Dos familias de autovalores.} Tomar $\lambda_n=\alpha_n/a$ por la pared interior y
+$\lambda_m=\alpha_m/(2a)$ por la exterior no tiene sentido. Al separar variables queda {\em un}
+problema de Sturm--Liouville,
+$$
+-(rR')'=\lambda^2rR,\qquad R(a)=R(2a)=0,
+$$
+y cada autovalor tiene que cumplir las dos condiciones a la vez.
+
+{\bf 3. El producto de dos soluciones no es solución.} La motivación parece ser que el producto se
+anula en $r=a$ por un factor y en $r=2a$ por el otro. Pero el producto de dos soluciones de una
+EDO lineal no es solución. Si $(rR_i')'=-\lambda_i^2rR_i$ para $i=1,2$, entonces
+$$
+\big(r(R_1R_2)'\big)'=(rR_1')'R_2+R_1(rR_2')'+2rR_1'R_2'
+=-(\lambda_1^2+\lambda_2^2)\,r\,R_1R_2+2r\,R_1'R_2' .
+$$
+El término cruzado $2rR_1'R_2'$ no es cero, así que $R_1R_2$ no es autofunción y $v$ no satisface
+la ecuación del calor. Además, la separación de variables da un solo factor radial $R(r)$ por modo,
+no dos.
+
+{\bf 4. La serie es inconsistente.}
+\begin{itemize}
+\item Los índices están cruzados respecto de su propia definición: $\alpha_m$ aparece con $r/a$ y
+$\alpha_n$ con $r/(2a)$.
+\item Suma sólo en $m$, y $n$ queda libre.
+\item En la fórmula de $A_m$ usa $\alpha_m$ en los dos factores, distinto de la serie.
+\end{itemize}
+
+{\bf 5. La dependencia temporal.} Debería ser $e^{-\kappa\lambda^2t}$, no
+$e^{-(\lambda_m+\lambda_n)t}$:
+\begin{itemize}
+\item Falta el cuadrado. Por dimensiones, $\lambda t$ tiene unidades de tiempo/longitud y no puede
+ir en un exponente.
+\item Falta $\kappa$. El enunciado no lo menciona, así que tomar $\kappa=1$ es aceptable, pero el
+cuadrado no.
+\item Aun aceptando el producto, por el punto~3 no existiría una tasa de decaimiento bien definida.
+\end{itemize}
+
+{\bf 6. La fórmula de los coeficientes viene de otro problema.}
+\begin{itemize}
+\item {\em Intervalo.} Integra en $[0,a]$, pero el dominio es el anillo $[a,2a]$. El dato $v(r,0)$
+ni siquiera está definido en $[0,a)$.
+\item {\em Normalización.} $\frac{2}{a^2J_1(\alpha_m)^2}$ es la del disco,
+$\int_0^arJ_0(\alpha_mr/a)^2\,dr=\frac{a^2}{2}J_1(\alpha_m)^2$, para {\em una} función $J_0$. No vale
+para el producto.
+\item {\em Ortogonalidad.} Los productos $J_0(\alpha_mr/a)J_0(\alpha_mr/2a)$ no son autofunciones
+de ningún problema de Sturm--Liouville, así que no hay razón para que sean ortogonales con peso $r$.
+La ``ortogonalidad de Bessel'' no se aplica.
+\end{itemize}
+
+{\bf Qué se puede rescatar.} Si la parte (a) está bien, hay mérito en: el estado estacionario
+$u_s=T_0(1+\log_2(r/a))$; la reducción a un problema homogéneo para $v=u-u_s$; la separación de
+variables y el reconocimiento de Bessel de orden~0; la estructura ``serie de autofunciones $\times$
+exponencial decreciente''; y la idea de proyectar con peso $r$. A partir de la elección de
+autovalores todo está mal, y los puntos~2 y~3 son errores conceptuales, no de cuenta.
+
+{\bf Observación sugerida para el alumno.} ``Si con $J_0$ sola no podés cumplir las dos
+condiciones de borde, la conclusión es que falta una solución, no que hay que multiplicar dos.''
+\end{respuesta}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Alumno 2 (Problema 4)}
+\label{sec:alumno2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{pregunta}\label{q:a2-euler}
+El alumno determina la solución estacionaria resolviendo $R'/r+R''=0$, y para eso multiplica la
+ecuación por $r^2$. ¿Es correcto?
+\end{pregunta}
+
+\begin{respuesta}
+Sí. Es una forma válida, aunque un poco más larga que la directa.
+
+{\bf Por qué se puede multiplicar por $r^2$.} En el anillo vale $r\ge a>0$, así que $r^2\neq0$ y la
+ecuación nueva es equivalente a la original:
+$$
+r^2R''+rR'=0 .
+$$
+Es una ecuación de Euler (Cauchy--Euler), con coeficientes $r^2$, $r$ y $0$. Multiplicar por $r^2$
+sólo sería delicado si el origen estuviera en el dominio, y acá no lo está.
+
+{\bf Cómo se resuelve.} Con la prueba $R=r^m$,
+$$
+m(m-1)+m=m^2=0\quad\Longrightarrow\quad m=0\ \text{(raíz doble)}.
+$$
+Por la raíz doble, la segunda solución no es otra potencia sino $r^0\ln r$, y
+$$
+R=A+B\ln r ,
+$$
+que es lo mismo que en la solución. Alternativamente, el cambio $r=e^s$ convierte la ecuación en
+$R_{ss}=0$, de donde $R=A+Bs=A+B\ln r$.
+
+{\bf Qué revisar.} El punto delicado es la raíz doble. Si el alumno sólo obtiene $R=r^0=\text{cte}$ y
+olvida el $\ln r$, no puede cumplir $u(a)=T_0$ y $u(2a)=2T_0$ a la vez, y el error está ahí. Si
+llega a $A+B\ln r$ e impone las condiciones de borde, obtiene $u_s=T_0\big(1+\log_2(r/a)\big)$ y el
+ítem está bien.
+
+{\bf Comparación con la forma directa.} Multiplicando por $r$ en lugar de $r^2$ queda
+$rR''+R'=(rR')'=0$. Entonces $rR'=B$ y $R=A+B\ln r$, en dos líneas y sin pasar por la ecuación
+indicial. Las dos vías son correctas. La de $r^2$ usa la técnica general de las ecuaciones de
+Euler, que es la misma que aparece en el problema de Sturm--Liouville del examen.
+\end{respuesta}
+
+\end{document}
