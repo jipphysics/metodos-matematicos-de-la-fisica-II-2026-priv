@@ -280,7 +280,7 @@ pero $f$ no), y para todo $t>0$ los factores $e^{-\kappa\lambda_n^2t}$ hacen que
 rápidamente a una función suave que sí cumple $v(a,t)=v(2a,t)=0$.
 \end{respuesta}
 
-\begin{pregunta}
+\begin{pregunta}\label{q:bessel0}
 Demostrar que la ecuación $R''+\frac1rR'+\lambda^2R=0$ es la ecuación de Bessel de orden $0$ en la
 variable $\lambda r$.
 \end{pregunta}
@@ -336,6 +336,326 @@ $m$. El orden $0$ refleja la simetría axial.
 (la misma forma que $u_s$). Con $R(a)=R(2a)=0$ resulta $B\ln2=0$ y $A=0$, o sea $R\equiv0$:
 $\lambda=0$ no es autovalor. Era de esperar, porque el problema de Sturm--Liouville con $q=0$ y
 Dirichlet tiene todos sus autovalores positivos.
+\end{itemize}
+\end{respuesta}
+
+\begin{pregunta}\label{q:cn}
+¿Cómo se calculan, paso a paso, los coeficientes $c_n$? ¿Qué propiedades de las funciones de
+Bessel (y relacionadas) se usan en cada paso?
+\end{pregunta}
+
+\begin{respuesta}
+Primero reunimos en una tabla todas las propiedades que se usan, y después hacemos la cuenta
+citándolas. La referencia es el NIST Digital Library of Mathematical Functions (DLMF), caps.~10
+(Bessel) y 11 (Struve).
+
+{\bf Tabla de propiedades.} Valen para $x>0$. $\mathbf H_\nu$ son las funciones de Struve.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Propiedad & Referencia \\
+\midrule
+(B1) & $J_0$ e $Y_0$ resuelven $x^2y''+xy'+x^2y=0$ (Bessel de orden $0$) & DLMF \S10.2 \\
+(B2) & Las relaciones (B3)--(B4) valen para toda $\mathcal C_\nu=\alpha J_\nu+\beta Y_\nu$, & DLMF \S10.6 \\
+& con $\alpha,\beta$ independientes de $\nu$ (``funciones cilíndricas'') & \\
+(B3) & $J_0'=-J_1$, \quad $Y_0'=-Y_1$ & DLMF \S10.6 \\
+(B4) & $\big(xJ_1\big)'=xJ_0$, \quad $\big(xY_1\big)'=xY_0$ & DLMF \S10.6 \\
+(B5) & Wronskiano: $J_1(x)Y_0(x)-J_0(x)Y_1(x)=\dfrac{2}{\pi x}$ & DLMF \S10.5 \\
+(B6) & Lommel: $\displaystyle\int x\,\mathcal C_0(x)^2dx=\frac{x^2}{2}\big[\mathcal C_0(x)^2+\mathcal C_1(x)^2\big]+C$ & DLMF \S10.22 \\
+(S1) & $\mathbf H_0'(x)=\dfrac2\pi-\mathbf H_1(x)$ & DLMF \S11.4 \\
+(S2) & $\big(x\,\mathbf H_1\big)'=x\,\mathbf H_0$ & DLMF \S11.4 \\
+(S3) & $\displaystyle\int\mathcal C_0(x)\,dx=x\,\mathcal C_0+\frac{\pi x}{2}\big[\mathcal C_1\mathbf H_0-\mathcal C_0\mathbf H_1\big]+C$ & DLMF \S10.22, \S11.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Comentarios sobre la tabla:
+\begin{itemize}
+\item (B5) es el Wronskiano $W\{J_0,Y_0\}=J_0Y_0'-J_0'Y_0=\frac2{\pi x}$, reescrito con (B3). Una
+consecuencia es que $J_0$ e $Y_0$ no tienen ceros comunes: si los tuvieran, el lado izquierdo se
+anularía allí.
+\item (B6) y (S3) no hace falta memorizarlas: se comprueban derivando, usando sólo (B2)--(B4) y
+(S1)--(S2), como se muestra en los pasos 4 y 7. Por eso valen para cualquier $\mathcal C_\nu$, y en
+particular para la $Z_\nu$ de abajo.
+\item Además de estas propiedades se usan dos hechos que {\em no} son específicos de Bessel: la
+ortogonalidad de las autofunciones de un problema de Sturm--Liouville (paso 1) y la regla de la
+cadena para el cambio de escala $x=\lambda r$.
+\end{itemize}
+
+{\bf Notación.} Fijamos $n$ y escribimos $\lambda=\lambda_n$ para aliviar la notación. Definimos,
+para $\nu=0,1$,
+$$
+Z_\nu(x):=J_\nu(x)\,Y_0(\lambda a)-Y_\nu(x)\,J_0(\lambda a).
+$$
+Los coeficientes $Y_0(\lambda a)$ y $-J_0(\lambda a)$ son números fijos, iguales para $\nu=0$ y
+$\nu=1$: $Z_\nu$ es una función cilíndrica en el sentido de (B2). La autofunción es
+$R_n(r)=Z_0(\lambda r)$, y la ecuación de autovalores dice que
+$$
+Z_0(\lambda a)=0\ \text{(por construcción)},\qquad Z_0(2\lambda a)=0\ \text{(ecuación de autovalores)}.
+$$
+Finalmente, $f(r)=\alpha r-u_s(r)$ es el dato inicial de $v$ y
+$$
+\rho:=\frac{J_0(\lambda a)}{J_0(2\lambda a)} .
+$$
+Suponemos $J_0(2\lambda a)\neq0$; se comprueba, por ejemplo, para $n=1,2,3$ con los valores de $a\lambda_n$ de la solución.
+
+{\bf Paso 1: fórmula de los coeficientes} (Sturm--Liouville, no Bessel). En $t=0$,
+$f(r)=\sum_mc_mZ_0(\lambda_mr)$. Multiplicando por $Z_0(\lambda_nr)\,r$, integrando en $[a,2a]$ y
+usando la ortogonalidad con peso $w=r$ de las autofunciones de $-(rR')'=\lambda^2rR$,
+$$
+c_n=\frac{\alpha\,I_r-I_s}{N_n},\qquad
+N_n=\int_a^{2a}Z_0(\lambda r)^2\,r\,dr,\quad
+I_r=\int_a^{2a}r\,Z_0(\lambda r)\,r\,dr,\quad
+I_s=\int_a^{2a}u_s\,Z_0(\lambda r)\,r\,dr .
+$$
+Hay que calcular tres integrales. Antes conviene conocer $Z_1$ en los bordes.
+
+{\bf Paso 2: $Z_1$ en los bordes} (B5 y ecuación de autovalores). En $x=\lambda a$, por la
+definición,
+$$
+Z_1(\lambda a)=J_1(\lambda a)Y_0(\lambda a)-Y_1(\lambda a)J_0(\lambda a)\overset{\rm (B5)}{=}\frac{2}{\pi\lambda a}.
+$$
+En $x=2\lambda a$ los argumentos no coinciden y (B5) no se aplica directamente. Usamos la ecuación
+de autovalores, $J_0(2\lambda a)Y_0(\lambda a)=Y_0(2\lambda a)J_0(\lambda a)$, para escribir
+$$
+Y_0(\lambda a)=\rho\,Y_0(2\lambda a),\qquad J_0(\lambda a)=\rho\,J_0(2\lambda a) .
+$$
+(La segunda es la definición de $\rho$.) Entonces
+$$
+Z_1(2\lambda a)=\rho\Big[J_1(2\lambda a)Y_0(2\lambda a)-Y_1(2\lambda a)J_0(2\lambda a)\Big]
+\overset{\rm (B5)}{=}\rho\,\frac{2}{\pi\cdot2\lambda a}=\frac{\rho}{\pi\lambda a}.
+$$
+Notar que la misma cuenta muestra que $Z_0(x)=\rho\big[J_0(x)Y_0(2\lambda a)-Y_0(x)J_0(2\lambda a)\big]$:
+la autofunción se puede escribir ``anclada'' en cualquiera de los dos bordes.
+
+{\bf Paso 3: derivada radial de la autofunción} (B3 + B2 + regla de la cadena). Por (B3) y (B2),
+$Z_0'(x)=-Z_1(x)$. Por la regla de la cadena,
+$$
+\frac{d}{dr}Z_0(\lambda r)=\lambda\,Z_0'(\lambda r)=-\lambda\,Z_1(\lambda r),
+$$
+y, con el paso 2,
+$$
+\frac{d}{dr}Z_0(\lambda r)\Big|_{r=a}=-\frac{2}{\pi a},\qquad
+\frac{d}{dr}Z_0(\lambda r)\Big|_{r=2a}=-\frac{\rho}{\pi a}.
+$$
+
+{\bf Paso 4: la norma $N_n$} (B6, demostrada con B3, B4, B2). Cambiando a $x=\lambda r$,
+$r\,dr=x\,dx/\lambda^2$,
+$$
+N_n=\frac{1}{\lambda^2}\int_{\lambda a}^{2\lambda a}x\,Z_0(x)^2\,dx .
+$$
+Comprobemos (B6) derivando $F(x)=\frac{x^2}2\big[Z_0^2+Z_1^2\big]$:
+$$
+F'=x\,Z_0^2+x\,Z_1^2+x^2Z_0Z_0'+x^2Z_1Z_1'
+\overset{\rm (B3)}{=}x\,Z_0^2+x\,Z_1^2-x^2Z_0Z_1+x^2Z_1Z_1' .
+$$
+Por (B4), $(xZ_1)'=Z_1+xZ_1'=xZ_0$, o sea $x^2Z_1Z_1'=xZ_1\,(xZ_0-Z_1)=x^2Z_0Z_1-xZ_1^2$. Sustituyendo,
+$F'=x\,Z_0^2$. Por lo tanto, usando que $Z_0$ se anula en los dos extremos y el paso 2,
+$$
+N_n=\frac{1}{2\lambda^2}\Big[(2\lambda a)^2Z_1(2\lambda a)^2-(\lambda a)^2Z_1(\lambda a)^2\Big]
+=\frac{1}{2\lambda^2}\Big[\frac{4\rho^2}{\pi^2}-\frac{4}{\pi^2}\Big]
+=\frac{2}{\pi^2\lambda^2}\big(\rho^2-1\big).
+$$
+Como $N_n>0$, de paso se obtiene $\rho^2>1$, es decir, $|J_0(\lambda_na)|>|J_0(2\lambda_na)|$.
+
+{\bf Paso 5: identidad de Green para las proyecciones} (B1). Sea $R(r)=Z_0(\lambda r)$. Por (B1) y
+(B2), $Z_0$ resuelve la ecuación de Bessel de orden $0$, y por la Pregunta~\ref{q:bessel0} esto
+equivale a
+$$
+\big(rR'\big)'=-\lambda^2\,r\,R .
+$$
+Sea $g$ una función suave en $[a,2a]$. Hacemos la cuenta en cuatro pasos.
+
+{\em (i) Usar la ecuación para eliminar el peso.} Como $\lambda^2>0$, despejamos
+$rR=-\frac{1}{\lambda^2}(rR')'$ y sustituimos:
+$$
+\int_a^{2a}g\,R\,r\,dr=\int_a^{2a}g\,\big(rR\big)\,dr=-\frac1{\lambda^2}\int_a^{2a}g\,(rR')'\,dr .
+$$
+
+{\em (ii) Primera integración por partes.} Usamos $\int_a^{2a}u\,dv=\big[uv\big]_a^{2a}-\int_a^{2a}v\,du$ con
+$$
+u=g,\qquad dv=(rR')'\,dr,\qquad du=g'\,dr,\qquad v=rR' .
+$$
+Entonces
+$$
+\int_a^{2a}g\,(rR')'\,dr=\Big[r\,g\,R'\Big]_a^{2a}-\int_a^{2a}r\,g'\,R'\,dr .
+$$
+El término de borde {\em no} se anula: $R$ se anula en las paredes, pero $R'$ no.
+
+{\em (iii) Segunda integración por partes.} En la integral que quedó pasamos la derivada de $R$ a
+$rg'$, con
+$$
+u=rg',\qquad dv=R'\,dr,\qquad du=(rg')'\,dr,\qquad v=R .
+$$
+Entonces
+$$
+\int_a^{2a}r\,g'\,R'\,dr=\Big[r\,g'\,R\Big]_a^{2a}-\int_a^{2a}R\,(rg')'\,dr=-\int_a^{2a}R\,(rg')'\,dr ,
+$$
+porque ahora el término de borde sí se anula, ya que $R(a)=R(2a)=0$ (condiciones de Dirichlet).
+
+{\em (iv) Juntar.} Sustituyendo (iii) en (ii),
+$$
+\int_a^{2a}g\,(rR')'\,dr=\Big[r\,g\,R'\Big]_a^{2a}+\int_a^{2a}R\,(rg')'\,dr ,
+$$
+y, con (i),
+$$
+\boxed{\int_a^{2a}g\,R\,r\,dr=-\frac1{\lambda^2}\left(\Big[r\,g\,R'\Big]_a^{2a}+\int_a^{2a}R\,(rg')'\,dr\right).}
+$$
+Es la identidad de Green para el operador $\mathcal L=-\frac{d}{dr}\big(r\frac{d}{dr}\big)$:
+la diferencia $\int_a^{2a}\big(g\,\mathcal LR-R\,\mathcal Lg\big)dr$ es puro término de borde. La
+ventaja es doble: $R'$ en los bordes ya se conoce (paso 3), y $(rg')'$ es muy simple para las $g$ de
+este problema: $0$ para $g=u_s$ y $1$ para $g=r$. Si $g$ se anulara en las paredes, el término de
+borde $\big[rgR'\big]_a^{2a}$ desaparecería. Aquí no es así ($u_s$ vale $T_0$ y $2T_0$, y $r$ vale $a$
+y $2a$), y ese término es el que lleva la información de las condiciones de borde inhomogéneas.
+
+{\bf Paso 6: la proyección de $u_s$} (pasos 3 y 5). Con $g=u_s$ se tiene $(ru_s')'=0$: $u_s$ es la
+solución estacionaria. Sólo queda el término de borde, con $u_s(a)=T_0$, $u_s(2a)=2T_0$ y el paso 3:
+$$
+\Big[r\,u_s\,R'\Big]_a^{2a}=2a\cdot2T_0\cdot\Big(-\frac{\rho}{\pi a}\Big)-a\cdot T_0\cdot\Big(-\frac{2}{\pi a}\Big)
+=-\frac{2T_0}{\pi}\big(2\rho-1\big),
+$$
+así que
+$$
+I_s=\frac{2T_0}{\pi\lambda^2}\big(2\rho-1\big).
+$$
+
+{\bf Paso 7: la proyección de $r$} (pasos 3 y 5, S3 demostrada con B3, B4, S1, S2). Con $g=r$ se
+tiene $(rg')'=(r)'=1$. El término de borde es
+$$
+\Big[r^2R'\Big]_a^{2a}=(2a)^2\Big(-\frac{\rho}{\pi a}\Big)-a^2\Big(-\frac{2}{\pi a}\Big)=-\frac{2a}{\pi}\big(2\rho-1\big),
+$$
+y por lo tanto
+$$
+I_r=\frac{1}{\lambda^2}\left[\frac{2a}{\pi}\big(2\rho-1\big)-K_n\right],\qquad
+K_n:=\int_a^{2a}Z_0(\lambda r)\,dr=\frac1\lambda\int_{\lambda a}^{2\lambda a}Z_0(x)\,dx .
+$$
+$K_n$ no es elemental: hace falta (S3). Comprobémosla derivando
+$G(x)=xZ_0+\frac{\pi}{2}\big[(xZ_1)\,\mathbf H_0-Z_0\,(x\mathbf H_1)\big]$:
+\begin{align*}
+(xZ_0)'&\overset{\rm (B3)}{=}Z_0-xZ_1,\\
+\big[(xZ_1)\,\mathbf H_0\big]'&\overset{\rm (B4),(S1)}{=}xZ_0\,\mathbf H_0+xZ_1\Big(\frac2\pi-\mathbf H_1\Big),\\
+\big[Z_0\,(x\mathbf H_1)\big]'&\overset{\rm (B3),(S2)}{=}-Z_1\,x\mathbf H_1+Z_0\,x\mathbf H_0 .
+\end{align*}
+Restando las dos últimas, los productos con funciones de Struve se cancelan y queda
+$\frac\pi2\cdot\frac2\pi\,xZ_1=xZ_1$. Entonces $G'=Z_0-xZ_1+xZ_1=Z_0$. En los extremos $Z_0=0$, así
+que $G=\frac{\pi x}{2}Z_1\mathbf H_0$ y, con el paso 2,
+$$
+G(2\lambda a)=\frac{\pi\cdot2\lambda a}{2}\cdot\frac{\rho}{\pi\lambda a}\,\mathbf H_0(2\lambda a)=\rho\,\mathbf H_0(2\lambda a),
+\qquad
+G(\lambda a)=\frac{\pi\lambda a}{2}\cdot\frac{2}{\pi\lambda a}\,\mathbf H_0(\lambda a)=\mathbf H_0(\lambda a).
+$$
+Por lo tanto
+$$
+K_n=\frac{\rho\,\mathbf H_0(2\lambda a)-\mathbf H_0(\lambda a)}{\lambda}.
+$$
+
+{\bf Paso 8: juntar todo.} Con los pasos 6 y 7,
+$$
+\alpha I_r-I_s=\frac{1}{\lambda^2}\left[\frac2\pi\big(2\rho-1\big)\big(\alpha a-T_0\big)-\alpha K_n\right],
+$$
+y dividiendo por $N_n$ (paso 4), el factor $1/\lambda^2$ se cancela:
+\begin{align*}
+c_n&=\frac{\pi^2}{2(\rho^2-1)}\left[\frac2\pi\big(2\rho-1\big)\big(\alpha a-T_0\big)-\alpha K_n\right]\\
+&=\frac{\pi\big(2\rho_n-1\big)\big(\alpha a-T_0\big)-\dfrac{\pi^2\alpha}{2\lambda_n}\Big[\rho_n\,\mathbf H_0(2a\lambda_n)-\mathbf H_0(a\lambda_n)\Big]}{\rho_n^2-1},
+\end{align*}
+que es el resultado de la solución.
+
+{\bf Resumen: qué se usó dónde.}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paso & Resultado & Propiedades \\
+\midrule
+1 & $c_n=(\alpha I_r-I_s)/N_n$ & ortogonalidad de Sturm--Liouville \\
+2 & $Z_1(\lambda a)$, $Z_1(2\lambda a)$ & (B5) y ecuación de autovalores \\
+3 & $\frac{d}{dr}Z_0(\lambda r)$ en los bordes & (B2), (B3), regla de la cadena \\
+4 & $N_n$ & (B6), probada con (B2)--(B4) \\
+5 & identidad de Green & (B1), (B2) \\
+6 & $I_s$ & paso 5 con $(ru_s')'=0$ \\
+7 & $I_r$ y $K_n$ & paso 5; (S3), probada con (B3), (B4), (S1), (S2) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\bf Observación.} Las funciones de Struve aparecen sólo por la parte $\alpha r$ del dato inicial,
+porque $(r\cdot r')'=1$ deja la integral $\int Z_0\,dr$. Para un dato armónico ($(rg')'=0$) bastan
+los términos de borde, y para $g=r^2$ se tiene $(rg')'=4r$, que lleva a $\int rZ_0\,dr$, elemental
+por (B4): $\int x\,Z_0(x)\,dx=x\,Z_1(x)$.
+\end{respuesta}
+
+\begin{pregunta}
+¿Se puede calcular la norma $N_n=\int_a^{2a}Z_0(\lambda_nr)^2\,r\,dr$ integrando por partes, sin
+recurrir a la fórmula de Lommel (B6)?
+\end{pregunta}
+
+\begin{respuesta}
+Sí, de dos maneras. Usamos la notación y la tabla de propiedades de la
+Pregunta~\ref{q:cn}: $\lambda=\lambda_n$, $Z_\nu(x)=J_\nu(x)Y_0(\lambda a)-Y_\nu(x)J_0(\lambda a)$,
+$\rho=J_0(\lambda a)/J_0(2\lambda a)$, y $Z_0$ se anula en $x=\lambda a$ y en $x=2\lambda a$.
+
+{\bf Opción 1: por partes, con (B3) y (B4).} Con $x=\lambda r$,
+$N_n=\lambda^{-2}\int_{\lambda a}^{2\lambda a}x\,Z_0^2\,dx$. Integrando por partes con $u=Z_0^2$ y
+$dv=x\,dx$,
+$$
+\int_{\lambda a}^{2\lambda a}x\,Z_0^2\,dx
+=\Big[\frac{x^2}{2}Z_0^2\Big]_{\lambda a}^{2\lambda a}-\int_{\lambda a}^{2\lambda a}x^2Z_0Z_0'\,dx
+\overset{\rm (B3)}{=}\int_{\lambda a}^{2\lambda a}x^2Z_0Z_1\,dx .
+$$
+El término de borde se anula porque $Z_0=0$ en los dos extremos, y (B3), junto con (B2), da
+$Z_0'=-Z_1$. Ahora, por (B4), $xZ_0=(xZ_1)'$, así que el integrando es una derivada total:
+$$
+x^2Z_0Z_1=(xZ_1)\,(xZ_1)'=\frac12\Big[(xZ_1)^2\Big]' .
+$$
+Por lo tanto, usando los valores de $Z_1$ en los bordes (paso 2 de la Pregunta~\ref{q:cn}),
+$Z_1(\lambda a)=\frac{2}{\pi\lambda a}$ y $Z_1(2\lambda a)=\frac{\rho}{\pi\lambda a}$,
+$$
+N_n=\frac{1}{2\lambda^2}\Big[(xZ_1)^2\Big]_{\lambda a}^{2\lambda a}
+=\frac{1}{2\lambda^2}\Big[\frac{4\rho^2}{\pi^2}-\frac{4}{\pi^2}\Big]
+=\frac{2}{\pi^2\lambda^2}\big(\rho^2-1\big).
+$$
+Ésta es, en el fondo, la demostración de la fórmula de Lommel, especializada a funciones que se
+anulan en los extremos: el término $\frac{x^2}{2}Z_0^2$ de (B6) es justamente el término de borde
+que se anula.
+
+{\bf Opción 2: sólo con la ecuación radial (B1).} Sea $R(r)=Z_0(\lambda r)$, que por (B1) satisface
+$(rR')'=-\lambda^2rR$ (Pregunta~\ref{q:bessel0}). Multiplicando ambos
+miembros por $2rR'$,
+$$
+2\,rR'\,(rR')'=\frac{d}{dr}\big(rR'\big)^2,\qquad
+-2\lambda^2\,r^2RR'=-\lambda^2\,r^2\,(R^2)' ,
+$$
+o sea,
+$$
+\frac{d}{dr}\big(rR'\big)^2=-\lambda^2\,r^2\,(R^2)' .
+$$
+Integrando en $[a,2a]$, e integrando por partes el miembro derecho,
+$$
+\Big[(rR')^2\Big]_a^{2a}
+=-\lambda^2\left(\Big[r^2R^2\Big]_a^{2a}-2\int_a^{2a}r\,R^2\,dr\right)
+=2\lambda^2N_n ,
+$$
+porque $R(a)=R(2a)=0$. Entonces
+$$
+N_n=\frac{1}{2\lambda^2}\Big[(rR')^2\Big]_a^{2a}.
+$$
+Por el paso 3 de la Pregunta~\ref{q:cn}, $rR'=a\cdot\big(-\frac{2}{\pi a}\big)=-\frac2\pi$ en $r=a$ y
+$rR'=2a\cdot\big(-\frac{\rho}{\pi a}\big)=-\frac{2\rho}{\pi}$ en $r=2a$, y se obtiene el mismo resultado:
+$$
+N_n=\frac{1}{2\lambda^2}\Big[\frac{4\rho^2}{\pi^2}-\frac{4}{\pi^2}\Big]=\frac{2}{\pi^2\lambda^2}\big(\rho^2-1\big).
+$$
+
+{\bf Comparación.}
+\begin{itemize}
+\item La opción 1 usa las relaciones de recurrencia (B3) y (B4): es específica de las funciones de
+Bessel.
+\item La opción 2 usa sólo la ecuación diferencial. Vale para las autofunciones de
+$-(rR')'=\lambda^2rR$ con condiciones de Dirichlet, cualesquiera sean, y muestra que la norma
+depende sólo del ``flujo'' $rR'$ en las paredes. Las propiedades de Bessel entran recién al evaluar
+$R'$ en los bordes, a través de (B3) y del Wronskiano (B5) (pasos 2 y 3 de la
+Pregunta~\ref{q:cn}).
+\item Las dos son equivalentes: como $rR'=-\lambda r\,Z_1(\lambda r)=-x\,Z_1(x)$, se tiene
+$(rR')^2=(xZ_1)^2$, y las dos fórmulas finales coinciden término a término.
 \end{itemize}
 \end{respuesta}
 
