@@ -659,4 +659,119 @@ $(rR')^2=(xZ_1)^2$, y las dos fórmulas finales coinciden término a término.
 \end{itemize}
 \end{respuesta}
 
+\begin{pregunta}\label{q:borde-r}
+¿Cómo se calcula, paso a paso y explícitamente, el término de borde $\big[r\,g\,Z_0'\big]_a^{2a}$ de
+la identidad de Green (paso 5 de la Pregunta~\ref{q:cn}) para $g=r$?
+\end{pregunta}
+
+\begin{respuesta}
+Usamos la notación y la tabla de propiedades de la Pregunta~\ref{q:cn}: $\lambda=\lambda_n$,
+$\rho=J_0(\lambda a)/J_0(2\lambda a)$ y
+$$
+R(r)=Z_0(\lambda r)=J_0(\lambda r)\,Y_0(\lambda a)-Y_0(\lambda r)\,J_0(\lambda a).
+$$
+En la identidad de Green la prima es la derivada respecto de $r$: $Z_0'$ significa
+$\frac{d}{dr}Z_0(\lambda r)=R'(r)$, {\em no} la derivada de $Z_0$ respecto de su argumento $x$.
+Las dos difieren en un factor $\lambda$ (regla de la cadena), y confundirlas cambia el resultado.
+
+{\bf Paso 1: especializar a $g=r$.} Con $g=r$ se tiene $r\,g=r^2$, y el corchete es ``valor en
+el borde superior menos valor en el borde inferior'':
+$$
+\Big[r\,g\,R'\Big]_a^{2a}=\Big[r^2R'(r)\Big]_a^{2a}=(2a)^2R'(2a)-a^2R'(a)=4a^2R'(2a)-a^2R'(a).
+$$
+Hacen falta dos números: la pendiente de la autofunción en cada pared.
+
+{\bf Paso 2: derivar $R$} (B3 y regla de la cadena). Los coeficientes $Y_0(\lambda a)$ y
+$J_0(\lambda a)$ son {\em constantes}: no dependen de $r$ y no se derivan. Por la regla de la
+cadena y (B3),
+$$
+\frac{d}{dr}J_0(\lambda r)=\lambda\,J_0'(\lambda r)=-\lambda\,J_1(\lambda r),\qquad
+\frac{d}{dr}Y_0(\lambda r)=\lambda\,Y_0'(\lambda r)=-\lambda\,Y_1(\lambda r),
+$$
+así que
+$$
+R'(r)=-\lambda\Big[J_1(\lambda r)\,Y_0(\lambda a)-Y_1(\lambda r)\,J_0(\lambda a)\Big]=-\lambda\,Z_1(\lambda r).
+$$
+
+{\bf Paso 3: la pared interior, $r=a$} (B5). Poniendo $r=a$, todos los argumentos valen $\lambda a$:
+$$
+R'(a)=-\lambda\Big[J_1(\lambda a)\,Y_0(\lambda a)-Y_1(\lambda a)\,J_0(\lambda a)\Big].
+$$
+El corchete es exactamente el Wronskiano (B5) en $x=\lambda a$, que vale $\frac{2}{\pi\lambda a}$.
+Entonces
+$$
+R'(a)=-\lambda\cdot\frac{2}{\pi\lambda a}=-\frac{2}{\pi a},
+\qquad
+a^2R'(a)=-\frac{2a}{\pi}.
+$$
+El factor $\lambda$ se cancela: la pendiente en la pared interior es la misma para todos los modos.
+
+{\bf Paso 4: la pared exterior, $r=2a$} (ecuación de autovalores y B5). Poniendo $r=2a$,
+$$
+R'(2a)=-\lambda\Big[J_1(2\lambda a)\,Y_0(\lambda a)-Y_1(2\lambda a)\,J_0(\lambda a)\Big].
+$$
+Ahora los argumentos están mezclados ($2\lambda a$ y $\lambda a$), y (B5) no se aplica tal cual.
+Usamos la ecuación de autovalores $Z_0(2\lambda a)=0$:
+$$
+J_0(2\lambda a)\,Y_0(\lambda a)-Y_0(2\lambda a)\,J_0(\lambda a)=0 .
+$$
+Dividiendo por $J_0(2\lambda a)\neq0$,
+$$
+Y_0(\lambda a)=\frac{J_0(\lambda a)}{J_0(2\lambda a)}\,Y_0(2\lambda a)=\rho\,Y_0(2\lambda a),
+\qquad
+J_0(\lambda a)=\rho\,J_0(2\lambda a)\ \ \text{(definición de $\rho$)}.
+$$
+Sustituyendo en el corchete, $\rho$ sale como factor común y quedan todos los argumentos iguales a
+$2\lambda a$:
+$$
+R'(2a)=-\lambda\rho\Big[J_1(2\lambda a)\,Y_0(2\lambda a)-Y_1(2\lambda a)\,J_0(2\lambda a)\Big]
+\overset{\rm (B5)}{=}-\lambda\rho\cdot\frac{2}{\pi\cdot2\lambda a}=-\frac{\rho}{\pi a},
+$$
+y
+$$
+4a^2R'(2a)=4a^2\Big(-\frac{\rho}{\pi a}\Big)=-\frac{4a\rho}{\pi}.
+$$
+
+{\bf Paso 5: restar.} Con los pasos 3 y 4 en el paso 1,
+$$
+\Big[r^2R'\Big]_a^{2a}=-\frac{4a\rho}{\pi}-\Big(-\frac{2a}{\pi}\Big)
+=-\frac{2a}{\pi}\big(2\rho-1\big)
+=-\frac{2a}{\pi}\,\frac{2J_0(\lambda_na)-J_0(2\lambda_na)}{J_0(2\lambda_na)} .
+$$
+Su contribución a $I_r$ en la identidad de Green es
+$-\frac{1}{\lambda^2}\big[r^2R'\big]_a^{2a}=\frac{2a}{\pi\lambda^2}\big(2\rho-1\big)$, que es el primer
+término del paso 7 de la Pregunta~\ref{q:cn}.
+
+{\bf Controles.}
+\begin{itemize}
+\item {\em Dimensiones.} $R$ es adimensional, $R'$ tiene unidades de $1/\text{longitud}$, y
+$r^2R'$ tiene unidades de longitud, como $\frac{2a}{\pi}$.
+\item {\em Fórmula general.} Los pasos 3 y 4 dicen que el ``flujo'' $rR'$ vale $-\frac2\pi$ en
+$r=a$ y $-\frac{2\rho}{\pi}$ en $r=2a$. Para cualquier $g$,
+$$
+\Big[r\,g\,R'\Big]_a^{2a}=-\frac{2}{\pi}\Big[\rho\,g(2a)-g(a)\Big].
+$$
+Con $g=r$ da $-\frac2\pi(2a\rho-a)$, como arriba. Con $g=u_s$ da $-\frac{2T_0}{\pi}(2\rho-1)$, el
+paso 6 de la Pregunta~\ref{q:cn}. Los dos resultados tienen la misma forma porque $r$ y $u_s$ valen
+el doble en $r=2a$ que en $r=a$.
+\item {\em Valores numéricos} (con $a=1$, comprobados además derivando $R$ numéricamente):
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ & $a\lambda_n$ & $\rho_n$ & $a\,R'(a)$ & $a\,R'(2a)$ & $\big[r^2R'\big]_a^{2a}/a$ \\
+\midrule
+1 & $3{,}1230$ & $-1{,}4084$ & $-0{,}6366$ & $\phantom{-}0{,}4483$ & $\phantom{-}2{,}4299$ \\
+2 & $6{,}2734$ & $\phantom{-}1{,}4126$ & $-0{,}6366$ & $-0{,}4497$ & $-1{,}1620$ \\
+3 & $9{,}4182$ & $-1{,}4135$ & $-0{,}6366$ & $\phantom{-}0{,}4499$ & $\phantom{-}2{,}4363$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+La pendiente en $r=a$ es siempre $-2/\pi\approx-0{,}6366$ (paso 3). En $r=2a$ el signo alterna con
+$n$: el modo $n$ tiene $n-1$ nodos interiores. Para $n$ grande, $a\lambda_n\approx n\pi$, y la
+asintótica $J_0(x)\approx\sqrt{2/(\pi x)}\cos(x-\pi/4)$ da $\rho_n\approx(-1)^n\sqrt2$, de acuerdo
+con la tabla.
+\end{itemize}
+\end{respuesta}
+
 \end{document}
