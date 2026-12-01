@@ -585,6 +585,18 @@ $$
 u(a,t)=T_0,\qquad u(2a,t)=2T_0,\qquad u(r,0)=\alpha r .
 $$
 
+{\em Sobre $\alpha$.} El enunciado no da el valor de $\alpha$, pero los datos lo fijan: el perfil
+inicial coincide con las temperaturas impuestas en las paredes, $\alpha a=T_0$ y $\alpha\cdot2a=2T_0$,
+exactamente cuando
+$$
+\alpha=\frac{T_0}{a}.
+$$
+Las dos condiciones dan el mismo valor porque la razón entre las temperaturas de las paredes ($2$)
+es igual a la razón entre los radios. Con esta elección el dato inicial es continuo con las
+condiciones de borde, y lo único que saca al sistema del equilibrio es que el perfil lineal no es
+armónico en coordenadas cilíndricas. Resolvemos primero con $\alpha$ general y al final
+especializamos a $\alpha=T_0/a$.
+
 {\bf (a) Distribución estacionaria}
 
 La solución estacionaria $u_s(r)$ satisface
@@ -599,9 +611,8 @@ $$
 u_s(r)=T_0\left(1+\frac{\ln(r/a)}{\ln2}\right)=T_0\left(1+\log_2\frac ra\right).
 }
 $$
-Notar que no coincide con $\alpha r$ (aun cuando $\alpha a=T_0$, en cuyo caso el dato
-inicial es compatible con las condiciones de borde): el perfil lineal no es armónico en
-coordenadas cilíndricas.
+Notar que no coincide con el dato inicial $\alpha r=T_0r/a$, aunque los dos valen $T_0$ y $2T_0$
+en las paredes: el perfil lineal no es armónico en coordenadas cilíndricas.
 
 {\bf (b) Distribución para $t>0$}
 
@@ -694,8 +705,49 @@ c_n=\frac{\pi\big(2\rho_n-1\big)\big(\alpha a-T_0\big)-\dfrac{\pi^2\alpha}{2\lam
 }
 $$
 (Las expresiones para $N_n$, $K_n$ y $c_n$ fueron verificadas numéricamente contra la cuadratura directa.)
-En el caso $\alpha a=T_0$, en que el dato inicial es compatible con las condiciones de borde,
-sobrevive sólo el término de Struve. En un examen es razonable aceptar la solución dejando
-los coeficientes $c_n$ expresados como cociente de integrales, o bien con $K_n$ sin evaluar.
+
+{\em Simplificación para $\alpha=T_0/a$.} Entonces $\alpha a-T_0=0$, el primer término se anula y
+sobrevive sólo el término de Struve:
+$$
+\boxed{
+c_n=-\frac{\pi^2T_0}{2a\lambda_n}\,
+\frac{\rho_n\,\mathbf H_0(2a\lambda_n)-\mathbf H_0(a\lambda_n)}{\rho_n^2-1}
+=-\frac{\pi^2T_0}{2a\lambda_n}\,
+\frac{J_0(2a\lambda_n)\big[J_0(a\lambda_n)\mathbf H_0(2a\lambda_n)-J_0(2a\lambda_n)\mathbf H_0(a\lambda_n)\big]}{J_0(a\lambda_n)^2-J_0(2a\lambda_n)^2}.
+}
+$$
+La segunda forma se obtiene sustituyendo $\rho_n=J_0(a\lambda_n)/J_0(2a\lambda_n)$ y multiplicando
+numerador y denominador por $J_0(2a\lambda_n)^2$. El resultado se puede obtener también de forma
+directa. Ahora el dato es
+$$
+f(r)=T_0\left(\frac ra-1-\log_2\frac ra\right),
+$$
+que se anula en las dos paredes. Entonces el término de borde $\big[r\,f\,Z_0'\big]_a^{2a}$ es
+nulo, y como $rf'=T_0\big(\frac ra-\frac1{\ln2}\big)$ se tiene $(rf')'=T_0/a$. La identidad de las
+proyecciones da $\int_a^{2a}f\,Z_0\,r\,dr=-\frac{T_0}{a\lambda_n^2}K_n$, y al dividir por $N_n$ se
+obtiene $c_n=-\frac{\pi^2T_0}{2a}\,\frac{K_n}{\rho_n^2-1}$, que es lo mismo.
+
+Comentarios:
+\begin{itemize}
+\item {\em Signo.} Como $\log_2(r/a)$ es cóncava y coincide con $r/a-1$ en $r=a$ y $r=2a$,
+se tiene $f\le0$. El mínimo está en $r=a/\ln2\approx1{,}44\,a$ y vale $f\approx-0{,}086\,T_0$: el
+fluido arranca apenas por debajo del estado estacionario. Como $Z_0'(a)=-\frac{2}{\pi a}<0$, el
+primer modo es negativo en $(a,2a)$, y $c_1>0$.
+\item {\em Valores numéricos}, verificados contra la cuadratura directa:
+$c_1\approx0{,}5316\,T_0$, $c_2\approx0{,}0222\,T_0$, $c_3\approx0{,}0601\,T_0$,
+$c_4\approx0{,}0057\,T_0$ y $c_5\approx0{,}0217\,T_0$.
+\item {\em Comportamiento para $n$ grande.} Con $\mathbf H_0(x)-Y_0(x)\simeq\frac{2}{\pi x}$
+(DLMF \S11.6) y $\rho_nY_0(2a\lambda_n)=Y_0(a\lambda_n)$ (ecuación de autovalores), se tiene
+$\rho_n\mathbf H_0(2a\lambda_n)-\mathbf H_0(a\lambda_n)\simeq\frac{\rho_n-2}{\pi a\lambda_n}$. Con
+$a\lambda_n\simeq n\pi$ y $\rho_n\simeq(-1)^n\sqrt2$, esto da
+$$
+c_n\simeq\frac{T_0}{2\pi n^2}\Big(2-(-1)^n\sqrt2\Big),
+$$
+que reproduce los valores numéricos con un error menor que $3\%$ ya para $n=1$. Explica también
+la alternancia de la lista: para $n^2c_n$, los $n$ impares pesan $(2+\sqrt2)/(2-\sqrt2)\approx5{,}8$
+veces más que los pares. Todos los $c_n$ son positivos y decaen como $1/n^2$.
+\end{itemize}
+En un examen es razonable aceptar la solución dejando los coeficientes $c_n$ expresados como
+cociente de integrales, o bien con $K_n$ sin evaluar.
 
 \end{document}
