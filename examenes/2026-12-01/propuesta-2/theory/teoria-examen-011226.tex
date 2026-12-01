@@ -52,7 +52,8 @@ métrica inducida, símbolos de Christoffel y operador de Laplace--Beltrami; (2)
 escalares de primer orden y método de las características; (3) problemas de Sturm--Liouville y
 separación de variables para la ecuación de ondas en un medio inhomogéneo; (4) ecuación del
 calor en coordenadas cilíndricas, solución estacionaria y funciones de Bessel. Incluye además
-una sección sobre teoría de distribuciones, que da sentido preciso a la delta de Dirac usada en
+una sección sobre la transformada de Fourier y su uso para resolver EDPs en dominios no acotados,
+otra sobre teoría de distribuciones, que da sentido preciso a la delta de Dirac usada en
 las funciones de Green y en las relaciones de completitud, otra sobre el lema de Jordan y el
 cálculo de integrales por residuos, y otra sobre la forma canónica de Jordan y el cálculo de
 exponenciales de matrices.
@@ -814,6 +815,261 @@ $1$ en lugar de $w$ da coeficientes incorrectos.
 \end{observacion}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformada de Fourier}
+\label{sec:fourier}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+En un dominio acotado, la separación de variables lleva a {\em series} de autofunciones, porque
+el espectro es discreto. En todo $\RR$, o en una semirrecta, el espectro es continuo
+(Pregunta~\ref{preg:cuantizacion}) y la serie pasa a ser una {\em integral}: la transformada de
+Fourier. La idea central es que las exponenciales $e^{ikx}$ son autofunciones de $d/dx$, con
+autovalor $ik$, y por lo tanto de todo operador lineal con coeficientes constantes. La
+transformada {\em diagonaliza} esos operadores: derivar pasa a ser multiplicar, y una EDP
+lineal con coeficientes constantes pasa a ser una EDO para cada $k$.
+
+\subsection{De la serie a la integral}
+
+En $[-L/2,L/2]$ con condiciones periódicas, $f=\sum_nc_ne^{ik_nx}$, con $k_n=2\pi n/L$ y
+$c_n=\frac1L\int_{-L/2}^{L/2}f\,e^{-ik_nx}dx$. Llamando $\hat f(k_n)=Lc_n$ y
+$\Delta k=k_{n+1}-k_n=2\pi/L$,
+$$
+f(x)=\sum_n\frac{\Delta k}{2\pi}\,\hat f(k_n)\,e^{ik_nx}
+\ \xrightarrow[L\to\infty]{}\ \frac1{2\pi}\int_{-\infty}^\infty\hat f(k)\,e^{ikx}\,dk ,
+\qquad \hat f(k)=\int_{-\infty}^\infty f(x)\,e^{-ikx}\,dx .
+$$
+
+\subsection{Definición y convenciones}
+
+\begin{definicion}
+Para $f\in L^1(\RR)$,
+$$
+\boxed{\hat f(k)=\mathcal F[f](k)=\int_{-\infty}^\infty f(x)\,e^{-ikx}\,dx,\qquad
+f(x)=\mathcal F^{-1}[\hat f](x)=\frac1{2\pi}\int_{-\infty}^\infty\hat f(k)\,e^{ikx}\,dk .}
+$$
+\end{definicion}
+
+Es la convención de todo este apunte, incluida la Sección~\ref{sec:distribuciones}. Hay otras en
+uso, y {\em las tablas de transformadas permitidas en el examen pueden usar otra}:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+convención & directa & inversa\\
+\midrule
+este apunte (física, EDP) & $\int f\,e^{-ikx}dx$ & $\frac1{2\pi}\int\hat f\,e^{ikx}dk$\\
+simétrica (mecánica cuántica) & $\frac1{\sqrt{2\pi}}\int f\,e^{-ikx}dx$ & $\frac1{\sqrt{2\pi}}\int\hat f\,e^{ikx}dk$\\
+frecuencia ordinaria (señales) & $\int f\,e^{-2\pi i\nu x}dx$ & $\int\hat f\,e^{2\pi i\nu x}d\nu$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Para pasar de una a otra se reescala ($k=2\pi\nu$) y se corrige el factor $\sqrt{2\pi}$. También
+cambia el signo del exponente según el autor ($e^{+ikx}$ en la directa), lo que equivale a
+$k\to-k$. Un control rápido: en cualquier convención, $\hat f(0)$ es proporcional a $\int f$.
+
+\subsection{Existencia e inversión}
+
+\begin{itemize}
+\item {\bf $L^1$.} Si $f\in L^1$, entonces $\hat f$ es continua y acotada,
+$|\hat f(k)|\le\|f\|_1$, y $\hat f(k)\to0$ para $|k|\to\infty$ (lema de Riemann--Lebesgue). En
+general $\hat f\notin L^1$. Por ejemplo, la transformada de un pulso rectangular es
+$2\sin(ka)/k$.
+\item {\bf Inversión.} Si $f,\hat f\in L^1$, la fórmula de inversión vale en casi todo punto, y
+en todo punto si $f$ es continua. Si $f$ es suave a trozos con saltos, la integral inversa,
+entendida como $\lim_{K\to\infty}\int_{-K}^K$, converge en cada salto al {\em promedio}
+$\frac12[f(x^+)+f(x^-)]$, igual que la serie de Fourier.
+\item {\bf $L^2$ (Plancherel).} $\mathcal F$ se extiende a $L^2$ y, salvo el factor $2\pi$, es
+unitaria:
+$$
+\int|f|^2dx=\frac1{2\pi}\int|\hat f|^2dk,\qquad
+\int f\,\bar g\,dx=\frac1{2\pi}\int\hat f\,\overline{\hat g}\,dk\quad\text{(Parseval)}.
+$$
+Es el análogo de $\int|f|^2=L\sum|c_n|^2$ para series. Físicamente, la energía se reparte
+entre los números de onda.
+\item {\bf $\mathcal S'$.} Para $\delta$, constantes, $e^{ik_0x}$, $\operatorname{sgn}x$, etc.,
+que no están en $L^1$ ni en $L^2$, la transformada se define por dualidad
+(Sección~\ref{sec:distribuciones}).
+\end{itemize}
+
+\subsection{Propiedades}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& $f(x)$ & $\hat f(k)$\\
+\midrule
+traslación & $f(x-a)$ & $e^{-ika}\hat f(k)$\\
+modulación & $e^{ik_0x}f(x)$ & $\hat f(k-k_0)$\\
+escala & $f(ax)$, $a\neq0$ & $\frac1{|a|}\hat f(k/a)$\\
+derivada & $f^{(n)}(x)$ & $(ik)^n\hat f(k)$\\
+multiplicación por $x$ & $x\,f(x)$ & $i\,\hat f'(k)$\\
+convolución & $(f*g)(x)=\int f(x-y)g(y)\,dy$ & $\hat f(k)\,\hat g(k)$\\
+producto & $f(x)\,g(x)$ & $\frac1{2\pi}(\hat f*\hat g)(k)$\\
+conjugación & $\overline{f(x)}$ & $\overline{\hat f(-k)}$\\
+dualidad & $\hat f(x)$ & $2\pi f(-k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las dos más usadas se demuestran en una línea:
+\begin{itemize}
+\item {\em derivada}: integrando por partes, con $f\to0$ en $\pm\infty$,
+$\int f'e^{-ikx}dx=-\int f\,(-ik)e^{-ikx}dx=ik\hat f$;
+\item {\em convolución}: por Fubini y con $z=x-y$,
+$$
+\iint f(x-y)g(y)e^{-ikx}dy\,dx=\int f(z)e^{-ikz}dz\int g(y)e^{-iky}dy .
+$$
+\end{itemize}
+Consecuencias: si $f$ es real, $\hat f(-k)=\overline{\hat f(k)}$. Si además es par, $\hat f$ es
+real y par (transformada coseno); si es impar, $\hat f$ es imaginaria e impar (transformada
+seno). Cuanto más suave es $f$, más rápido decae $\hat f$: si $f\in C^n$ con derivadas
+integrables, $\hat f=o(|k|^{-n})$. Un salto produce una cola $\sim1/k$; un pico, $\sim1/k^2$.
+
+\subsection{Tabla básica}
+
+Con $a,\sigma>0$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$f(x)$ & $\hat f(k)$\\
+\midrule
+$e^{-x^2/2\sigma^2}$ & $\sigma\sqrt{2\pi}\,e^{-\sigma^2k^2/2}$\\
+$e^{-a|x|}$ & $\dfrac{2a}{a^2+k^2}$\\[2mm]
+$\dfrac{1}{x^2+a^2}$ & $\dfrac\pi a\,e^{-a|k|}$\\[2mm]
+$H(x)\,e^{-ax}$ & $\dfrac1{a+ik}$\\[2mm]
+$\mathbf 1_{[-a,a]}(x)$ & $\dfrac{2\sin ka}{k}$\\[2mm]
+$\delta(x-x_0)$ & $e^{-ikx_0}$\\
+$1$ & $2\pi\,\delta(k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\bf La gaussiana, usando sólo las propiedades.} $g=e^{-x^2/2\sigma^2}$ cumple
+$g'=-\frac{x}{\sigma^2}g$. Transformando con las reglas de la derivada y de la multiplicación por
+$x$, $ik\hat g=-\frac{i}{\sigma^2}\hat g'$, es decir $\hat g'=-\sigma^2k\,\hat g$. Así,
+$\hat g=\hat g(0)\,e^{-\sigma^2k^2/2}$ con $\hat g(0)=\int g=\sigma\sqrt{2\pi}$. Una gaussiana
+angosta en $x$ es ancha en $k$, y viceversa.
+
+{\bf Principio de incertidumbre.} Con
+$(\Delta x)^2=\int x^2|f|^2dx\big/\int|f|^2dx$ y
+$(\Delta k)^2=\int k^2|\hat f|^2dk\big/\int|\hat f|^2dk$ (centrados en $0$),
+$$
+\Delta x\,\Delta k\ge\frac12 ,
+$$
+con igualdad sólo para gaussianas. Se demuestra con Cauchy--Schwarz aplicado a $xf$ y $f'$,
+usando Plancherel y la regla de la derivada. Un pulso de duración $T$ tiene un ancho de banda
+$\gtrsim1/T$; en mecánica cuántica, con $p=\hbar k$, es la relación de Heisenberg.
+
+\subsection{Resolución de EDPs en todo $\RR$}
+
+{\bf Receta.} (1) Transformar en $x$: $\partial_x\to ik$. (2) Resolver la EDO en $t$ (o en otra
+variable) para cada $k$ fijo, con los datos transformados. (3) Antitransformar, en general
+reconociendo un producto como convolución.
+
+\begin{ejemplo}[Transporte con decaimiento]
+$u_t+vu_x+au=0$, $u(x,0)=f$. Transformando, $\hat u_t+(ivk+a)\hat u=0$, de donde
+$\hat u=\hat f(k)\,e^{-ikvt}\,e^{-at}$. Por la regla de traslación,
+$$
+u(x,t)=f(x-vt)\,e^{-at},
+$$
+el mismo resultado que con características (Sección~\ref{sec:primer-orden}). Cada componente
+de Fourier se traslada con la misma velocidad $v$: no hay dispersión.
+\end{ejemplo}
+
+\begin{ejemplo}[Calor en la recta]
+$u_t=\kappa u_{xx}$, $u(x,0)=f$. Se obtiene $\hat u_t=-\kappa k^2\hat u$, y entonces
+$\hat u=\hat f(k)\,e^{-\kappa k^2t}$. Por la tabla (gaussiana con $\sigma^2=2\kappa t$) y la
+convolución,
+$$
+\boxed{u(x,t)=\int_{-\infty}^\infty K_t(x-y)\,f(y)\,dy,\qquad
+K_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}\,e^{-x^2/4\kappa t}.}
+$$
+Se lee en $\hat u$:
+\begin{itemize}
+\item los números de onda altos se amortiguan como $e^{-\kappa k^2t}$, así que la solución es
+$C^\infty$ para $t>0$ (efecto regularizante);
+\item $\hat u(0,t)=\hat f(0)$: el calor total $\int u\,dx$ se conserva;
+\item $K_t>0$ en todo $x$: el calor se propaga con velocidad infinita;
+\item $K_t\to\delta$ cuando $t\to0^+$ (Sección~\ref{sec:distribuciones}).
+\end{itemize}
+Entre cilindros (Sección~\ref{sec:calor}) el dominio es acotado, y en lugar de una integral en
+$k$ se obtiene una serie en los $k_n$ discretos.
+\end{ejemplo}
+
+\begin{ejemplo}[Ondas y Klein--Gordon: dispersión]
+$w_{tt}=c^2(w_{xx}-\gamma^2w)$, con $w(x,0)=f$ y $w_t(x,0)=g$. Se obtiene
+$\hat w_{tt}=-\omega(k)^2\hat w$, con la relación de dispersión $\omega(k)=c\sqrt{k^2+\gamma^2}$
+(Sección~\ref{sec:ondas}), y
+$$
+\hat w(k,t)=\hat f(k)\cos\omega(k)t+\hat g(k)\,\frac{\sin\omega(k)t}{\omega(k)} .
+$$
+\begin{itemize}
+\item Para $\gamma=0$, $\omega=c|k|$. Escribiendo
+$\cos ckt=\frac12(e^{ickt}+e^{-ickt})$, la regla de traslación da
+$\frac12[f(x+ct)+f(x-ct)]$. Como $\frac{\sin ckt}{ck}$ es la transformada de
+$\frac1{2c}\mathbf 1_{[-ct,ct]}$, el segundo término es $\frac1{2c}\int_{x-ct}^{x+ct}g$. En
+conjunto se obtiene la fórmula de d'Alembert.
+\item Para $\gamma>0$, cada componente viaja con su propia velocidad de fase $\omega/k$. Los
+paquetes se mueven con la {\em velocidad de grupo} $d\omega/dk=c^2k/\omega<c$ y se ensanchan: es
+la dispersión.
+\end{itemize}
+\end{ejemplo}
+
+\begin{ejemplo}[Laplace en el semiplano]
+$u_{xx}+u_{yy}=0$ en $y>0$, con $u(x,0)=f$ y $u$ acotada. Se obtiene $\hat u_{yy}=k^2\hat u$.
+Las soluciones son $e^{\pm|k|y}$, y la acotación elimina la creciente:
+$\hat u=\hat f(k)\,e^{-|k|y}$. Por la tabla ($1/(x^2+a^2)$ con $a=y$),
+$$
+u(x,y)=\frac1\pi\int_{-\infty}^\infty\frac{y}{(x-x')^2+y^2}\,f(x')\,dx' ,
+$$
+la fórmula de Poisson del semiplano. Aquí la condición en $y\to\infty$ hace el papel de la
+segunda condición de contorno.
+\end{ejemplo}
+
+\subsection{Semirrecta: transformadas seno y coseno}
+
+En $x>0$, una condición en $x=0$ se incorpora extendiendo $f$ de forma impar (Dirichlet) o par
+(Neumann). Así se obtienen
+\begin{align*}
+F_s(k)&=\int_0^\infty f(x)\sin kx\,dx, & f(x)&=\frac2\pi\int_0^\infty F_s(k)\sin kx\,dk,\\
+F_c(k)&=\int_0^\infty f(x)\cos kx\,dx, & f(x)&=\frac2\pi\int_0^\infty F_c(k)\cos kx\,dk .
+\end{align*}
+Son el análogo continuo de las series de senos y cosenos. Integrando por partes dos veces,
+$$
+\boxed{F_s[f'']=-k^2F_s[f]+k\,f(0),\qquad F_c[f'']=-k^2F_c[f]-f'(0).}
+$$
+Por lo tanto la transformada seno es la adecuada cuando se conoce $f(0)$, y la coseno cuando se
+conoce $f'(0)$. Por ejemplo, el calor en $x>0$ con $u(0,t)=0$ da, vía la extensión impar, el
+{\em método de imágenes}:
+$u=\int_0^\infty\big[K_t(x-y)-K_t(x+y)\big]f(y)\,dy$.
+
+\subsection{Relación con Laplace y causalidad}
+
+Si $f(t)=0$ para $t<0$ (señal causal), entonces
+$\hat f(\Omega)=\int_0^\infty f(t)e^{-i\Omega t}dt$ es la transformada de Laplace
+$\tilde f(s)=\int_0^\infty f\,e^{-st}dt$ evaluada en $s=i\Omega$. Laplace tiene dos ventajas: el
+factor $e^{-\sigma t}$ permite transformar funciones que crecen, y la regla
+$\widetilde{f'}=s\tilde f-f(0)$ incorpora los datos iniciales. Su inversión (Bromwich) es una
+integral de Fourier sobre la recta $\operatorname{Re}s=\sigma$, que se calcula por residuos
+(Sección~\ref{sec:lema-jordan}).
+
+Además, si $f$ es causal y acotada, $\hat f(\Omega)$ se extiende analíticamente al semiplano
+$\operatorname{Im}\Omega<0$, porque $|e^{-i\Omega t}|=e^{t\operatorname{Im}\Omega}$ decae allí
+para $t>0$. Recíprocamente, si $\hat f$ es analítica en ese semiplano, con decaimiento adecuado,
+el lema de Jordan da $f=0$ para $t<0$. Ésa es la razón por la que en la
+Sección~\ref{sec:lema-jordan} la causalidad de $G$ se lee en la posición de los polos (todos en
+$\operatorname{Im}\Omega>0$). Llevada a la parte real e imaginaria de $\hat f$ sobre el eje real,
+es la base de las relaciones de Kramers--Kronig.
+
+\subsection{Varias dimensiones}
+
+En $\RR^n$, $\hat f(\mathbf k)=\int f(\mathbf x)e^{-i\mathbf k\cdot\mathbf x}d^nx$ e inversa
+$(2\pi)^{-n}\int\hat f\,e^{i\mathbf k\cdot\mathbf x}d^nk$. Las reglas son las mismas componente a
+componente: $\nabla\to i\mathbf k$ y $\Delta\to-|\mathbf k|^2$. Así, la ecuación de Poisson
+$-\Delta u=f$ da $\hat u=\hat f/|\mathbf k|^2$, y la antitransformada de $1/|\mathbf k|^2$ en
+$\RR^3$ es $\frac{1}{4\pi|\mathbf x|}$, la solución fundamental de la
+Sección~\ref{sec:distribuciones}. Para funciones radiales, la transformada en $\RR^2$ se reduce a
+una transformada de Hankel con $J_0$ (Sección~\ref{sec:bessel}):
+$\hat f(k)=2\pi\int_0^\infty f(r)J_0(kr)\,r\,dr$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Teoría de distribuciones}
 \label{sec:distribuciones}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1138,7 +1394,7 @@ Como $\mathcal D\subset\mathcal S$, se tiene $\mathcal S'\subset\mathcal D'$. So
 funciones con crecimiento a lo sumo polinomial, todas las $L^p$, $\delta$ y sus derivadas,
 $\operatorname{VP}\frac1x$, y toda distribución con soporte compacto. No lo es $e^{x}$.
 
-Con la convención $\hat\varphi(k)=\int\varphi(x)\,e^{-ik\cdot x}\,d^nx$ e inversa
+Con la convención de la Sección~\ref{sec:fourier}, $\hat\varphi(k)=\int\varphi(x)\,e^{-ik\cdot x}\,d^nx$ e inversa
 $\varphi(x)=(2\pi)^{-n}\int\hat\varphi(k)\,e^{ik\cdot x}\,d^nk$, la transformada es una
 biyección continua de $\mathcal S$ en $\mathcal S$. Por Fubini,
 $\int\hat f\varphi=\int f\hat\varphi$, lo que motiva
@@ -2864,7 +3120,7 @@ acotado con coeficientes regulares, o algo que haga sus veces.
 \item {\em Dominio infinito.} En $-y''=\lambda y$ sobre $\RR$, para todo $\lambda=k^2\ge0$ las
 soluciones $e^{\pm ikx}$ son acotadas, pero no de cuadrado integrable. Pedir acotación en
 $\pm\infty$ no restringe nada, y el espectro es {\em continuo}, $[0,\infty)$: la serie de Fourier
-pasa a ser la integral de Fourier. Como límite: en $[0,L]$,
+pasa a ser la integral de Fourier (Sección~\ref{sec:fourier}). Como límite: en $[0,L]$,
 $\lambda_{n+1}-\lambda_n=\pi^2(2n+1)/L^2\to0$ cuando $L\to\infty$.
 \item {\em Extremos singulares.} Si $p$ o $w$ se anulan en un extremo (Bessel en $r=0$, Legendre
 en $x=\pm1$), allí no se impone $\mathcal B_ay=0$. Pero de las dos soluciones sólo una es
