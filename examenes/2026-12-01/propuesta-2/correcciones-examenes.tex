@@ -172,12 +172,12 @@ condiciones de borde, la conclusión es que falta una solución, no que hay que 
 \end{respuesta}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Alumno 2 (Problema 4)}
+\section{Alumna 2 (Problema 4)}
 \label{sec:alumno2}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{pregunta}\label{q:a2-euler}
-El alumno determina la solución estacionaria resolviendo $R'/r+R''=0$, y para eso multiplica la
+La alumna determina la solución estacionaria resolviendo $R'/r+R''=0$, y para eso multiplica la
 ecuación por $r^2$. ¿Es correcto?
 \end{pregunta}
 
@@ -203,7 +203,7 @@ $$
 que es lo mismo que en la solución. Alternativamente, el cambio $r=e^s$ convierte la ecuación en
 $R_{ss}=0$, de donde $R=A+Bs=A+B\ln r$.
 
-{\bf Qué revisar.} El punto delicado es la raíz doble. Si el alumno sólo obtiene $R=r^0=\text{cte}$ y
+{\bf Qué revisar.} El punto delicado es la raíz doble. Si la alumna sólo obtiene $R=r^0=\text{cte}$ y
 olvida el $\ln r$, no puede cumplir $u(a)=T_0$ y $u(2a)=2T_0$ a la vez, y el error está ahí. Si
 llega a $A+B\ln r$ e impone las condiciones de borde, obtiene $u_s=T_0\big(1+\log_2(r/a)\big)$ y el
 ítem está bien.
@@ -212,6 +212,68 @@ llega a $A+B\ln r$ e impone las condiciones de borde, obtiene $u_s=T_0\big(1+\lo
 $rR''+R'=(rR')'=0$. Entonces $rR'=B$ y $R=A+B\ln r$, en dos líneas y sin pasar por la ecuación
 indicial. Las dos vías son correctas. La de $r^2$ usa la técnica general de las ecuaciones de
 Euler, que es la misma que aparece en el problema de Sturm--Liouville del examen.
+\end{respuesta}
+
+\begin{pregunta}\label{q:a2-disco}
+La alumna comete el mismo error que el Alumno~1: supone $R(r)\propto J_0(\lambda r)$, descartando
+$Y_0$. Razona que los $\lambda_n$ quedan determinados por $J_0(2a\lambda_n)=0$, es decir
+$\lambda_n=\alpha_n/(2a)$ con $\alpha_n$ la $n$-ésima raíz de $J_0$, y propone
+$$
+v(r,t)=\sum_nc_n\,J_0\Big(\frac{\alpha_nr}{2a}\Big)\,e^{-\kappa\lambda_nt}.
+$$
+¿Qué se puede decir de este razonamiento?
+\end{pregunta}
+
+\begin{respuesta}
+Es internamente más coherente que el del Alumno~1, pero impone sólo una de las dos condiciones de
+borde: lo que resuelve es, en realidad, el problema de un disco macizo de radio $2a$.
+
+{\bf Lo que está bien.} Hay una sola familia de autovalores, y $J_0(\alpha_nr/(2a))=J_0(\lambda_nr)$
+es consistente con $\lambda_n=\alpha_n/(2a)$. Cada modo resuelve la ecuación radial
+$(rR')'=-\lambda_n^2rR$, la estructura ``autofunción $\times$ exponencial'' es la de separación de
+variables, y aparece $\kappa$. La condición en $r=2a$ se cumple: $v(2a,t)=0$.
+
+{\bf 1. Falla la condición en la pared interior.} Debe valer $v(a,t)=0$ para todo $t>0$, pero cada
+modo vale en $r=a$
+$$
+J_0\Big(\frac{\alpha_n}{2}\Big)\neq0 .
+$$
+Para $n=1,\dots,6$ los valores son $0{,}67$, $-0{,}17$, $-0{,}36$, $0{,}12$, $0{,}27$, $-0{,}10$. En
+general nunca es cero: $J_0(\alpha_n/2)=0$ exigiría $\alpha_n/2=\alpha_m$, o sea $\alpha_n=2\alpha_m$,
+que es la misma imposibilidad de la Pregunta~\ref{q:a1-razonamiento}. Tampoco la suma puede
+compensarlo:
+$$
+v(a,t)=\sum_nc_n\,J_0\Big(\frac{\alpha_n}{2}\Big)\,e^{-\kappa\lambda_n^2t}=0\quad\forall\,t>0
+$$
+obliga a $c_nJ_0(\alpha_n/2)=0$ para cada $n$, porque exponenciales con tasas distintas son
+linealmente independientes. Entonces $c_n=0$ para todo $n$ y $v\equiv0$, lo que contradice
+$v(r,0)=f\neq0$. Como en el caso del Alumno~1, la suposición lleva a que no hay solución no trivial.
+La alumna simplemente no verificó la segunda condición de borde.
+
+{\bf 2. Los coeficientes no se pueden calcular de forma consistente.} Las $J_0(\alpha_nr/(2a))$ son
+la base de Fourier--Bessel del disco: ortogonales con peso $r$ en $[0,2a]$, no en $[a,2a]$.
+\begin{itemize}
+\item Si proyecta en $[a,2a]$, que es donde está el dato, la ortogonalidad no vale y la fórmula
+habitual de los $c_n$ es incorrecta.
+\item Si proyecta en $[0,2a]$, necesita el dato en $[0,a)$, donde no hay fluido. Cualquier extensión
+de $f$ daría otros $c_n$: el resultado no estaría determinado por el problema.
+\end{itemize}
+Físicamente, la serie describe un cilindro macizo de radio $2a$ con la superficie exterior a
+temperatura fija, sin el cilindro interior.
+
+{\bf 3. Exponente.} Debe ser $e^{-\kappa\lambda_n^2t}$, no $e^{-\kappa\lambda_nt}$. Por dimensiones,
+$\kappa$ tiene unidades de longitud$^2$/tiempo y $\lambda_n$ de 1/longitud, así que $\kappa\lambda_nt$
+tiene unidades de longitud y no puede ir en un exponente. Es un error menor, pero el control de
+dimensiones lo detecta de inmediato.
+
+{\bf Comparación con el Alumno~1.} Los dos parten de la misma suposición falsa. El Alumno~1 notó que
+había que cumplir dos condiciones de borde y lo intentó con un producto que no es solución. La
+alumna construyó una solución bien formada, pero de otro problema, porque ignoró la condición en
+$r=a$. Las dos situaciones se detectan igual: verificar que la solución propuesta cumple todas las
+condiciones del problema.
+
+{\bf Observación sugerida para la alumna.} ``Tu $v$ no se anula en $r=a$. Revisá: ¿por qué podés
+descartar $Y_0$ si $r=0$ no está en el dominio?''
 \end{respuesta}
 
 \end{document}
